@@ -51,6 +51,8 @@ theme:
 
   logo: assets/images/logo.svg
 
+  custom_dir: overrides
+
   icon:
     repo: fontawesome/brands/github
 

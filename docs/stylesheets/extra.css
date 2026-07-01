@@ -86,3 +86,14 @@
   color: #F19F47;
   text-decoration-color: currentColor;
 }
+
+/* Announcement bar (hosted-version CTA) */
+.md-banner .tt-announce a {
+  color: var(--md-primary-fg-color--light);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.md-banner .tt-announce a:hover {
+  color: #ffffff;
+}
