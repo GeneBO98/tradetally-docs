@@ -2,7 +2,7 @@
 
 Welcome to TradeTally, a trading journal and analytics platform for tracking performance, reviewing execution, and importing data across multiple brokers.
 
-![TradeTally Dashboard](https://github.com/user-attachments/assets/c7281791-53f6-43c4-937d-ebc9c679f32f)
+![TradeTally Dashboard](https://github.com/user-attachments/assets/4c261e64-6308-4122-b229-3ccc211228be)
 
 ## What is TradeTally?
 
