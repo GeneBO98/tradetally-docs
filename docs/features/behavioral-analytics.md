@@ -99,8 +99,13 @@ Navigate to **Metrics** > **Health** to access the Health Analytics dashboard. T
 
 The **Performance by Health Condition** table breaks down your trading results (trade count, win rate, average P&L, total P&L) across different health states. Use the **Sync Health to Trades** button to correlate health data with trade outcomes.
 
+When syncing health to trades, each trade is stamped with the heart rate reading closest to its entry time (within ±10 minutes), along with that day's sleep hours and sleep score. A per-trade stress level is derived from the entry-time heart rate combined with sleep quality.
+
 !!! note "Health Data Sources"
     Health data is collected from entries in the TradeTally health tracking system. The system analyzes 90 days of data by default, including both sleep metrics and heart rate readings.
+
+!!! note "Heart Rate Precision"
+    Heart rate readings come from your device's background sampling. Apple Watch, for example, records at most one background reading per 5-minute window and only while you are still, so a trade may occasionally have no reading close enough to match. Readings taken during workouts are much more frequent.
 
 The **Personalized Health Insights** section provides AI-generated recommendations based on correlations found between your health data and trading performance. Each insight includes a confidence score and an actionable flag.
 
