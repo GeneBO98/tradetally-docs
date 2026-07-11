@@ -12,6 +12,7 @@ TradeTally integrates with several external APIs to provide enhanced features. T
 | Various AI Providers | AI recommendations | Varies | Optional |
 | Schwab | Automatic trade syncing | Free (requires developer account) | Optional |
 | IBKR | Automatic trade syncing | Free (requires Flex Query setup) | Optional |
+| Trading 212 | Automatic trade syncing | Free (requires an account API key) | Optional |
 
 ## Finnhub API (Required for Full Features)
 
@@ -247,6 +248,30 @@ SCHWAB_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/schwab/c
 - **Automatic Trade Import**: Sync trades from your Schwab account
 - **Scheduled Syncing**: Configure daily, hourly, or manual sync
 - **Secure Token Storage**: OAuth tokens encrypted at rest
+
+### Trading 212
+
+Trading 212 sync uses an API key and secret created by the user in Trading 212. There are no server-wide Trading 212 credentials to add to `.env`.
+
+**Prerequisites:**
+
+1. A Trading 212 Invest or Stocks ISA account; CFD accounts are not supported by the public API
+2. A Trading 212 API key pair with account and historical-order read access
+3. `BROKER_ENCRYPTION_KEY` set in your `.env` file
+
+**Setup:**
+
+1. Generate an API key pair in Trading 212 account settings.
+2. In TradeTally, go to **Settings** > **Broker Sync**.
+3. Select **Trading 212** and choose the matching live or demo environment.
+4. Enter the API key and secret, then configure the initial sync range and schedule.
+
+**Features Enabled:**
+
+- Filled-order and fractional-share import
+- Live and demo account connections
+- Manual or scheduled syncing
+- Encrypted credential storage
 
 ## CUSIP Resolution Priority
 
