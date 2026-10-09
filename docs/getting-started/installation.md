@@ -7,8 +7,8 @@ This guide is for local development or advanced non-Docker installs.
 
 ## Prerequisites
 
-- Node.js 20+
-- `pnpm` 10.13.1
+- Node.js 24.21.0 or newer (the version pinned in `.nvmrc`)
+- `pnpm` 10.34.5
 - PostgreSQL 16+
 - Git
 
@@ -19,10 +19,19 @@ git clone https://github.com/GeneBO98/tradetally.git
 cd tradetally
 ```
 
-## 2. Install pnpm and Workspace Dependencies
+If you use nvm, select the pinned Node.js version from the repository root:
 
 ```bash
-npm install -g pnpm@10.13.1
+nvm install
+nvm use
+```
+
+## 2. Install pnpm and Workspace Dependencies
+
+The repository is a pnpm workspace containing `frontend` and `backend`. Install dependencies once from the repository root:
+
+```bash
+npm install -g pnpm@10.34.5
 pnpm install
 ```
 
@@ -76,6 +85,10 @@ pnpm --dir frontend run dev
 ```
 
 The frontend runs on `http://localhost:5173`.
+
+## Optional: AI CLI Providers
+
+Native installs can use the **OpenAI Codex CLI** or **Claude CLI** as an AI provider. These are not available in the Docker image. See [AI Provider Configuration](api-keys.md#ai-provider-configuration) for the required `CODEX_CLI_PATH`, `CLAUDE_CLI_PATH`, and `AI_CLI_TIMEOUT_MS` settings.
 
 ## Next Steps
 

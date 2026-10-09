@@ -38,7 +38,7 @@ You can filter entries by type using the **Type** dropdown in the filter bar.
 |-------|-------------|
 | **Entry Date** | The date this entry applies to (defaults to today) |
 | **Entry Type** | Diary or Playbook |
-| **Title** | A short summary of the day or session |
+| **Title** | A short summary of the day or session. Recommended when you write more than one entry on the same day. |
 | **Market Bias** | Your directional outlook: Bullish, Bearish, or Neutral |
 | **Content** | The main body of your journal entry (free-form text) |
 | **Key Levels** | Important price levels you are watching |
@@ -49,8 +49,13 @@ You can filter entries by type using the **Type** dropdown in the filter bar.
 
 4. Click **Save** to create the entry.
 
-!!! tip
-    If an entry already exists for the selected date and entry type, TradeTally will ask whether you want to append to or overwrite the existing entry.
+## Multiple Entries Per Day
+
+You can write as many entries as you like for the same date and entry type -- for example, a pre-market plan, a mid-day check-in, and a post-session review. Each entry is saved separately; nothing is appended to or overwritten in an existing entry.
+
+- In the list view, entries from the same day share a tinted card color, and a "N entries this day" label appears when a day has more than one entry.
+- Give each entry a distinct title so you can tell them apart at a glance.
+- The **Today's Journal Entries** section on the [Dashboard](dashboard.md) shows how many entries you have written today, displays the most recent one, and has a **New Entry** button for adding another.
 
 ## Editing and Deleting Entries
 
@@ -73,8 +78,9 @@ The filter bar at the top of the list view provides several ways to narrow down 
 |--------|---------|
 | **Type** | All Types, Diary, Playbook |
 | **Market Bias** | All Bias, Bullish, Bearish, Neutral |
-| **Start Date** | Show entries on or after this date |
-| **End Date** | Show entries on or before this date |
+| **Period** | Custom Range, This Month, or Last Month. Month presets fill in the start and end dates using your local calendar and are remembered in this browser. |
+| **Start Date** | Show entries on or after this date (switches the period to Custom Range) |
+| **End Date** | Show entries on or before this date (switches the period to Custom Range) |
 | **Search** | Free-text search across titles, content, key levels, and lessons learned |
 
 ### Tag Search
@@ -99,7 +105,12 @@ Templates let you save pre-filled journal structures so you can start each entry
 
 ### Using a Template
 
-When creating a new journal entry, a "Use a Template" section appears at the top of the form. Click any template to pre-fill the form fields with the template's values. You can then modify any field before saving.
+There are two ways to start an entry from a template:
+
+- **From the Templates view** -- click **Apply Template** on any template. A new entry opens with the template already applied.
+- **From the entry form** -- when creating a new journal entry, a "Use a Template" section appears at the top of the form. Click any template to pre-fill the form fields.
+
+The applied template's name is shown next to the template section, and the template's entry type is selected automatically. You can modify any field before saving.
 
 ### Managing Templates
 
@@ -112,13 +123,13 @@ Templates track a **use count** that increments each time you apply them, helpin
 
 ## AI Analysis
 
-The AI Analysis view uses your configured AI provider (Google Gemini or compatible) to analyze journal entries over a date range and provide actionable feedback.
+The AI Analysis view uses your configured AI provider (Google Gemini, Anthropic Claude, OpenAI, Ollama, or another supported provider) to analyze journal entries over a date range and provide actionable feedback.
 
 ### Running an Analysis
 
-1. Switch to the **AI Analysis** view from the toggle bar.
-2. Select a **Start Date** and **End Date** for the analysis period.
-3. Click **Analyze**.
+1. Switch to the **AI Analysis** view from the toggle bar and click **Analyze Journal**.
+2. Choose a quick-select period (**Last 7 days**, **Last 2 weeks**, **This week**, **This Month**, or **Last Month**) or enter a custom **Start Date** and **End Date**.
+3. Click **Start Analysis**.
 4. The AI reviews all entries in the range and generates a report covering:
     - **Summary** of the trading period
     - **Strengths** identified in your journaling
@@ -129,7 +140,14 @@ The AI Analysis view uses your configured AI provider (Google Gemini or compatib
     - **Emotional discipline** evaluation
 
 !!! info
-    AI Analysis requires a configured AI provider. If you see an error about "AI provider not configured", check your AI settings in **Settings** > **Preferences**.
+    AI Analysis requires a configured AI provider. If you see an error about "AI provider not configured", check your AI settings in **Settings** > **AI & Integrations**.
+
+### Long-Running Analyses
+
+Analyses of long periods or with slower models can take several minutes. Keep the page open while the analysis finishes. If the connection to the server drops before the result arrives (for example, a proxy or gateway timeout), TradeTally keeps the analysis running on the server and automatically retrieves the saved result, waiting up to 10 minutes. If it still has not finished, try a shorter date range or a faster AI model.
+
+!!! note "Self-Hosted: Output Length"
+    By default, journal analysis uses the selected provider and model's own maximum output length, so long reports are not cut off. Administrators can cap it by setting `JOURNAL_AI_MAX_TOKENS` to a positive token count in the backend `.env`. Leave it blank or `0` to use the provider limit.
 
 !!! note
     The analysis is only as good as the detail in your entries. More thorough journal entries produce more useful AI feedback.

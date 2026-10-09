@@ -80,7 +80,7 @@ The following table compares features available in each tier.
 
 | Feature | Free | Pro |
 |---------|------|-----|
-| API access | -- | Yes (10,000 calls/day) |
+| API access | -- | Yes |
 | Webhooks | -- | Yes |
 | Playbook adherence reviews | -- | Yes |
 
@@ -102,12 +102,7 @@ The following table compares features available in each tier.
 
 ## Pricing
 
-Pro subscriptions are available in two billing intervals:
-
-| Plan | Price | Billing |
-|------|-------|---------|
-| **Pro Monthly** | $8.00/month | Billed monthly |
-| **Pro Yearly** | $80.00/year | Billed annually (save 17%) |
+Pro subscriptions are available in two billing intervals: **monthly** and **yearly**. Current prices are shown on the **Pricing** page of the instance, and the yearly plan costs less per month than paying monthly. Prices come from the plans configured for the instance, so they are not listed here.
 
 ## Free Trial
 
@@ -139,6 +134,14 @@ New users can start a **14-day free trial** of Pro features:
 3. Select your plan and complete the purchase through the App Store.
 4. The transaction is verified server-side and your account is upgraded.
 
+Pro access from an App Store subscription stays in sync with that subscription:
+
+- Renewals extend your Pro access automatically.
+- If a renewal payment fails and Apple grants a billing grace period, Pro access continues through the grace period.
+- If you turn off auto-renew, Pro access continues until the end of the paid period.
+- When the subscription expires, your account returns to the Free tier.
+- On the web, the Profile page shows **Pro Plan** for App Store subscribers. App Store subscriptions are managed and canceled through your Apple account settings, not the web billing portal.
+
 ## Managing Your Subscription
 
 ### Billing Portal
@@ -160,6 +163,8 @@ When you cancel:
 - After the period ends, your account reverts to the Free tier.
 - Your trade data and journal entries are preserved regardless of tier.
 - You can re-subscribe at any time to restore Pro access.
+
+If you delete your account while a web subscription is active, the subscription is canceled immediately as part of the deletion. If cancellation cannot be confirmed, the account is not deleted so that billing does not continue for an account that no longer exists. See [Deleting Your Account](profile.md#deleting-your-account).
 
 !!! tip "Your data is safe"
     Downgrading to Free tier never deletes your data. Trades, journal entries, and historical analytics are fully preserved. You simply lose access to Pro-only features until you re-subscribe.

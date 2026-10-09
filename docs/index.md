@@ -10,12 +10,15 @@ TradeTally combines trade journaling, performance analytics, charts, broker impo
 
 ## Key Features
 
-- **Multi-Broker Support** - Import trades from Lightspeed, Charles Schwab, ThinkorSwim, IBKR, E*TRADE, Firstrade, Webull, TradeStation, Trading 212, TradingView, Tradovate, Questrade, Tastytrade, ProjectX, and more
-- **Real-time Market Data** - Live stock quotes and unrealized P&L tracking
-- **AI-Powered Analytics** - Personalized trading recommendations with configurable AI providers
+- **Multi-Broker Imports** - Import trades from Lightspeed, Charles Schwab, ThinkorSwim, IBKR, E*TRADE, Firstrade, Webull, TradeStation, TradingView, Tradovate, Sierra Chart, NinjaTrader, Questrade, Tastytrade, ProjectX, and more, or map any CSV with a custom importer
+- **Broker Sync** - Automatic trade syncing from IBKR, Schwab, Trading 212, TradeStation, Alpaca, and Webull
+- **Real-time Market Data** - Live quotes and unrealized P&L tracking with Finnhub or Financial Modeling Prep
+- **AI-Powered Analytics** - Personalized trading recommendations and journal analysis through cloud, local, or OpenAI-compatible AI providers
 - **Comprehensive Analytics** - Dashboard, win rate, P&L, hold time, sector, and behavioral breakdowns
-- **Trade Chart Visualization** - Interactive candlestick charts with entry and exit markers
-- **Gamification & Leaderboards** - Achievements, rankings, and milestones
+- **Trade Chart Visualization** - Interactive candlestick charts with entry and exit markers, including futures and open positions
+- **Trading Journal** - Multiple journal entries per day with AI-assisted review
+- **Trade Allocations** - Optional splitting of trades across private accounting groups
+- **Gamification & Leaderboards** - Achievements, weekly and monthly challenges, rankings, and milestones
 - **Behavioral Analytics** - Revenge trading, overconfidence, and other pattern analysis
 
 ## Deployment Options
@@ -49,7 +52,7 @@ Free, open-source deployment with all Pro features unlocked by default. For near
 
 - :material-key-variant: **[API Configuration](getting-started/api-keys.md)**
 
-    Configure Finnhub, OpenFIGI, broker sync, and AI providers.
+    Configure market data providers, OpenFIGI, broker sync, and AI providers.
 
 - :material-backup-restore: **[Backup & Restore](deployment/backup.md)**
 
@@ -62,11 +65,11 @@ Free, open-source deployment with all Pro features unlocked by default. For near
 - **Forum**: [TradeTally Discourse](https://forum.tradetally.io)
 - **GitHub**: [GeneBO98/tradetally](https://github.com/GeneBO98/tradetally)
 - **Docker Hub**: [potentialmidas/tradetally](https://hub.docker.com/r/potentialmidas/tradetally)
-- **iOS TestFlight**: [Join the beta](https://testflight.apple.com/join/11shUY3t)
+- **iOS App**: [App Store](https://apps.apple.com/us/app/tradetally/id6748022992)
 
 ## Technology Stack
 
 **Backend**: Node.js, Express, PostgreSQL  
 **Frontend**: Vue.js 3, Tailwind CSS, Pinia  
-**APIs**: Finnhub, Alpha Vantage, OpenFIGI, configurable AI providers  
+**APIs**: Finnhub, Financial Modeling Prep, Databento, Yahoo Finance, Alpha Vantage, OpenFIGI, configurable AI providers  
 **Infrastructure**: Docker, Nginx

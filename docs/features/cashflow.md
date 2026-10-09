@@ -6,13 +6,13 @@ Track deposits, withdrawals, and account balances to maintain a complete picture
 
 The Cashflow feature lets you record financial transactions against your brokerage accounts and view daily cash movement. Combined with Equity History snapshots, you get a full view of how your account value changes -- not just from trading P&L, but from all capital flows in and out of your accounts.
 
-Navigate to **Accounts** > **Cashflow** to access the cashflow dashboard.
+Navigate to **Dashboard** > **Account & Cashflow** in the navigation to access the cashflow dashboard.
 
 ## Cashflow Dashboard Layout
 
 The cashflow page is divided into two sections:
 
-- **Left panel (2/3 width)** -- date filters, summary cards, and the daily cashflow table
+- **Left panel (2/3 width)** -- date filters, summary cards, the account equity curve (when Plaid accounts are linked), and the daily cashflow table
 - **Right panel (1/3 width)** -- account management, transaction entry form, and recent transactions
 
 ## Adding Transactions
@@ -33,7 +33,7 @@ Use the **Add Transaction** form on the right side of the cashflow page to recor
 
 ## Summary Cards
 
-When an account is selected and cashflow data is available, five summary cards appear at the top:
+When an account is selected and cashflow data is available, three summary cards appear at the top. The first card pairs YTD deposits with YTD withdrawals, the second pairs total inflow with total outflow, and the third shows the current balance:
 
 | Metric | Description |
 |---|---|
@@ -53,7 +53,15 @@ The main table displays one row per trading day with the following columns:
 - **Net** -- the difference between inflow and outflow
 - **Balance** -- the running account balance as of that day
 
-Use the date filter at the top to narrow the view to a specific period. Click **Apply** to update the table, or **Reset** to return to the default range.
+Use the date filter at the top to narrow the view to a specific period:
+
+- Choose **This Month** or **Last Month** from the **Period** dropdown to fill in the dates for that calendar month (using your local dates) and apply them immediately
+- Or enter a **Start Date** and **End Date**, which switches the period to **Custom Range**, then click **Apply**
+- Click **Reset** to return to the default range
+
+## Account Equity Curve
+
+If you have linked brokerage accounts through Plaid, an **Account Equity Curve** card shows daily balances from those accounts for the selected period. Use the range buttons to switch between **This Month**, **Last Month**, **30D**, **90D** (default), and **1Y**. The chart keeps its current data on screen while a new range loads.
 
 ## Account Management
 
@@ -63,18 +71,22 @@ The right panel includes an **Accounts** section where you can manage your broke
 
 1. Click **Add Account** in the accounts panel
 2. Enter the **Account Name** (for example, "Schwab Main" or "IBKR Paper")
-3. Optionally specify the **Broker** associated with the account
-4. Set the **Initial Balance** -- the starting equity when you began tracking
-5. Optionally mark the account as **Primary**
-6. Click **Save**
+3. Optionally specify the **Broker** and **Account Identifier** associated with the account
+4. Set the **Initial Balance** -- the starting equity when you began tracking -- and the **Initial Balance Date**
+5. Optionally check **Set as primary account** and add **Notes**
+6. Click **Save Account**
+
+Archiving, reporting preferences, and fee profiles are managed on the [Trading Accounts](accounts.md) page.
 
 ### Editing and Deleting Accounts
 
 - Click the pencil icon on any account card to edit its details
-- Click the trash icon to delete an account
+- Click the trash icon to delete an account. If the account has an identifier, the confirmation dialog includes an **Also permanently delete all trades associated with this account** checkbox.
 
 !!! warning "Deleting Accounts"
-    Deleting an account removes the account record and its associated cashflow data. Trades linked to the account are not deleted but will no longer be associated with that account identifier.
+    Deleting an account removes the account record and its cashflow transactions. Investment holdings remain. Unless you check the option to delete trades, the account's trades are kept with their account identifier, which then appears under **Unmanaged Account Identifiers** on the Trading Accounts page. Deleting trades is permanent. If you only want to hide an account, archive it from the [Trading Accounts](accounts.md#archiving-an-account) page instead.
+
+If the deletion succeeds but the page cannot refresh related data afterward, you will see a warning with a **Refresh** option rather than an error.
 
 ### Selecting an Account
 

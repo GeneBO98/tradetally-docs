@@ -9,18 +9,18 @@ The Watchlists feature is a **Pro feature** that provides a central hub for moni
 !!! info "Pro Feature"
     Watchlists, price alerts, and stock analysis are available to Pro tier users only. Free tier users will see an upgrade prompt when navigating to this section.
 
-Navigate to **Markets** to access the watchlists dashboard.
+Navigate to **Analysis** > **Watchlists** (at `/markets`) to access the watchlists dashboard.
 
-## Markets Dashboard
+## Watchlists Dashboard
 
-The Markets page is organized into two tabs:
+The Watchlists page is organized into two tabs:
 
 - **Watchlists** -- manage your watchlists and their symbols
-- **Price Alerts** -- view and manage all active price alerts across your watchlists
+- **Price Alerts** -- view and manage your price alerts and the webhook destinations that receive triggered alerts
 
 ## Creating a Watchlist
 
-1. Navigate to **Markets**
+1. Navigate to **Analysis** > **Watchlists**
 2. Click **Create Watchlist**
 3. Enter a **Name** for the watchlist
 4. Optionally add a **Description**
@@ -75,34 +75,41 @@ For each symbol in the watchlist, you can:
 
 ## Price Alerts
 
-Price alerts notify you when a symbol reaches a target price. You can create alerts from the watchlist detail view or from the **Price Alerts** tab on the Markets page.
+Price alerts notify you when a symbol reaches a target price. You can create alerts from the watchlist detail view or from the **Price Alerts** tab on the Watchlists page.
 
 ### Creating a Price Alert
 
 1. Click **Alert** next to any symbol in your watchlist
-2. Set the **Target Price**
-3. Choose the **Condition** (above or below the target)
-4. Save the alert
+2. Check the symbol's current price, which is shown in the alert form
+3. Choose the alert type (**Price Above**, **Price Below**, or **% Change**)
+4. Set the **Target Price** or change percentage, and choose how you want to be notified
+5. Save the alert
 
 Active alerts are counted and displayed on each watchlist card.
 
 ### Managing Alerts
 
-The **Price Alerts** tab on the Markets page provides a consolidated view of all your active alerts across all watchlists. From here you can review, edit, or delete individual alerts.
+The **Price Alerts** tab on the Watchlists page provides a consolidated view of your alerts, filterable to active alerts only or all alerts. From here you can review, edit, or delete individual alerts, and set up Slack, Discord, or custom webhook destinations for triggered alerts. See [Alerts and Notifications](alerts-notifications.md) for the full price alert reference.
 
 ## News Feed
 
 When your watchlist contains symbols, a **Recent News** section appears below the symbol table. This section aggregates news articles related to the symbols in your watchlist, providing:
 
+- The related symbol
 - Article headlines with links to the source
+- A short summary
 - Publication date
 - Source attribution
 
-News data is fetched from the integrated news service and updates periodically.
+News data is fetched from the integrated news service and updates periodically. Click **Refresh** to reload it.
 
-## Earnings Data
+## Upcoming Earnings
 
-The watchlist detail view also includes earnings information for tracked symbols. Upcoming and recent earnings dates help you stay informed about potential volatility events for the stocks you are watching.
+The watchlist detail view also includes an **Upcoming Earnings** section for tracked symbols. Choose a window of the next 14, 30, or 60 days to see earnings report dates that may cause volatility in the stocks you are watching.
+
+## 8 Pillars for Watchlist Symbols
+
+The watchlist detail view includes an **8 Pillars Analysis** section that shows the 8 Pillars check (described below) for the symbols in your watchlist. If no cached analysis exists yet, click **Analyze All Symbols**. Click **Refresh** to re-run the analysis later.
 
 ## Stock Analysis
 
@@ -164,7 +171,7 @@ The calculator uses the company's financial data as a starting point and allows 
 
 ## Stock Screener
 
-Navigate to **Investments** to access the **Stock Screener** tab. The screener allows you to scan for stocks that meet specific fundamental criteria based on the 8 Pillars system.
+Navigate to **Analysis** > **Investments** to access the **Stock Screener** tab. The Investments page has four tabs: **Stock Screener**, **Holdings**, **Stock Scanner**, and **Income**. The screener allows you to scan for stocks that meet specific fundamental criteria based on the 8 Pillars system.
 
 ### Running a Scan
 
@@ -175,9 +182,20 @@ Navigate to **Investments** to access the **Stock Screener** tab. The screener a
 
 Scan results are displayed in a table showing each stock's pillar scores and overall pass count. You can click through to the full stock analysis for any result.
 
+### Stock Scanner Tab
+
+The **Stock Scanner** tab lists US stocks that pass the 8 Pillars value investing criteria. Scans run automatically on a quarterly schedule in the background. Administrators can also start a scan manually from the scan status badge.
+
 ### Holdings Tab
 
-The Investments page also includes a **Holdings** tab where you can track long-term investment positions separately from active trades. Click **Add Position** to record a new holding with its symbol, entry price, and quantity.
+The Investments page also includes a **Holdings** tab where you can track long-term investment positions separately from active trades. Click **Add Position** to record a new holding with:
+
+- **Symbol** -- stock tickers and common cryptocurrencies (for example, BTC, ETH, or SOL, labeled **Crypto**) appear in the symbol search
+- **Number of Shares** -- fractional quantities are supported, which is useful for crypto
+- **Cost Per Share** and **Purchase Date**
+- **Account** (optional) -- link the holding to one of your trading accounts that has an account identifier; the broker is filled in from the account
+- **Broker or custodian** (optional) -- for example, a brokerage name or "Cold storage"
+- **Notes** (optional)
 
 ## Adding to Holdings from Analysis
 
@@ -186,4 +204,4 @@ When viewing a stock analysis, click **Add to Holdings** in the top right to qui
 ## Configuration Notes
 
 !!! note "Market Data APIs"
-    Real-time price data requires a configured Finnhub API key. The stock analysis and 8 Pillars features use Alpha Vantage for financial data. Free API tiers have rate limits -- see the deployment documentation for details on API configuration.
+    Real-time price data requires a configured Finnhub API key. The stock analysis and 8 Pillars features use Alpha Vantage for financial data. Crypto holdings are priced from CoinGecko. Free API tiers have rate limits -- see the deployment documentation for details on API configuration.

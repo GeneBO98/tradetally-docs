@@ -6,8 +6,8 @@ Track achievements, compete with peers, and level up your trading skills through
 
 The **Leaderboard** page brings a gamification layer to your trading journey. Earn experience points (XP) by unlocking achievements, climb leaderboard rankings across multiple categories, and join community challenges -- all designed to encourage disciplined trading habits rather than reckless risk-taking.
 
-!!! info "Requires Configuration"
-    The gamification system must be enabled by the instance administrator. Set the environment variable `ENABLE_GAMIFICATION=true` in your `.env` file. When disabled, the Leaderboard page is not available.
+!!! info "Background Processing"
+    Gamification is enabled by default. A background scheduler refreshes leaderboards, creates the rotating weekly and monthly challenges, and updates challenge progress. Setting `ENABLE_GAMIFICATION=false` (or `DISABLE_BACKGROUND_JOBS=true`) in your `.env` file stops that scheduler.
 
 ## XP and Leveling
 
@@ -24,11 +24,11 @@ Every achievement you unlock awards XP, which accumulates to determine your leve
 | 5     | 250                 | 700           |
 | 6     | 300                 | 1,000         |
 
-Each subsequent level requires 50 more XP than the previous increment. The system scales indefinitely, so there is no level cap.
+Each subsequent level requires 50 more XP than the previous increment. The system scales indefinitely, so there is no level cap. Challenge rewards count toward the same XP total as achievements.
 
 ## Page Tabs
 
-The Leaderboard page is organized into three tabs:
+The Leaderboard page is organized into four tabs: **Overview**, **Achievements**, **Challenges**, and **Rankings**. The last tab you viewed is remembered.
 
 ### Overview
 
@@ -56,11 +56,17 @@ Earned achievements appear with a highlighted border and "Earned" badge. Locked 
 
 - **Trading Milestones** -- First trade, trade count thresholds (10, 50, 100, 500 trades)
 - **Profitability** -- First profitable trade, green days, profitable streaks, weekly P&L targets
-- **Risk Management** -- Setting stop losses, maintaining risk/reward ratios, risk adherence
-- **Discipline** -- No revenge trading for consecutive days, discipline score maintenance
-- **Activity** -- Trading streaks, early/late market trades, weekend activity
+- **Risk Management** -- Setting stop losses and take profits, closing trades for 2R or 3R or more, staying within plan (stop loss set and no loss beyond 1R)
+- **Discipline** -- No revenge trading for consecutive days, discipline score maintenance. No-revenge badges only count days that the background revenge trading analysis has already checked, so missing analysis is not treated as a clean day.
+- **Activity** -- Trading streaks, early/late market trades (for example, within the first 10 minutes after the 9:30 ET open), weekend activity
 - **Diversity** -- Trading different symbols, sector diversity
 - **Community** -- Completing challenges, peer group rankings
+
+Achievement criteria were corrected in October 2026 so that each badge matches its description. For example, risk/reward badges are based on R-multiples, Portfolio Booster uses the starting balance from Account & Cashflow, and the Pattern Spotter badge was retired. High Roller now awards less XP and adds a $100k tier; users who already earned it keep the XP they were awarded. Stored levels were also recalculated to follow the XP curve above.
+
+### Challenges
+
+The Challenges tab lists the challenges running this week and this month, with time remaining, your progress, the XP reward, and how many traders have joined or finished. A history section shows past challenges you joined, marked as completed (with the XP earned) or missed. See [Challenge Details](#challenge-details) below.
 
 ### Rankings
 
@@ -94,35 +100,50 @@ Available filters:
 
 Filters persist across sessions via local storage.
 
-## Challenges
+## Challenge Details
 
-!!! note "Pro Feature"
-    Challenges are available to Pro tier users.
+Challenges are time-limited objectives that reward consistent, disciplined habits. A new set is created automatically each period: weekly challenges run Monday through Sunday, and monthly challenges run for the calendar month.
 
-Challenges are time-limited objectives that test specific aspects of trading discipline:
+| Challenge | Period | Goal | Reward |
+|-----------|--------|------|--------|
+| Show Up | Weekly | Trade on 4 different days this week | 60 XP |
+| Defined Risk Week | Weekly | Close 10 trades that had a stop loss set | 75 XP |
+| Write It Down | Weekly | Add notes to 5 closed trades this week | 60 XP |
+| Revenge-Free Week | Weekly | Trade on 3 days this week with no revenge trades detected | 100 XP |
+| Trade Journal Month | Monthly | Add notes to 25 closed trades this month | 150 XP |
+| Consistency Month | Monthly | Trade on 15 different days this month | 150 XP |
 
-- **Trades Without Revenge** -- Complete a set number of trades without any revenge trading events
-- **Maintain Discipline** -- Keep your discipline score above a threshold for a specified number of days
-- **Risk Management** -- Execute trades within proper risk parameters
-- **Consecutive Profits** -- Achieve a streak of consecutive profitable trading days
-- **Community Improvement** -- Aggregate metric-based challenges that track collective progress
+Notes count toward the journaling challenges when they are at least 20 characters long. For **Revenge-Free Week**, days count only after revenge trade detection has checked them, and any detected revenge trade resets progress for that week.
+
+Administrators can also create one-off challenges, which appear alongside the monthly set.
 
 **How challenges work:**
 
-1. Browse active challenges from the Challenges section
-2. Join a challenge to begin tracking your progress
-3. Progress updates automatically based on your trading activity
-4. Completing a challenge awards bonus XP and may unlock a linked achievement
-5. Challenges that pass their end date without completion are marked as expired
+1. Open the **Challenges** tab on the Leaderboard page
+2. Click **Join** on a challenge to begin tracking your progress
+3. Progress updates automatically based on your trades during the challenge period
+4. Completing a challenge awards its XP once and may unlock a linked achievement
+5. Challenges that end without completion appear as **Missed** in your history
+
+!!! note "Pro Feature"
+    **Revenge-Free Week** depends on behavioral analytics and is marked as a Pro feature for Free tier users. All other challenges can be joined on any tier.
+
+## Celebrations
+
+When you earn an achievement, complete a challenge, or level up, a full-screen celebration plays with an animated badge, particle effects, and a short synthesized chime. Several achievements earned together are shown as one group, and a level-up shows the new level number.
+
+- On iPhone and iPad, the chime is silenced when the ring/silent switch is set to silent. On other devices it follows your system volume and mute settings.
+- Browsers only allow sound after you interact with the page, so a celebration that arrives before your first click or tap may play without sound.
+- If your operating system has reduced motion enabled, the celebration uses simplified animation.
 
 ## Privacy and Anonymous Usernames
 
 All leaderboard entries use **anonymous display names** rather than real usernames to protect trader privacy. Your anonymous leaderboard name is shown at the top of the page.
 
-Privacy controls are managed through the `gamification_privacy` table and allow users to:
+Privacy controls are stored per user and are available through the `/api/gamification/privacy` endpoint (there is currently no toggle for them in the web app). They allow users to:
 
 - **Show on Leaderboards** -- Toggle whether your data appears in any leaderboard rankings
-- **Participate in Challenges** -- Toggle whether you can join community challenges
+- **Participate in Challenges** -- Toggle whether you can join challenges
 
 !!! warning "Opting Out"
     If you disable leaderboard visibility, your scores are excluded from all leaderboard calculations. You will not appear in any rankings and other users cannot see your performance data.
@@ -133,7 +154,7 @@ Privacy controls are managed through the `gamification_privacy` table and allow 
 |---------|------|-----|
 | Achievements | Full access | Full access |
 | Leaderboard visibility | Top 10 entries only | Full leaderboard (up to 100) |
-| Challenges | Not available | Full access |
+| Challenges | All except Revenge-Free Week | Full access |
 | Peer group filtering | Available | Available |
 | XP and leveling | Full access | Full access |
 
@@ -142,7 +163,7 @@ Privacy controls are managed through the `gamification_privacy` table and allow 
 
 ## How XP Is Earned
 
-XP is earned exclusively through unlocking achievements. Each achievement has a defined point value that is added to your total XP upon earning it. There is no XP awarded for simply placing trades or generating profit -- the system rewards disciplined behavior patterns.
+XP is earned by unlocking achievements and completing challenges. Each achievement and challenge has a defined point value that is added to your total XP when you earn it. There is no XP awarded for simply placing trades or generating profit -- the system rewards disciplined behavior patterns.
 
 When new achievements are earned:
 
@@ -150,4 +171,4 @@ When new achievements are earned:
 2. Your level is recalculated based on the updated XP total
 3. If your level increased, a level-up notification is sent
 4. Leaderboard rankings are refreshed to reflect your new score
-5. An achievement notification appears in your notification feed
+5. An achievement notification appears in your notification feed and, if you use the iOS app with push notifications enabled, on your device

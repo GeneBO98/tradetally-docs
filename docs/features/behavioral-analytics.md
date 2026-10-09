@@ -11,6 +11,14 @@ Behavioral Analytics is a **Pro feature** that examines your completed trades to
 
 Navigate to **Metrics** > **Behavioral** to access the full behavioral analytics dashboard.
 
+The page is organized into three tabs:
+
+- **Overview** -- active alerts, summary cards, and insights
+- **Patterns** -- detailed pattern analysis, including the [Session Activity Timeline](#session-activity-timeline)
+- **Settings** -- detection settings
+
+Use the filter panel at the top to limit the analysis to a date range (including **This Month** and **Last Month** presets), symbols, and other trade filters. The global account filter in the navigation bar also applies.
+
 ## Behavioral Patterns Detected
 
 TradeTally's detection engine runs across four primary behavioral categories. Each pattern is scored by severity (low, medium, high) and confidence level.
@@ -62,6 +70,41 @@ When the system identifies a behavioral pattern in real time, it generates alert
 | **Blocking** | A high-severity alert indicating dangerous behavior that may warrant stopping for the day |
 
 Each alert can be acknowledged to dismiss it from the active alerts panel.
+
+## Session Activity Timeline
+
+The **Session activity timeline** on the **Patterns** tab is a review tool for a single trading session. It shows when your entries clustered, especially around losses, and compares that activity with your own recent sessions.
+
+### Choosing a Session
+
+- The most recent session with entries in the selected date range is shown by default
+- Use **Previous** and **Next** to step through sessions that had entries
+- Click the date to open a calendar. Dots mark sessions with entries; amber dots mark sessions with higher-than-typical activity after a loss
+
+Sessions are grouped by calendar day in your timezone setting.
+
+### Reading the Chart
+
+- Each bar is the number of entries in a 15-minute block, read left to right
+- Red dots mark losing trades
+- Orange bars show entries made within 30 minutes after a loss
+- A gray band and line show your typical range for that clock time
+
+A summary above the chart states how many entries you made, how many came within 30 minutes after a loss, and how many 15-minute blocks were busier than your typical range. The timeline describes activity, not intent, and the typical range is not a recommended limit.
+
+### Typical Range
+
+The typical range is the middle 50% of your entry counts for each 15-minute block, calculated from your previous 20 active sessions within the last 90 days. At least **10 prior active sessions** are needed before the comparison is shown; until then the view is descriptive only.
+
+### Loss Markers and Entries
+
+- **Loss markers and follow-up activity** lists each losing trade in the session with its time, symbol, P&L, and how much entry activity followed it
+- **Show entries in this session** expands a list of every entry, marking those made within 30 minutes after a loss
+
+Click any symbol to open that trade.
+
+!!! tip "Using the Timeline"
+    Step back through the sessions marked with amber dots. If the busy blocks consistently follow a loss, consider a fixed pause after losing trades before taking the next entry.
 
 ## Analyze Historical Trades
 

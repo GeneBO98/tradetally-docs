@@ -4,7 +4,7 @@ Learn how to import your trades from various brokers into TradeTally.
 
 ## Supported Brokers
 
-TradeTally supports importing trades from the following brokers:
+TradeTally supports importing trades from the following brokers. Brokers marked "Auto-Detect only" do not appear in the **Broker Format** dropdown; leave the dropdown on **Auto-Detect** and TradeTally recognizes the file from its headers.
 
 | Broker | Format | FIFO Matching | Commission Tracking |
 |--------|--------|---------------|---------------------|
@@ -12,24 +12,31 @@ TradeTally supports importing trades from the following brokers:
 | Charles Schwab | CSV | No (uses broker P&L) | Yes |
 | ThinkorSwim | CSV | Yes | Yes |
 | Interactive Brokers | CSV | Yes | Yes |
+| CapTrader | CSV | Yes | Yes |
 | E*TRADE | CSV | Yes | Yes |
-| Firstrade | CSV | Yes | Yes |
-| ProjectX (Futures) | CSV | Yes | Yes |
+| Firstrade (Alpha) | CSV | Yes | Yes |
+| Fidelity (Auto-Detect only) | CSV | Yes | Yes |
+| ProjectX (Futures, Auto-Detect only) | CSV | Yes | Trades export only |
 | Questrade | CSV | Yes | Yes |
 | Tastytrade | CSV | Yes | Yes |
 | PaperMoney (ThinkorSwim) | CSV | Yes | No |
 | TradingView | CSV | Yes | Yes |
 | TradingView Performance | CSV | No (uses broker P&L) | No |
 | TradeStation | CSV | Yes | Yes |
+| TraderVue | CSV | No (uses exported P&L) | No |
 | Webull | CSV | Yes | No |
 | Tradovate (Futures) | CSV | Yes | No |
+| NinjaTrader (Futures) | CSV | Yes | Yes |
+| Sierra Chart (Futures) | TXT export or `.data` log | Yes | No (use a fee profile) |
 | AvaTrade | CSV | Yes | Yes |
-| Generic | CSV | No | Optional |
+| Generic | CSV | Yes (execution rows) | Optional |
+
+TradeTally also auto-detects several other exports and imports them through the Generic CSV parser. See [Other Auto-Detected Formats](#other-auto-detected-formats).
 
 ## Import Process
 
-!!! info "Supported File Format"
-    TradeTally **only supports CSV files**. If your broker offers multiple export formats (like XML, Excel, or PDF), always select **CSV format**.
+!!! info "Supported File Types"
+    The import page accepts **CSV** and **TXT** files, plus raw Sierra Chart **`.data`** Trade Activity Log files, up to 50MB. Comma, semicolon, and tab separators are detected automatically. If your broker offers multiple export formats (like XML, Excel, or PDF), choose **CSV**. One file is imported at a time.
 
 ### Step 1: Export from Your Broker
 
@@ -156,15 +163,15 @@ TradeTally supports importing trades from the following brokers:
 
     **Step 3: Select Sections** (Click each section, Select All, then Save)
 
-    - ✅ Cash Transactions
-    - ✅ Corporate Actions
-    - ✅ Financial Instrument Information
-    - ✅ Grant Activity
-    - ✅ Incoming/Outgoing Trade Transfers
-    - ✅ Option Exercises, Assignments and Expirations
-    - ✅ **Trades** (most important)
-    - ✅ Transaction Fees
-    - ✅ Transfers
+    - Cash Transactions
+    - Corporate Actions
+    - Financial Instrument Information
+    - Grant Activity
+    - Incoming/Outgoing Trade Transfers
+    - Option Exercises, Assignments and Expirations
+    - **Trades** (most important)
+    - Transaction Fees
+    - Transfers
 
     **Step 4: Configure Delivery Settings**
 
@@ -235,6 +242,21 @@ TradeTally supports importing trades from the following brokers:
         - **Positive quantity** = Buy transaction
         - **Negative quantity** = Sell transaction
 
+    !!! tip "Other IBKR Layouts"
+        - **Full multi-section Activity Statements** are recognized even when the Trades section starts hundreds of lines into the file. Subtotal, total, and notes rows are skipped automatically.
+        - **Compact Flex Query trade exports** (columns such as `ClientAccountID`, `Buy/Sell`, `TradeDate`, `CurrencyPrimary`, and `AssetClass`) are detected automatically.
+        - If your export includes an **Execution fee** column, those amounts are included in net P&L.
+        - Option rows that cannot be identified as a specific contract are rejected rather than imported as stock.
+
+=== "CapTrader"
+
+    CapTrader is an introducing broker that uses the Interactive Brokers platform. Its Activity Statement and Transaction History CSV exports use the same layout as IBKR, including German-language metadata rows.
+
+    1. Export an **Activity Statement** or **Transaction History** from CapTrader as **CSV**
+    2. Upload the raw file and leave the broker on **Auto-Detect**, or select **CapTrader**
+
+    TradeTally identifies CapTrader files from the `CapTrader` name or German metadata columns in the statement and then parses them the same way as IBKR Activity Statements.
+
 === "E*TRADE"
 
     ### Method 1: Power E*TRADE Platform
@@ -261,7 +283,7 @@ TradeTally supports importing trades from the following brokers:
     10. Click **Download** button (lower right)
 
     !!! note "Supported Formats"
-        Both CSV and Excel formats (XLS/XLSX) are supported. No apparent maximum record or date limitation.
+        Save or convert the download to **CSV** before importing. The import page accepts CSV and TXT files only. Both the compact export (`Transaction Date`, `Transaction Type`) and the detailed account-history export (`Activity/Trade Date`, `Activity Type`, `Quantity #`, `Price $`) are recognized.
 
     **Required Columns**:
     - Symbol
@@ -311,6 +333,30 @@ TradeTally supports importing trades from the following brokers:
     Symbol,Quantity,Price,Action,Description,TradeDate,SettledDate,Interest,Amount,Commission,Fee,CUSIP,RecordType
     ```
 
+=== "Fidelity"
+
+    ### Export Account History
+
+    1. Log into **Fidelity.com**
+    2. Open the account's activity/transaction history
+    3. Choose the date range you want to import
+    4. Download the history as **CSV**
+    5. Upload the raw file with the broker left on **Auto-Detect** (Fidelity is not listed in the dropdown)
+
+    !!! tip "Only Buys and Sells Are Imported"
+        Fidelity account history mixes trades with dividends, transfers, and other cash activity. TradeTally imports only rows whose **Action** contains "YOU BOUGHT" or "YOU SOLD" (or "BOUGHT"/"SOLD") and skips everything else. Compact option symbols are converted to standard option contracts automatically.
+
+    **Columns Used** (included in the account history export):
+
+    - **Run Date** - Trade date
+    - **Account Number** - Used to assign trades to an account
+    - **Action** - Text such as `YOU BOUGHT` or `YOU SOLD`
+    - **Symbol** - Ticker symbol
+    - **Quantity** - Shares or contracts
+    - **Price ($)** - Execution price
+    - **Commission ($)** - Optional
+    - **Fees ($)** - Optional
+
 === "ProjectX (Futures)"
 
     ### Export from Trades Tab
@@ -329,10 +375,18 @@ TradeTally supports importing trades from the following brokers:
         - Start one day **before** first trade
         - End a few days **after** last trade
 
-    !!! warning "Important"
-        **Only export from "Trades" tab** for compatibility - files from other tabs may not import correctly
+    !!! warning "Select Auto-Detect"
+        ProjectX is not listed in the **Broker Format** dropdown. Leave the dropdown on **Auto-Detect** and TradeTally recognizes ProjectX files from their headers.
 
-    **Required Columns** (ProjectX CSV export includes):
+    ### Order History Export
+
+    TradeTally also imports the ProjectX **order history** export. Only orders with a status of **Filled** are imported; rejected, cancelled, and unfilled orders are skipped and listed with a reason in the import results. `Bid` rows are treated as buys and `Ask` rows as sells, and the filled orders are matched into round-trip trades. The order history export does not include fees, so commissions are recorded as $0 unless you have a fee profile set up.
+
+    Order history files are recognized by these columns: `ContractName`, `Status`, `Size`, `Side`, `FilledAt`, `ExecutePrice`, `PositionDisposition`, plus an order ID column (`Id`, `PlatformOrderId`, or `ExchangeOrderId`).
+
+    If you accidentally select **TradingView** for a ProjectX order history file, TradeTally uses the ProjectX parser anyway and notes this in the import warnings.
+
+    **Required Columns for the Trades export** (ProjectX CSV export includes):
     - **Id** - Trade ID (may have BOM character prefix)
     - **ContractName** - Futures contract name
     - **EnteredAt** - Entry timestamp (format: "10/01/2025 21:13:23 +02:00")
@@ -521,6 +575,16 @@ TradeTally supports importing trades from the following brokers:
     !!! info "Leverage Information"
         If your TradingView broker supports leveraged trading, the leverage amount is recorded in the trade notes for reference.
 
+    !!! note "Forex Pairs"
+        Currency pairs such as `EURUSD` or `OANDA:GBPJPY` are imported as **forex** trades. When the quote currency is not USD, P&L is converted to USD using the exchange rate for the exit date. Large forex unit quantities are supported.
+
+    !!! note "Other TradingView Layouts"
+        - Order exports that use **Status time** and **Fill quantity** are supported. The filled quantity is used instead of the requested quantity, and orders with zero filled quantity are skipped.
+        - Executions that were already imported are skipped and counted in the import results.
+        - **Trade history** exports (columns `Symbol`, `Trade number`, `Type`, `Date and time`, `Price`, `Size (qty)`, and a currency-labeled column such as `Net PnL USD`) are supported. Each trade's entry and exit rows are paired by account, symbol, and trade number, and the reported net P&L is kept. Trades missing an entry or exit row are rejected with a reason.
+        - Index CFD symbols such as `BLACKBULL:NAS100` are no longer mistaken for futures, so no futures multiplier is applied. TradingView futures symbols from futures exchanges (for example `CME_MINI:MNQZ6`) and AvaTrade-style `F.US.MNQZ26` symbols keep their futures point values.
+        - Balance history and activity/journal logs do not contain complete entry and exit executions and cannot be imported as trades. Export order or trade history instead.
+
     **Required Columns** (included in TradingView export):
 
     - **Symbol** - Ticker symbol
@@ -621,6 +685,29 @@ TradeTally supports importing trades from the following brokers:
     12345,01/15/2025,01/17/2025,USD,E,Buy,AAPL,100,150.00,09:35:12,1.00,0.02,0.01,0.01,0.00,0.00,0.00,-15000.00,-15001.04,APEX,A,
     ```
 
+=== "TraderVue"
+
+    ### Export Completed Trades from TraderVue
+
+    Use this to move your history from TraderVue. Each row in the TraderVue trades export is already a completed round-trip trade.
+
+    1. Export your completed trades from **TraderVue** as **CSV**
+    2. Upload the file with **Auto-Detect** or select **TraderVue**
+
+    !!! note "P&L and Fees"
+        TradeTally uses the exported **Gross P&L** for each trade and records commissions as $0. TraderVue notes are imported only when **Import notes and descriptions** is turned on.
+
+    **Required Columns** (included in the TraderVue export):
+
+    - **Open Datetime** - Entry timestamp
+    - **Close Datetime** - Exit timestamp
+    - **Symbol** - Ticker symbol
+    - **Side** - Long or Short
+    - **Volume** - Quantity
+    - **Entry Price** / **Exit Price** - Average prices
+    - **Gross P&L** - Trade P&L
+    - **Notes** - Optional
+
 === "Webull"
 
     ### Export from Webull App or Website
@@ -639,6 +726,14 @@ TradeTally supports importing trades from the following brokers:
 
     !!! info "No Separate Fee Data"
         Webull's order export does not include a separate fees/commission column. Fees are typically $0 for US equities on Webull. All commissions will be recorded as $0.
+
+    !!! note "Other Webull Layouts"
+        Webull exports vary by region and app version. TradeTally also recognizes:
+
+        - Exports with **B/S** or **Side** plus **Side Type**, **Filled Qty**, and **Filled Avg Price**
+        - International trade records with a combined **Symbol & Name** column, **Traded Price**, **Trade Date**, and **Buy/Sell**
+        - Monthly statements that have a title above the real header row
+        - Prices with a `USD$` prefix and year-first timestamps such as `2026/07/20 08:03:06,GMT-04`
 
     **Required Columns** (included in Webull export):
 
@@ -713,6 +808,71 @@ TradeTally supports importing trades from the following brokers:
     | K | May | X | November |
     | M | June | Z | December |
 
+=== "NinjaTrader"
+
+    ### Export a NinjaTrader Grid
+
+    TradeTally imports either of NinjaTrader's grid exports: the **Executions** grid (one row per fill) or the **Trade Performance** trades grid (one row per completed trade).
+
+    1. Open the **Executions** grid or the **Trade Performance** trades grid in NinjaTrader
+    2. Right-click the grid and choose **Export**
+    3. Save the file as **CSV**
+    4. Upload the original file with **Auto-Detect** or select **NinjaTrader**
+
+    !!! tip "What Gets Imported"
+        Futures contracts (for example `MES 09-26`), account identifiers, commissions, and exchange fees are imported automatically. Execution exports are reconstructed into round-trip trades.
+
+    !!! warning "Export the Grid, Not a Summary"
+        Account summaries do not contain trade rows. Keep the original Entry/Exit or Action/Price headers intact.
+
+    **Required Columns**:
+
+    - **Trade Performance**: Trade number, Instrument, Market pos., Qty, Entry price, Exit price, Entry time, Exit time, Profit
+    - **Executions**: Instrument, Action, Quantity, Price, Time, and either E/X or Order ID
+
+    **Sample CSV Format (Trade Performance)**:
+
+    ```csv
+    Trade number,Instrument,Account,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Profit,Commission,Clearing Fee,Exchange Fee,IP Fee,NFA Fee
+    1,MES 09-26,SIM101,Short,1,7427.50,7423.50,7/28/2026 9:45:17 AM,7/28/2026 9:46:05 AM,$20.00,$0.00,$0.00,$0.00,$0.00,$0.00
+    ```
+
+=== "Sierra Chart"
+
+    ### Export the Trade Activity Log
+
+    Sierra Chart fills are reconstructed into flat-to-flat futures trades: a trade starts when a position opens and ends when it returns to flat. Positions still open at the end of the file are not imported, so include the full session. You can upload either an exported text file or the raw daily log file.
+
+    **Option 1: File > Export**
+
+    1. Open the **Trade Activity Log** in Sierra Chart
+    2. Choose **File > Export** to save a tab-delimited text file
+    3. Upload the file with **Auto-Detect** or select **Sierra Chart**
+
+    **Option 2: Raw `.data` log**
+
+    Upload the daily log file directly from Sierra Chart's `TradeActivityLogs` folder. These files are named like `TradeActivityLog_20260908_UTC.Sim1.data` and are recognized automatically.
+
+    !!! warning "Do Not Use Save Log As"
+        **Save Log As** writes display prices in your display timezone and cannot be imported reliably; TradeTally rejects these files with an error. Use **File > Export** or the raw `.data` file, both of which use UTC timestamps.
+
+    !!! info "Commissions"
+        The activity log does not include commissions. Assign a fee profile to the account in **Settings** so fees are applied during import.
+
+    !!! note "Account Detection"
+        Unless you pick a specific account on the import page, the account comes from the **TradeAccount** field. If no account is found there, TradeTally uses the account name in the filename (for example `Sim1` in `TradeActivityLog_20260908_UTC.Sim1.data`).
+
+    **Required Columns** (File > Export):
+
+    - **ActivityType** - Only `Fills` rows are imported
+    - **DateTime** / **TransDateTime** - UTC timestamps
+    - **Symbol** - Contract symbol (for example `MESU6.CME`)
+    - **BuySell** - Buy or Sell
+    - **Quantity** / **FilledQuantity**
+    - **FillPrice**
+    - **TradeAccount** - Account name
+    - **FillExecutionServiceID**, **PositionQuantity** - Used for detection
+
 === "AvaTrade"
 
     ### Export from AvaTrade
@@ -729,25 +889,69 @@ TradeTally supports importing trades from the following brokers:
     !!! info "German Language Support"
         AvaTrade exports may use German-language headers and values. TradeTally auto-translates common German terms (e.g., "Kauf" for Buy, "Verkauf" for Sell).
 
+### Other Auto-Detected Formats
+
+These exports are not listed in the **Broker Format** dropdown. Leave the dropdown on **Auto-Detect** (or **Generic CSV**) and TradeTally recognizes them from their headers:
+
+| Export | How It Is Recognized | Notes |
+|--------|----------------------|-------|
+| Robinhood account history | `Activity Date`, `Process Date`, `Settle Date`, `Instrument`, `Trans Code` | Imported with the Generic CSV parser |
+| Trading 212 | `Action`, `Ticker`, `ISIN`, `No. of shares`, `Price / share` | Imported with the Generic CSV parser |
+| MetaTrader 4/5 history | `ticket`, `opening_time_utc`, `closing_time_utc`, `symbol`, and `lots` or `original_position_size` | Each row is a completed trade |
+| MetaTrader 5 trade-history report (Italian) | Semicolon-delimited report with `Simbolo`, `Tipo`, `Volume`, `Prezzo`, `Profitto` | European decimal prices are supported |
+| Delta Exchange order history | `Time`, `Contract`, `Qty`, `Side`, `Filled/Remaining`, `Exec.Price`, `Order Value`, `Trading Fees`, `Realised P&L`, `Status` | See note below |
+
+!!! note "Delta Exchange"
+    Delta order sizes are contract counts. TradeTally converts `BTCUSD` and `ETHUSD` contracts to underlying units (0.001 BTC and 0.01 ETH per contract) and includes trading fees. Unfilled orders are skipped. Partially filled orders and contracts with an unknown size are rejected with a reason.
+
 ### Step 2: Import into TradeTally
 
-1. Navigate to the **Import** tab in TradeTally
-2. Click **Choose File** and select your CSV
-3. Select your broker from the dropdown:
-   - If your broker matches exactly, select it
-   - If unsure, select **Auto-detect** (recommended)
-   - For custom formats, select **Generic CSV**
-4. **Select Trading Account** (if you have accounts defined):
-   - Choose an account to associate imported trades with
-   - Select **"None (different broker/account)"** if importing for a new/different account
-   - If account is auto-detected in CSV, it will be used automatically
-5. Review the import preview
-6. Click **Import** to confirm
+1. Navigate to the **Import** page in TradeTally
+2. Click **Browse files** (or drag and drop) and select your export file
+3. Choose a **Broker Format**:
+   - Leave it on **Auto-Detect (Recommended)** in most cases
+   - Select your broker only if auto-detection does not work. The **Quick pick** buttons under the dropdown select common brokers.
+   - Select **Generic CSV** for unsupported brokers or your own spreadsheet
+   - Saved custom importers appear at the bottom of the dropdown under **Custom Importers**
+4. **Trading Account** (shown only if you have accounts defined):
+   - **Automatically detect from file** (default) uses the account identifier embedded in each row of the export
+   - Pick a specific account to attach every imported trade to that account, overriding anything in the file
+   - **None (different broker/account)** imports the trades without linking them to any account
+5. **Strategy handling**: choose **Automatically classify**, **Leave blank**, or one of your strategies to apply to every imported trade
+6. **Import notes and descriptions**: turn this on to copy notes or descriptions from the file into each trade's journal notes. It is off by default. Existing notes are never erased when an import updates a trade.
+7. Review the **Pre-import check**, then click **Import Trades**
+
+!!! tip "Remembered Choices"
+    Your **Strategy handling** and **Import notes and descriptions** choices are remembered for your next import and sync across your devices.
+
+!!! info "Pre-import Check"
+    After you choose a file, TradeTally analyzes it before anything is imported and shows:
+
+    - **Estimated rows** in the file
+    - **Format check**: whether the format was recognized and which broker it matches
+    - **Import mode**: the broker format that will be used
+    - **Account**: the account(s) detected in the file, or the account you selected
+    - **Detected columns** from the file header
+
+    If the file contains account identifiers that do not match any of your accounts, a warning lists them and explains that new accounts will be created for them.
+
+!!! warning "Broker Format Mismatch"
+    If you select a specific broker but the file looks like a different broker's export, TradeTally shows a **Broker Format Mismatch** dialog. You can use the detected format (recommended), keep your selection anyway, or cancel.
+
+!!! tip "Unrecognized Files and Custom Importers"
+    If you use **Auto-Detect** or **Generic CSV** and the headers are not recognized, TradeTally opens a column mapping dialog where you match your columns (at minimum symbol, quantity, and price). The mapping is saved as a custom importer so future files with the same layout import in one step. You can view and delete saved importers in the **Custom Importers** section of the Import page.
 
 !!! tip "Account Association"
-    TradeTally automatically detects account columns in CSV files with flexible matching (Account, Account ID, AcctId, etc.). Account identifiers are privacy-redacted to show only the last 4 characters (e.g., `****5678`). New accounts are auto-created when unrecognized identifiers are found during import.
+    TradeTally automatically detects account columns in CSV files with flexible matching (Account, Account ID, AcctId, etc.). Account identifiers are privacy-redacted to show only the last 4 characters (e.g., `****5678`). When the account mode is **Automatically detect from file**, new accounts are auto-created for unrecognized identifiers. No accounts are created when you choose **None**.
 
 ### Step 3: Review Imported Trades
+
+When the import finishes, a results summary shows how many trades were imported, how many duplicates were skipped, and any rows that failed with their reasons.
+
+!!! note "Sell-Only Executions"
+    If the file contains sells with no matching opening buy or existing position, they are listed as **sell-only executions that need review**. Click **Review** to confirm whether each row was a short entry, the close of an existing long, or should be ignored.
+
+Then:
 
 1. Go to **Trade List** to view all imported trades
 2. Verify trade details are correct:
@@ -762,7 +966,9 @@ TradeTally supports importing trades from the following brokers:
 
 ### Generic CSV Format
 
-If your broker is not listed, you can use the generic CSV format:
+If your broker is not listed, you can use the generic CSV format. Generic files can be laid out in either of two ways.
+
+**Completed trades** (one row per round trip, with entry and exit columns):
 
 ```csv
 Symbol,Entry Date,Exit Date,Quantity,Entry Price,Exit Price,P&L,Commission
@@ -770,29 +976,56 @@ AAPL,2025-01-15,2025-01-16,100,150.00,155.00,500.00,2.00
 MSFT,2025-01-15,2025-01-16,50,380.00,385.00,250.00,1.00
 ```
 
-**Required Columns**:
-- `Symbol` or `Ticker`
-- `Entry Date` or `Open Date`
-- `Exit Date` or `Close Date`
-- `Quantity` or `Qty` or `Size`
-- `Entry Price` or `Open Price`
-- `Exit Price` or `Close Price`
+Open/close layouts also work, for example `Open Date`, `Close Date`, `Open Price`, and `Close Price`.
+
+**Executions** (one row per fill, with a side and a single price):
+
+```csv
+Symbol,Date,Side,Quantity,Price,Commission
+AAPL,2025-01-15 09:31:00,Buy,100,150.00,1.00
+AAPL,2025-01-15 10:05:00,Sell,100,155.00,1.00
+```
+
+Execution rows are matched into round-trip trades using position tracking.
+
+**Common Column Names** (for symbol, date, quantity, and price columns, matching ignores case, spaces, and punctuation):
+
+- **Symbol**: `Symbol`, `Ticker`, `Stock`, `Underlying Symbol`, `Instrument`
+- **Date/time**: `Date`, `Trade Date`, `Entry Date`, `Open Date`, `Transaction Date`, `Activity Date`, `Execution Date`, `Date/Time`, `Timestamp`, `Time`, `Exec Time`, `Fill Time`, `Closing Time`
+- **Exit date/time**: `Exit Date`, `Exit Time`, `Close Date`, `Close Time`, `Closed Date`, `Sell Time`
+- **Quantity**: `Quantity`, `Qty`, `Shares`, `Size`, `Volume`, `Lots`, `Filled Qty`, `Fill Qty`
+- **Entry price**: `Entry Price`, `Price`, `Buy Price`, `Open Price`, `Fill Price`, `Avg Price`, `Average Price`, `Trade Price`
+- **Exit price**: `Exit Price`, `Sell Price`, `Close Price`, `Closing Price`
+- **Side**: `Side`, `Direction`, `B/S`, `Buy/Sell`, `Type`, `Action`, `Trans Code`
 
 **Optional Columns**:
-- `P&L` or `Profit Loss`
-- `Commission` or `Fees`
-- `Side` or `Direction` (Long/Short)
+- `P&L`, `PnL`, `Profit`, or `Net`
+- `Commission` / `Comm` and `Fees` / `Fee`
 - `Currency` (for multi-currency trades)
+- `Stop Loss` and `Take Profit`
+- `Notes`, `Description`, or `Comment`
+- `Order ID`
+- An account column (see Account Association above)
+
+!!! tip "Execution Times"
+    - If the time is in a separate time-only column (for example `Execution Time`), it is combined with the row's date. If the file has times but no date column, TradeTally uses a date in the filename (for example `trades-2025-01-15.csv` or `20250115.csv`) when one is present. Otherwise, add a date column.
+    - Column names ending in `UTC` (for example `Entry Date UTC`) are treated as UTC timestamps.
+    - Custom importers also combine a separate execution-time column with your mapped date column, so fills keep their correct order.
 
 ### Date Formats Supported
 
-TradeTally automatically detects and parses various date formats:
+TradeTally automatically detects and parses a wide range of date formats, including:
 
-- `YYYY-MM-DD` (ISO format)
+- `YYYY-MM-DD`, `YYYY/MM/DD`, and `YYYY.MM.DD` (year first)
 - `MM/DD/YYYY` (US format)
-- `DD/MM/YYYY` (European format)
-- `YYYY-MM-DD HH:MM:SS` (with time)
-- `MM/DD/YYYY HH:MM:SS AM/PM`
+- `DD.MM.YYYY` and `DD-MM-YYYY` (European formats)
+- Month names: `July 20, 2026`, `20 July 2026`, `20-Jul-2026`, `16 Dec 2025`
+- Any of the above with a time, including `HH:MM`, `HH:MM:SS`, and `AM/PM`
+- Timezone suffixes such as `EDT`, `EST`, `UTC+02`, `GMT-04`, and numeric offsets like `+05:30`
+- Unix timestamps (seconds or milliseconds) and Excel serial dates
+
+!!! note "Ambiguous Slash Dates"
+    A slash date such as `05/06/2026` is read as month/day (US). Day-first slash dates are recognized when the first number cannot be a month (for example `20/07/2026`). For Generic CSV files with `Open Date` and `Close Date` columns, TradeTally checks all rows to decide whether the file is day-first or month-first.
 
 ### Options and Futures
 
@@ -865,9 +1098,9 @@ During import, TradeTally attempts to resolve CUSIPs using:
 
 ### Manual Resolution
 
-If CUSIPs remain unresolved:
+If CUSIPs remain unresolved, an administrator can map them from the **CUSIP Symbol Mappings** section of the Import page (shown only to administrators):
 
-1. Go to **Import** → **Resolve Unresolved CUSIPs**
+1. Go to **Import** → **CUSIP Symbol Mappings**
 2. View list of unresolved CUSIPs
 3. Click **Add Mapping** for each CUSIP
 4. Enter the correct ticker symbol
@@ -891,13 +1124,11 @@ Mappings are stored in `backend/src/data/cusip_cache.json`
 
 TradeTally prevents duplicate imports:
 
-- Checks for existing trades with same:
-  - Symbol
-  - Entry date/time
-  - Quantity
-  - Price
-- Skips duplicates automatically
-- Shows count of skipped trades
+- Compares each imported trade with your existing trades for the same symbol and instrument type (or the same IBKR contract ID)
+- Matches on individual execution timestamps when execution data is available; otherwise compares entry time, prices, quantity, side, and P&L
+- If an existing trade matches but the file contains **more** executions for it (for example, a position that was still open at your last import and has since been closed), the existing trade is **updated** instead of skipped
+- Duplicate checks are scoped by account: identical executions in two different accounts are not treated as duplicates. Trades without an account identifier are checked across all accounts.
+- Skips duplicates automatically and shows the count of skipped trades in the import results
 
 ## Import Validation
 
@@ -920,29 +1151,15 @@ TradeTally validates imported data:
 
 ## Advanced Import Options
 
-### Filtering Trades
+### Importing Several Files
 
-Before importing, you can filter trades:
-
-- Date range filters
-- Symbol filters
-- Minimum P&L filters
-- Side filters (long/short only)
-
-### Bulk Import
-
-Import multiple CSV files:
-
-1. Select multiple files in file picker
-2. System processes each file sequentially
-3. Combined results shown in preview
-4. Single import confirmation
+The import page accepts one file at a time. To import several exports (for example, one per year), import each file separately. Duplicate detection prevents overlapping date ranges from creating duplicate trades.
 
 ### Re-import
 
 To re-import corrected data:
 
-1. Delete existing trades (if needed)
+1. Delete existing trades (if needed). You can delete an entire import, or several at once, from **Import History** on the Import page.
 2. Import corrected CSV file
 3. Duplicate detection prevents re-importing unchanged trades
 
@@ -961,6 +1178,11 @@ To re-import corrected data:
 - Verify CSV column names
 - Try **Auto-detect** broker format
 - Use generic CSV format with correct columns
+- Export trade, order, fill, or execution history rather than account summaries, balance reports, or open-position snapshots. These reports do not contain the entry and exit executions needed to build trades.
+- Check the failed-row reasons in the import results summary
+
+!!! note "Import Logs"
+    The **View Logs** button in Import History, which shows the server's detailed import logs, is shown only to admin and owner accounts. On a self-hosted instance, sign in with an admin account to use it.
 
 ### Wrong P&L Calculations
 

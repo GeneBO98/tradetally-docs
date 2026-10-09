@@ -6,13 +6,19 @@ TradeTally integrates with several external APIs to provide enhanced features. T
 
 | API | Purpose | Free Tier | Self-Hosted |
 |-----|---------|-----------|-------------|
-| Finnhub | Real-time quotes, CUSIP resolution, sector analysis | Limited (60 calls/min) | **Basic plan required for full features** |
+| Finnhub | Real-time quotes, CUSIP resolution, sector analysis (default market data provider) | Limited (60 calls/min) | **Basic plan required for full features** |
+| Financial Modeling Prep (FMP) | Alternative market data provider | Varies by plan | Optional |
+| Databento | CME futures data for charts, MAE/MFE, replay, and backtesting | Signup credits | Optional |
+| Yahoo Finance | No-cost chart fallback for equities, futures, and forex | No key required | Enabled by default |
 | Alpha Vantage | Chart visualization (fallback) | 25 calls/day | Optional |
 | OpenFIGI | CUSIP resolution | 25,000/month | Recommended |
-| Various AI Providers | AI recommendations | Varies | Optional |
+| CoinGecko | Cryptocurrency prices and charts | Works without a key | Optional |
+| Alpaca Market Data | Live option quotes for open positions | Free account | Optional |
+| Various AI Providers | AI recommendations and analysis | Varies | Optional |
 | Schwab | Automatic trade syncing | Free (requires developer account) | Optional |
 | IBKR | Automatic trade syncing | Free (requires Flex Query setup) | Optional |
 | Trading 212 | Automatic trade syncing | Free (requires an account API key) | Optional |
+| TradeStation, Alpaca, Webull | Automatic trade syncing via OAuth | Requires app credentials from the broker | Optional |
 
 ## Finnhub API (Required for Full Features)
 
@@ -43,15 +49,77 @@ FINNHUB_API_KEY=your_finnhub_api_key
 - **Free Tier**: 60 API calls/minute (limited features)
 - **Basic Plan**: Enhanced limits and features for full TradeTally functionality
 
+### Rate Limits
+
+Set these to match your Finnhub plan. If they are not set, TradeTally uses the free plan limits.
+
+```env
+# Free: 60/min, 1/sec | Basic: 150/min, 30/sec | Professional: 300/min, 60/sec
+FINNHUB_RATE_LIMIT_PER_MINUTE=60
+FINNHUB_RATE_LIMIT_PER_SECOND=1
+```
+
 ### Priority in System
 
 1. Real-time quotes (primary source)
 2. CUSIP resolution (primary after cache)
 3. Sector data for analytics
 
+## Choosing a Market Data Provider
+
+`MARKET_DATA_PROVIDER` selects the instance-wide market data provider used for quotes and charts. Supported values are `finnhub` (default) and `fmp`.
+
+```env
+MARKET_DATA_PROVIDER=finnhub
+```
+
+### Financial Modeling Prep (Optional)
+
+To use Financial Modeling Prep instead of Finnhub:
+
+1. Get an API key at [Financial Modeling Prep](https://site.financialmodelingprep.com/developer/docs)
+2. Add to your `.env` file:
+
+```env
+MARKET_DATA_PROVIDER=fmp
+FMP_API_KEY=your_fmp_api_key
+```
+
+You can also set `FMP_RATE_LIMIT_PER_MINUTE` (default `60`) and `FMP_RATE_LIMIT_PER_SECOND` (default `5`) to match your FMP plan.
+
+## Databento (Optional, Futures)
+
+Databento provides CME futures data (continuous front-month). When configured, it is the first source TradeTally uses for futures charts, and it also enables futures MAE/MFE, trade replay, and backtesting.
+
+1. Create an account at [Databento](https://databento.com/) (signup includes free credits)
+2. Add to your `.env` file:
+
+```env
+DATABENTO_API_KEY=your_databento_api_key
+```
+
+## Yahoo Finance Fallback (Self-Hosted)
+
+Self-hosted instances use Yahoo Finance as a no-cost chart fallback when the configured providers cannot serve candles. It needs no API key and covers equities, futures, and forex, including intraday bars for recent trades. Configured providers are always tried first. It is never used when billing is enabled.
+
+To turn it off:
+
+```env
+YAHOO_FINANCE_ENABLED=false
+```
+
+## Chart Window
+
+The daily chart window is set in days before and after the trade. Raise these if your provider serves more history than the free tiers. Values must be whole numbers from 1 to 1825; anything else falls back to the default.
+
+```env
+CHART_DAILY_LOOKBACK_DAYS=30
+CHART_DAILY_LOOKAHEAD_DAYS=10
+```
+
 ## Alpha Vantage API (Optional)
 
-Alpha Vantage provides chart visualization for free tier users.
+Alpha Vantage is the last chart fallback for equities.
 
 ### Setup
 
@@ -67,13 +135,18 @@ ALPHA_VANTAGE_API_KEY=your_alpha_vantage_api_key
 ### Features Enabled
 
 - **Interactive Candlestick Charts**: Visual trade analysis
-- **Historical Market Data**: Intraday and daily stock prices
+- **Historical Market Data**: Daily stock prices
 - **Trade Performance Overlay**: Entry/exit indicators with P&L
 - **Free Tier**: 25 API calls/day, 5 calls/minute
 - **Smart Caching**: Reduces API usage
 
-!!! note
-    Pro users get exclusive Finnhub access for charts with no Alpha Vantage fallback
+### Intraday Data (Premium Keys Only)
+
+Alpha Vantage intraday data (`TIME_SERIES_INTRADAY`) is a premium endpoint and is off by default. On a free key, the attempt fails and still counts against the 25-request daily allowance. Enable it only with a premium key:
+
+```env
+ALPHA_VANTAGE_INTRADAY_ENABLED=true
+```
 
 ## OpenFIGI API (Recommended)
 
@@ -109,27 +182,77 @@ OpenFIGI is the **recommended CUSIP resolution method** because:
 
 ## AI Provider Configuration
 
-AI features are configured through the web interface (Settings page).
+AI features are configured in the web interface under **Settings** > **AI & Integrations**.
+
+- **AI Provider Settings** - Each user can choose a provider, model, and API key. Users who leave these empty use the admin defaults.
+- **Admin AI Provider Settings** - Admins set the default provider for all users.
+- **CUSIP AI Provider Settings** - A separate provider can be set for AI CUSIP lookups.
+- **Analysis instructions** - Optional instructions that personalize trade reviews and performance analysis.
 
 ### Supported Providers
 
-- **Anthropic Claude**: High-quality analysis and recommendations
-- **OpenAI**: GPT-3.5/GPT-4 for trade analysis
-- **Google Gemini**: Advanced AI with good financial knowledge
-- **Ollama**: Self-hosted local AI models
-- **Custom API**: Bring your own AI provider
+- **Google Gemini**
+- **Anthropic Claude**
+- **OpenAI**
+- **DeepSeek**
+- **Kimi**
+- **Perplexity AI**
+- **Ollama** - Self-hosted local models
+- **LM Studio** - Self-hosted local models
+- **Custom (OpenAI-compatible)** - Any endpoint that implements the OpenAI chat completions API
+- **OpenAI Codex CLI** and **Claude CLI** - Native installs only (see below)
+- **Local (Legacy)** - Older local endpoint option
 
 ### Setup
 
-1. Navigate to **Settings** in TradeTally
-2. Go to **AI Provider Settings**
-3. Select your preferred provider
-4. Enter your API key
-5. Test the connection
+1. Navigate to **Settings** > **AI & Integrations**
+2. In **AI Provider Settings**, select your provider
+3. Optionally enter a model name (required for **Custom**)
+4. Enter your API key, or the API URL for Ollama, LM Studio, and Custom
+5. Click **Save AI Settings**
+
+!!! note "Gemini model names"
+    If the saved Gemini model is a display name or a retired model ID, TradeTally resolves it against the models your API key can use and otherwise uses the newest stable Flash model.
+
+### Local and Private-Network AI Endpoints
+
+Ollama, LM Studio, and Local (Legacy) must use a `localhost` or loopback URL. A Custom provider can point at a public endpoint, or at a loopback or private-network address (RFC1918, Docker networks, IPv6 unique-local).
+
+Local and private endpoints are controlled by `ALLOW_LOCAL_AI_ENDPOINTS`:
+
+```env
+ALLOW_LOCAL_AI_ENDPOINTS=true
+```
+
+- The shipped `.env.example` and `docker-compose.yaml` set it to `false`, so set it to `true` to use Ollama, LM Studio, or a Custom endpoint on your network.
+- Keep it `false` on shared or multi-user deployments where you do not want users to send requests into the server's private network.
+
+For Ollama, enter the server URL such as `http://localhost:11434`. TradeTally sends requests to Ollama's OpenAI-compatible `/v1/chat/completions` endpoint, and a base URL or an old `/api/generate` URL is normalized automatically. LM Studio base URLs are normalized the same way.
+
+!!! tip "Ollama with Docker"
+    Inside the TradeTally container, `localhost` refers to the container itself. To reach an Ollama server running on the Docker host or another machine on your network, select **Custom (OpenAI-compatible)**, set the API URL to the server's private address (for example `http://192.168.1.50:11434/v1`), enter the exact model name, and set `ALLOW_LOCAL_AI_ENDPOINTS=true`.
+
+### Codex CLI and Claude CLI (Native Installs)
+
+On native (non-Docker) installs, admins and owners can select **OpenAI Codex CLI** or **Claude CLI**. TradeTally runs `codex exec` or `claude -p` on the backend host using that CLI's saved authentication, so no API key is entered in TradeTally. The executable must be installed and authenticated for the operating system account that runs the backend. These providers are not included in the standard Docker image.
+
+```env
+# Optional: full paths if the executables are not on the backend's PATH
+CODEX_CLI_PATH=/usr/local/bin/codex
+CLAUDE_CLI_PATH=/usr/local/bin/claude
+# Per-request timeout in milliseconds (default 300000 = 5 minutes)
+AI_CLI_TIMEOUT_MS=300000
+```
+
+### Response Times and Limits
+
+- AI recommendations wait up to 10 minutes for a response, so slow local models on older hardware can finish. If you run TradeTally behind your own reverse proxy, raise its read timeout as described in [Docker Deployment](../deployment/docker.md#proxy-timeouts-for-ai-requests).
+- Journal AI analysis uses the selected model's maximum output length by default. Set `JOURNAL_AI_MAX_TOKENS` to a positive number to cap it; `0` or blank means no cap.
 
 ### Features Enabled
 
 - **AI-Powered Trading Recommendations**: Personalized analysis
+- **Journal Analysis**: AI review of journal entries
 - **Sector Performance Analysis**: Industry-specific insights
 - **Trading Pattern Analysis**: Identify strengths and weaknesses
 - **Multiple Provider Support**: Choose the best AI for your needs
@@ -168,7 +291,7 @@ ENABLE_AI_CUSIP_RESOLUTION=true
 
 Instead of AI CUSIP resolution, use:
 
-1. **OpenFIGI API** (reliable, free, industry standard) ✓
+1. **OpenFIGI API** (reliable, free, industry standard)
 2. **Manual mapping** through the import interface
 3. **Broker-specific formats** that include ticker symbols
 
@@ -273,6 +396,48 @@ Trading 212 sync uses an API key and secret created by the user in Trading 212. 
 - Manual or scheduled syncing
 - Encrypted credential storage
 
+### TradeStation, Alpaca, and Webull (OAuth)
+
+These brokers connect through OAuth, so the server needs app credentials from each broker. Register an app with the broker, set the callback URL shown below, and add the credentials to your `.env`:
+
+```env
+# TradeStation - register at https://api.tradestation.com
+TRADESTATION_CLIENT_ID=
+TRADESTATION_CLIENT_SECRET=
+TRADESTATION_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/tradestation/callback
+
+# Alpaca - register at https://alpaca.markets
+ALPACA_CLIENT_ID=
+ALPACA_CLIENT_SECRET=
+ALPACA_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/alpaca/callback
+
+# Webull - request Webull Connect API credentials from connect.api@webull-us.com
+WEBULL_CLIENT_ID=
+WEBULL_CLIENT_SECRET=
+# App key and secret issued with your Connect application (used to sign requests)
+WEBULL_APP_KEY=
+WEBULL_APP_SECRET=
+WEBULL_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/webull/callback
+# Optional: scope issued with your credentials (default user:trade:wr)
+# WEBULL_SCOPE=user:trade:wr
+# Optional: use Webull's UAT environment during app approval
+# WEBULL_ENVIRONMENT=uat
+```
+
+`BROKER_ENCRYPTION_KEY` is also required. Alpaca offers separate **Alpaca Live** and **Alpaca Paper** connections in **Settings** > **Broker Sync**.
+
+## Other Market Data Keys (Optional)
+
+```env
+# CoinGecko - crypto prices. Works without a key at lower rate limits;
+# a free Demo API key gives a stable 30 calls/min.
+COINGECKO_API_KEY=
+
+# Alpaca Market Data - live option quotes for open positions (free account)
+ALPACA_API_KEY_ID=
+ALPACA_API_SECRET_KEY=
+```
+
 ## CUSIP Resolution Priority
 
 The system uses the following priority for CUSIP resolution:
@@ -291,11 +456,25 @@ The system uses the following priority for CUSIP resolution:
 2. **Cache**: Previously fetched quotes (1-minute cache)
 3. **Fallback**: Display without real-time data if unavailable
 
-### Chart Data
+### Chart Data (Self-Hosted)
 
-1. **Pro Users**: Finnhub Stock Candles API (150 calls/min, 1-minute precision)
-2. **Free Users**: Alpha Vantage API (25 calls/day, limited precision)
-3. **Cache**: Previously fetched chart data with intelligent caching
+**Stocks:**
+
+1. Configured market data provider (Finnhub or FMP). Finnhub candle data requires a paid Finnhub plan.
+2. Yahoo Finance fallback (if `YAHOO_FINANCE_ENABLED` is not `false`)
+3. Alpha Vantage (daily candles unless intraday is enabled)
+
+**Futures:**
+
+1. Databento (if configured)
+2. Configured market data provider
+3. Yahoo Finance fallback
+
+**Forex:** configured market data provider, then Yahoo Finance.
+
+**Crypto:** CoinGecko.
+
+Charts show which provider supplied the data, and explain why when a fallback was used. Previously fetched chart data is cached.
 
 ## Testing Your Configuration
 
@@ -308,7 +487,7 @@ curl "https://finnhub.io/api/v1/quote?symbol=AAPL&token=YOUR_API_KEY"
 ### Test Alpha Vantage Connection
 
 ```bash
-curl "https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol=AAPL&interval=5min&apikey=YOUR_API_KEY"
+curl "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=AAPL&apikey=YOUR_API_KEY"
 ```
 
 ### Test OpenFIGI Connection
@@ -323,7 +502,8 @@ curl -X POST "https://api.openfigi.com/v3/mapping" \
 
 All APIs implement rate limiting to prevent quota exhaustion:
 
-- **Finnhub**: 30 calls/second (built-in)
+- **Finnhub**: Configurable with `FINNHUB_RATE_LIMIT_PER_MINUTE` / `FINNHUB_RATE_LIMIT_PER_SECOND` (defaults to free plan limits)
+- **FMP**: Configurable with `FMP_RATE_LIMIT_PER_MINUTE` / `FMP_RATE_LIMIT_PER_SECOND`
 - **Alpha Vantage**: 5 calls/minute (enforced)
 - **OpenFIGI**: Reasonable limits (enforced)
 - **AI Providers**: Varies by provider
@@ -333,9 +513,10 @@ All APIs implement rate limiting to prevent quota exhaustion:
 ### API Key Not Working
 
 1. Verify key is correctly copied (no extra spaces)
-2. Check API key is in **backend** `.env` file, not frontend
-3. Restart backend server after adding keys
-4. Check API provider dashboard for usage limits
+2. Check API key is in the right `.env` file: the root `.env` for Docker, `backend/.env` for native installs
+3. Restart the backend (or run `docker compose up -d`) after adding keys
+4. For Docker, confirm the variable is listed in the `app` service in `docker-compose.yaml`; unlisted variables do not reach the container
+5. Check API provider dashboard for usage limits
 
 ### CUSIP Resolution Failing
 
@@ -371,7 +552,7 @@ All APIs implement rate limiting to prevent quota exhaustion:
 - API keys provided by platform
 - Higher rate limits
 - No setup required
-- $8/month (or $80/year) for Pro
+- Pro subscription required for Pro features (see [Plans & Billing](../features/billing.md))
 
 ## Next Steps
 

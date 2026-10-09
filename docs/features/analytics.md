@@ -6,37 +6,56 @@ Advanced performance analysis and insights for your trading activity.
 
 The Analytics page provides deep insights into your trading patterns, helping you identify strengths, weaknesses, and opportunities for improvement.
 
+Navigate to **Metrics** > **Performance** to open the Analytics page.
+
+## Page Layout
+
+Charts and tables are grouped into four tabs:
+
+| Tab | Contents |
+|-----|----------|
+| **Overview** | Overview stats and detailed stats |
+| **By Time** | Performance over time, drawdown, daily volume, day of week, hold time, hour of day, and MAE / MFE analysis |
+| **By Symbol & Strategy** | Sector performance, news sentiment correlation (Pro), tag performance, and strategy/setup performance |
+| **By Trade Size** | Trade distribution by price, performance by price, performance by volume, and performance by position size |
+
+### R-Multiple Mode
+
+Open the filter panel and turn on **Display Charts in R-Multiples** to show performance in risk units instead of dollar amounts. R-multiples use each trade's stop loss. See the [Dashboard](dashboard.md#hero-metrics-ribbon) for how R is calculated.
+
 ## Performance Analysis
+
+### Performance Over Time
+
+Cumulative and period P&L, grouped **Daily**, **Weekly**, or **Monthly**.
+
+### Drawdown Analysis
+
+Track peak-to-trough declines in your equity over the selected period.
 
 ### By Hold Time
 
 Analyze performance across different hold durations:
 
-- **< 1 minute**: Scalping trades
-- **1-15 minutes**: Quick day trades
-- **15-60 minutes**: Standard day trades
-- **1-4 hours**: Extended day trades
-- **4-24 hours**: Overnight positions
-- **1-7 days**: Short-term swings
-- **1-4 weeks**: Medium-term swings
-- **1+ months**: Long-term positions
-
-**Metrics for Each Period**:
-- Total trades
-- Win rate
-- Average P&L
-- Total profit/loss
-- Best/worst trade
+- **< 1 min**
+- **1-5 min**
+- **5-15 min**
+- **15-30 min**
+- **30-60 min**
+- **1-2 hours**
+- **2-4 hours**
+- **4-24 hours**
+- **1-7 days**
+- **1-4 weeks**
+- **1+ months**
 
 ### By Day of Week
 
 Identify your most profitable trading days:
 
 - Monday through Friday analysis
-- Win rate per day
-- Average P&L per day
-- Trade volume per day
-- Best performing day highlighted
+- P&L per day
+- Trade count per day
 
 **Use Cases**:
 - Avoid low-performing days
@@ -46,276 +65,171 @@ Identify your most profitable trading days:
 
 ### By Time of Day
 
-Trading performance by hour:
+The **Hour of Day Performance** table breaks down results by the hour each trade was entered (in your timezone setting), so you can compare the open, mid-day, the last hour, and extended-hours trading.
 
-- Market open performance
-- Mid-day patterns
-- Power hour (last hour)
-- After-hours trading
-- Heatmap visualization
+### By Price
 
-### By Price Range
+**Trade Distribution by Price** and **Performance by Price** group trades by entry price:
 
-Performance across different price points:
+- **< $2**
+- **$2-4.99**
+- **$5-9.99**
+- **$10-19.99**
+- **$20-49.99**
+- **$50-99.99**
+- **$100-199.99**
+- **$200+**
 
-- **Micro** (< $5): Penny stocks
-- **Small** ($5-$20): Low-priced stocks
-- **Mid** ($20-$100): Mid-range stocks
-- **Large** ($100-$500): High-priced stocks
-- **Mega** ($500+): Premium stocks
+Entry prices in other currencies are converted to US dollars before bucketing.
 
-**Analysis**:
-- Win rate by price range
-- Optimal price points
-- Risk patterns
-- Commission impact
+### By Volume and Position Size
 
-### By Volume
-
-Trading patterns by volume levels:
-
-- Low volume (< 1M)
-- Medium volume (1M-10M)
-- High volume (10M-50M)
-- Very high volume (> 50M)
+**Performance by Volume** groups trades by the number of shares or contracts traded, from **2-4** up to **20K+**. **Performance by Position Size** groups trades by position value (entry price x quantity, in US dollars) into dollar ranges sized to your largest positions.
 
 **Insights**:
-- Liquidity preferences
-- Slippage analysis
-- Best volume ranges
-- Risk assessment
+- Size preferences
+- Best size ranges
+- Whether results change as size grows
+
+### MAE / MFE Analysis
+
+Maximum adverse excursion (MAE) and maximum favorable excursion (MFE) show how far each trade moved against you and in your favor while it was open:
+
+- **MFE vs. Result** scatter chart with a dashed "Perfect exit" reference line
+- **Exit efficiency** and average profit left on the table for winners
+- Average heat (MAE) on winning trades
+- How far losing trades ran in your favor before closing
+- After-trade continuation (how far price kept moving after you exited)
 
 ## Sector Analysis
 
-### Industry Performance
+### Sector Performance
 
 Break down performance by sector:
 
-- Technology
-- Financial
-- Healthcare
-- Consumer
-- Energy
-- Industrial
-- Materials
-- Real Estate
-- Utilities
-- Communication
-
-**Metrics per Sector**:
-- Total trades
-- Win rate
-- Total P&L
-- Average trade
-- Sector exposure
-
-**Features**:
+- Total P&L and trade count per sector
 - Automatic sector detection via Finnhub
-- Visual sector allocation
-- Performance heatmap
-- Sector rotation insights
+- Symbols are categorized in the background; a progress bar shows how many are categorized, failed, or pending
 
 !!! note "Requirements"
     Requires `FINNHUB_API_KEY` for automatic sector classification
 
-### Top Performing Sectors
+## Tag and Strategy Performance
 
-Ranked list of best sectors:
+- **Tag Performance** -- results for each tag you use
+- **Strategy/Setup Performance** -- results for each strategy and setup
 
-1. Highest total P&L
-2. Best win rate
-3. Most consistent
-4. Highest average trade
+Use these tables to compare setups and confirm which ones actually produce your edge.
 
-### Sector Diversification
+## AI Analysis
 
-Monitor portfolio diversification:
+### AI Assistant
 
-- Sector concentration risk
-- Balanced allocation
-- Over/under exposed sectors
-- Diversification score
+Click **AI Assistant** in the page header to open an AI conversation about the trades matching your current filters. Start an analysis, then ask follow-up questions in the same session. Click **New Analysis** to start over.
 
-## Symbol Analysis
+The Dashboard's **AI Insight of the Day** uses the same AI provider. See [Dashboard](dashboard.md#ai-insight-of-the-day).
 
-### Top Symbols
+### AI Analysis Instructions
 
-Your most traded symbols:
+You can personalize every AI review in **Settings** > **AI & Integrations** > **Analysis instructions**:
 
-- Total trades per symbol
-- Win rate per symbol
-- Total P&L per symbol
-- Average trade size
-- Hold time patterns
+1. Describe your chart colors, trading rules, or the areas you want the AI to focus on (up to 6,000 characters). For example: "Yellow lines indicate support; purple lines indicate resistance. Focus on entry timing and whether I followed my plan."
+2. Click **Save instructions**
 
-### Symbol Profitability
+Saved instructions are applied to new trade reviews, performance analyses, AI insights, and their follow-up conversations. The standard analysis structure and your trade data remain part of every review. Click **Clear instructions** to remove them.
 
-Ranked performance:
-
-- **Top Winners**: Most profitable symbols
-- **Top Losers**: Worst performing symbols
-- **Most Consistent**: Stable performers
-- **Most Volatile**: High variance symbols
-
-### Symbol-Specific Metrics
-
-Deep dive for any symbol:
-
-- Entry/exit price patterns
-- Best entry times
-- Optimal hold duration
-- Win rate trends over time
-- Commission impact
-
-## AI-Powered Recommendations
-
-### Personalized Insights
-
-Get AI-generated recommendations based on:
-
-- Trading profile and preferences
-- Historical performance
-- Sector analysis
-- Pattern recognition
-- Risk tolerance
-
-**Recommendation Types**:
-- Strategy improvements
-- Risk management tips
-- Optimal entry/exit times
-- Sector focus suggestions
-- Performance enhancement
-
-### Trading Psychology Analysis
-
-AI identifies behavioral patterns:
-
-- **Revenge Trading**: Trading after losses
-- **Overconfidence**: Increasing size after wins
-- **Emotional Trading**: Inconsistent patterns
-- **Risk Management**: Position sizing issues
-
-**Alerts**:
-- Pattern detection notifications
-- Risk warnings
-- Behavioral insights
-- Improvement suggestions
+!!! note "Chart Screenshots"
+    When you analyze an individual trade with Google Gemini, OpenAI, or Anthropic Claude, up to five recent screenshots attached to the trade are sent to the provider for visual analysis. Chart legends in your instructions only describe markings that are visible in those images.
 
 ### Setup Requirements
 
-Configure AI provider in Settings:
+Configure an AI provider in **Settings** > **AI & Integrations**. Supported providers:
 
-- Anthropic Claude
-- OpenAI GPT
 - Google Gemini
-- Ollama (local)
-- Custom API
-
-## Advanced Charts
-
-### Cumulative P&L
-
-Track profit/loss over time:
-
-- Daily cumulative P&L
-- Trend lines
-- Moving averages
-- Drawdown periods
-- Recovery phases
-
-### Win Rate Trends
-
-Monitor consistency:
-
-- Win rate over time
-- Rolling averages
-- Trend analysis
-- Anomaly detection
-
-### Risk Metrics
-
-Visualize risk patterns:
-
-- Max drawdown chart
-- Volatility over time
-- Risk-adjusted returns
-- Sharpe ratio trends
-
-### Performance Distribution
-
-Statistical analysis:
-
-- P&L histogram
-- Normal distribution overlay
-- Outlier identification
-- Standard deviation bands
-
-## Comparison Tools
-
-### Period Comparison
-
-Compare different time periods:
-
-- Month over month
-- Quarter over quarter
-- Year over year
-- Custom periods
-
-**Metrics Compared**:
-- Total P&L change
-- Win rate change
-- Trade count change
-- Average trade change
-
-### Strategy Comparison
-
-Compare different strategies:
-
-- Side-by-side performance
-- Risk-adjusted returns
-- Consistency metrics
-- Best strategy identification
-
-### Benchmark Comparison
-
-Compare against benchmarks:
-
-- S&P 500 performance
-- Market indices
-- Custom benchmarks
-- Relative performance
+- Anthropic Claude
+- OpenAI
+- DeepSeek
+- Kimi
+- OpenAI Codex CLI and Claude CLI (native self-hosted installs only; the CLI must be installed and signed in for the account running the backend, and is not included in the Docker image)
+- Ollama
+- LM Studio
+- Perplexity AI
+- Custom (OpenAI-compatible)
 
 ## Filters and Customization
 
-### Advanced Filters
+### Filters
 
-Combine multiple filters:
+Click **Filters** at the top of the page to expand the filter panel. You can combine:
 
-- Date ranges
+- Time period
 - Symbols
-- Strategies
+- Strategies and setups
+- Status (open or closed)
+- Side (long/short)
+- Instrument types and option types
 - Tags
-- Sides (long/short)
-- Instrument types
+- Price, quantity, and P&L ranges
+- Hold time
+- Market session (pre-market, market, post-market)
+- Day of week
 - Sectors
+- News
+- Brokers
+- P&L type
+- Quality grade
+
+A badge on the **Filters** button shows how many filters are active.
+
+**Time Period Options**:
+
+- Today
+- This Month
+- Last Month
+- Custom Range
+- Last 7 Days
+- Last 30 Days
+- Last 90 Days
+- Year to Date
+- Last Year
+- All Time
+
+**This Month** and **Last Month** cover full calendar months using your local dates. When you return to the page later, a saved month preset is recalculated, so "This Month" always means the current month.
+
+The global account filter in the navigation bar also applies to all analytics. Trades from accounts with **Include in reports** turned off (including archived accounts) are left out. See [Trading Accounts](accounts.md#archiving-an-account).
+
+### Chart Layout
+
+- **Reorder Charts** -- drag chart sections into the order you prefer, then click **Done**
+- **Chart Visibility & Size** -- show or hide each stat block, chart, and table, and switch charts between **Full Width** and **Half Width**
+- **Reset to Default** -- restore the default layout
 
 ### Metric Preferences
 
-Customize calculations:
+Customize calculations in **Settings** > **General** > **Analytics Preferences**:
 
 - **Average vs. Median**: Choose statistical method
-- **Include Fees**: With/without commissions
-- **Time Zones**: Local vs. market time
-- **Currency**: Display currency
+- **Breakeven Tolerance**: How close to zero a trade must be to count as breakeven (see below)
+- **Display Currency**: Convert trade amounts to your display currency when an exchange rate is available
 
-### Export Options
+### Breakeven Tolerance
 
-Export analytics data:
+Trades that finish close to zero can be counted as breakeven instead of wins or losses. Choose the unit with the **Ticks / Dollars** toggle:
 
-- PDF reports
-- CSV data exports
-- Chart images
-- Custom reports
+**Ticks** (default):
+- Trades whose gross P&L falls within this many ticks of zero are breakeven
+- Applies to instruments with a tick size and point value, such as futures
+- **Per-Instrument Overrides** let you set a different tolerance per underlying symbol (for example, 2 ticks on ES but 5 on NQ). Instruments not listed use the default.
+
+**Dollars**:
+- Trades whose gross P&L falls within plus or minus this dollar amount are breakeven
+- Applies to stocks, options, futures, and combined multi-leg positions
+
+In both modes, commissions and fees are ignored, and a value of 0 counts only exact breakeven trades. Breakeven trades are excluded from win and loss counts across the dashboard, analytics, and trade management statistics.
+
+## Allocation Report
+
+If you use the optional trade allocations feature, the **Allocation report** (`/metrics/allocations`) shows proportional results for each allocation group. Normal analytics are unchanged by allocations. See [Trading Accounts](accounts.md#trade-allocations-optional).
 
 ## Best Practices
 
@@ -325,7 +239,7 @@ Establish routine:
 
 - **Daily**: Quick dashboard review
 - **Weekly**: Detailed performance analysis
-- **Monthly**: Deep dive with AI recommendations
+- **Monthly**: Deep dive with the AI Assistant, using the **This Month** or **Last Month** period
 - **Quarterly**: Strategy review and adjustments
 
 ### Focus Areas
@@ -340,7 +254,7 @@ Establish routine:
 - Fine-tuning strategies
 - Sector optimization
 - Risk-adjusted returns
-- Advanced pattern recognition
+- Exit efficiency (MAE / MFE)
 
 ### Action Steps
 
@@ -358,7 +272,7 @@ TradeTally offers several specialized analytics modules beyond the core analytic
 
 ### Behavioral Analytics (Pro)
 
-Deep pattern detection for trading psychology, including revenge trading, overconfidence, and loss aversion analysis. See the dedicated [Behavioral Analytics](behavioral-analytics.md) page.
+Deep pattern detection for trading psychology, including revenge trading, overconfidence, loss aversion analysis, and a session activity timeline. See the dedicated [Behavioral Analytics](behavioral-analytics.md) page.
 
 ### Monthly Performance
 
@@ -389,7 +303,7 @@ Track milestones and compete with peers through the XP-based achievement system 
 - Wait for rate limit reset
 - Verify symbol validity
 
-### AI Recommendations Not Working
+### AI Analysis Not Working
 
 **Causes**:
 - AI provider not configured
@@ -397,7 +311,7 @@ Track milestones and compete with peers through the XP-based achievement system 
 - Insufficient trade data
 
 **Solutions**:
-- Configure AI provider in Settings
+- Configure AI provider in **Settings** > **AI & Integrations**
 - Verify API key is correct
 - Import more trades for analysis
 
@@ -406,13 +320,25 @@ Track milestones and compete with peers through the XP-based achievement system 
 **Causes**:
 - No data for selected period
 - Filters too restrictive
+- Chart hidden in **Chart Visibility & Size**
 - Browser compatibility
 
 **Solutions**:
 - Expand date range
 - Clear filters
+- Re-enable the chart or click **Reset to Default**
 - Try different browser
 - Check browser console
+
+### Statistics Differ from Expectations
+
+**Causes**:
+- An account is excluded from reports or archived
+- Breakeven tolerance is counting near-zero trades as breakeven
+
+**Solutions**:
+- Check **Include in reports** on the [Trading Accounts](accounts.md) page
+- Review **Breakeven Tolerance** in Settings
 
 ## Next Steps
 

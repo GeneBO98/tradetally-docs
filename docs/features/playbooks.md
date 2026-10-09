@@ -6,7 +6,7 @@ Define structured trading setups with checklists and hard rules, then score trad
 
 Playbooks are formalized descriptions of your trading strategies. Each playbook defines the conditions a trade should meet -- side, timeframe, risk parameters, and a step-by-step checklist. After closing a trade, you review it against the relevant playbook to get an adherence score that quantifies how well you followed your plan.
 
-Navigate to **Playbooks** from the main sidebar.
+Navigate to **Analysis** > **Playbooks & Grading** (Pro) in the sidebar. The page is titled **Playbooks & Grading Profiles**.
 
 ## Why Use Playbooks
 

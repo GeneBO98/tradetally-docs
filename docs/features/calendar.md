@@ -4,7 +4,7 @@ Visualize your trading performance across time with a color-coded calendar view.
 
 ## Overview
 
-The **Calendar** page displays your trading activity as a year-at-a-glance heatmap, with each day colored by its net profit or loss. Expand any month into a detailed weekly grid to analyze day-by-day results, or click individual days to drill down into the specific trades that contributed to that day's performance.
+The **Calendar** page displays your trading activity as a year-at-a-glance heatmap, with each day colored by its profit or loss (net by default, or gross -- see [Net and Gross P&L](#net-and-gross-pl)). Expand any month into a detailed weekly grid to analyze day-by-day results, or click individual days to drill down into the specific trades that contributed to that day's performance.
 
 ## Yearly Overview
 
@@ -29,27 +29,43 @@ Three summary cards appear at the top of the expanded month:
 
 | Card | Description |
 |------|-------------|
-| Monthly P&L | Net profit and loss for the displayed month |
+| Monthly Net P&L / Gross P&L | Profit and loss for the displayed month, after or before commissions and fees. Click the card to switch between net and gross. |
 | Avg Initial Risk | Average dollar risk across trades with stop losses set |
-| Year To Date | Cumulative P&L through the displayed month |
+| Year To Date | Cumulative net or gross P&L through the displayed month |
 
 ### Weekly Grid
 
 The expanded grid displays five weekday columns plus a weekly total column:
 
 - Each day cell shows the date, dollar P&L (or R-value), and trade count
-- The rightmost column shows the aggregated weekly P&L or R-value
+- The rightmost column (**Week Net P/L** or **Week Gross P/L**) shows the aggregated weekly P&L or R-value
 - Navigate between months using the left and right arrows next to the month name
 
 ### Color Coding
 
-Days are color-coded based on their net P&L:
+Days are color-coded based on the P&L type currently shown (net or gross):
 
 - **Green** -- Profitable day (darker green indicates higher profit)
 - **Red** -- Losing day (darker red indicates larger loss)
 - **Neutral/Gray** -- No trades on this day
 
 The color intensity scales with the magnitude of the day's P&L, providing an immediate visual sense of which days were significantly positive or negative.
+
+## Net and Gross P&L
+
+By default the calendar shows **Net P&L** (after commissions and fees). Click the **Net P&L** button in the top-right corner, or the monthly P&L card in the expanded month view, to switch to **Gross P&L** (before commissions and fees). Click again to switch back.
+
+When gross P&L is selected:
+
+- Day cells, the yearly heatmap colors, and weekly totals use gross P&L
+- The monthly card reads "Gross P&L" with the caption "Before commissions and fees"
+- The Year To Date card shows gross P&L through the displayed month
+- The day detail modal shows each trade's gross P&L and a "Total Gross P&L for day"
+
+Your choice is remembered in this browser.
+
+!!! tip "Seeing the Cost of Trading"
+    Comparing a month in gross and net mode shows how much commissions and fees are taking out of your results. A day that is green in gross mode but red in net mode was profitable before costs only.
 
 ## R-Value Toggle
 
@@ -63,7 +79,8 @@ When R-value mode is active:
 - Day cells display R-multiples instead of dollar amounts
 - Weekly totals show aggregated R-values
 - The monthly summary card switches to "Performance in R"
-- The toggle button text changes to "Show P&L ($)" to switch back
+- The Net/Gross P&L button is hidden while R mode is on
+- The toggle button text changes to "Show Net P&L ($)" or "Show Gross P&L ($)" to switch back
 
 !!! note "R-Value Availability"
     R-values require trades with stop loss data. Days containing trades without stop losses show dollar P&L even in R-value mode, or display "No R data" for individual trades.
@@ -75,12 +92,12 @@ Click any day with trades to open a modal listing every trade that contributed t
 - **Symbol** -- Ticker traded
 - **Side** -- Long or short badge
 - **Partial Exits** -- Indicator if the trade had multiple exits, with exit count
-- **P&L** -- Dollar amount or R-value depending on the active toggle
+- **P&L** -- Net or gross dollar amount, or R-value, depending on the active toggles
 - **Risk Amount** -- Initial risk in dollars (if stop loss was set)
 
 The modal footer displays:
 
-- Total P&L (or total R) for the day
+- Total net or gross P&L (or total R) for the day
 - Average initial risk across trades with stop loss data
 
 Click any trade row to navigate directly to that trade's detail page. The modal can be expanded to full-screen using the expand button for easier viewing when many trades occurred on a single day.
@@ -125,7 +142,7 @@ The calendar is one of the most powerful tools for identifying patterns in your 
 - The yearly heatmap makes seasonal patterns visually obvious
 
 !!! tip "Combine with the Journal"
-    Use the calendar alongside the [Journal](../features/analytics.md) to correlate your best and worst days with market conditions, emotional state, and trading notes. Days that stand out on the calendar are worth reviewing in detail.
+    Use the calendar alongside the [Journal](journal.md) to correlate your best and worst days with market conditions, emotional state, and trading notes. Days that stand out on the calendar are worth reviewing in detail.
 
 ## Navigation from Other Pages
 

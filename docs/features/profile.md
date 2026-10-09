@@ -4,7 +4,20 @@ Manage your account information, security settings, and public trading presence.
 
 ## Overview
 
-The **Profile** page is your central hub for account management. From here you can update your personal information, configure security features like two-factor authentication and passkeys, manage your subscription, and control how your trading activity is shared publicly.
+The **Profile** page is your central hub for account management. From here you can update your personal information, configure security features like two-factor authentication and passkeys, manage API keys and notification preferences, manage your subscription, and control how your trading activity is shared publicly.
+
+The page is organized into four tabs:
+
+| Tab | Contents |
+|-----|----------|
+| **Profile** | Profile picture, profile information, subscription (when billing is enabled), and the Danger Zone for deleting your account |
+| **Security** | Two-factor authentication, passkeys, and API keys |
+| **Notifications** | Notification preferences and, for Pro users, price alert webhook destinations |
+| **Trading Profile** | Risk tolerance, experience level, average position size, after-trade excursion tracking, trading strategies, styles, markets, goals, and sector preferences |
+
+## Profile Picture
+
+Upload a PNG, JPG, or WebP image (up to 50 MB) from the **Profile** tab. The image is resized to 512x512 and is used in the navigation bar and on your public profile. Click **Save photo** to apply it, or **Remove photo** to return to the initials avatar.
 
 ## Profile Information
 
@@ -22,7 +35,7 @@ The **Profile** page is your central hub for account management. From here you c
 
 ### Updating Your Profile
 
-1. Navigate to **Profile** from the user menu
+1. Navigate to **Profile** from the user menu and open the **Profile** tab
 2. Modify any of the editable fields
 3. Click **Update Profile** to save changes
 
@@ -64,8 +77,8 @@ Two-factor authentication adds an extra layer of security by requiring a code fr
 
 ### Enabling 2FA
 
-1. Navigate to **Profile**
-2. Scroll to the **Two-Factor Authentication** section
+1. Navigate to **Profile** and open the **Security** tab
+2. Find the **Two-Factor Authentication** section
 3. Click **Enable 2FA**
 4. Scan the QR code with your authenticator app (Google Authenticator, Authy, etc.)
 5. Enter the verification code to confirm setup
@@ -102,8 +115,8 @@ The Passkeys section displays all registered passkeys with:
 
 ### Adding a Passkey
 
-1. Navigate to **Profile**
-2. Scroll to the **Passkeys** section
+1. Navigate to **Profile** and open the **Security** tab
+2. Find the **Passkeys** section
 3. Click **Add passkey**
 4. Follow your browser or device prompt to register the credential
 5. The new passkey appears in your list
@@ -117,12 +130,19 @@ The Passkeys section displays all registered passkeys with:
 !!! info "Browser Support"
     Passkey support depends on your browser and operating system. Most modern browsers on recent OS versions support passkeys. Check your browser documentation for compatibility details.
 
+!!! note "Face ID and Touch ID in the iOS App"
+    The iOS app can also offer Face ID or Touch ID sign-in after you log in with your password. This is separate from passkeys and is set up in the app. See [Mobile App](mobile.md#biometric-login).
+
+## API Keys
+
+The **Security** tab also lists your personal API keys (a Pro feature). Each key shows its name, key prefix, permissions, last used date, and expiration. You can **Create API Key**, **Deactivate** or **Activate** a key, or **Delete** it. See [API Keys and Webhooks](api-webhooks.md) for details.
+
 ## Subscription Management
 
 !!! note "Hosted Instances Only"
     The subscription section only appears on instances where billing is enabled. Self-hosted users will not see this section.
 
-When billing is available, the Profile page displays your current subscription status:
+When billing is available, the **Profile** tab displays your current subscription status:
 
 - **Current Plan** -- Your active plan name (e.g., Pro Plan)
 - **Status** -- Active, cancelled, or expiring
@@ -132,8 +152,14 @@ When billing is available, the Profile page displays your current subscription s
 From this section you can:
 
 - View your current plan details
-- Manage your subscription through the billing portal
+- Click **Manage Subscription** to open the billing portal, or **View Billing Details** to open the Billing page
 - See cancellation status if applicable
+
+If you do not have a web subscription, the section shows one of the following instead:
+
+- **Pro Trial Active** -- days remaining and the trial expiration date, with an option to upgrade before the trial ends
+- **Pro Plan** -- you have Pro access from another source, such as an administrator override or an App Store subscription
+- **Free Plan** -- an option to start the free trial (if you have not used it) or upgrade to Pro
 
 ## Community Features
 
@@ -143,11 +169,26 @@ Your profile connects you to the broader TradeTally community:
 - **Leaderboard Participation** -- Your anonymous leaderboard name links back to your gamification activity (see [Leaderboards](leaderboards.md))
 - **Peer Comparisons** -- Other users with similar trading characteristics can find you through filtered peer groups
 
-## Settings Related to Profile
+## Deleting Your Account
 
-Several settings that affect your profile experience are managed from the **Settings** page rather than the Profile page:
+The **Danger Zone** at the bottom of the **Profile** tab permanently deletes your account, including all trades, analytics data, and settings. This cannot be undone.
 
-- **Theme color** -- Customizes the accent color across the application
-- **Dark mode** -- Toggle between light and dark appearance
-- **Account deletion** -- Permanently remove your account and all data
-- **Data export** -- Download a complete backup of your trading data
+1. Click **Delete My Account**
+2. Enter your password to confirm
+3. Click **Delete Account**
+
+Your account is deleted immediately and you are logged out.
+
+- For security, deletion attempts are limited to 5 per 15 minutes.
+- If you have an active web (Stripe) subscription, it is canceled as part of the deletion so you are not billed again. If the subscription cannot be canceled at that moment, the account is not deleted and you are asked to try again or contact support.
+- App Store subscriptions are billed by Apple. Cancel them in your Apple account settings.
+
+!!! tip "Export First"
+    Download a backup of your data from **Settings** before deleting your account. Deleted accounts cannot be restored.
+
+## Related Settings
+
+Some settings that affect your experience live outside the Profile page:
+
+- **Dark mode** -- Toggle between light and dark appearance from the button in the sidebar
+- **Data export** -- Download a complete backup of your trading data from the **Settings** page
