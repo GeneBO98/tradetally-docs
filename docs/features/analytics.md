@@ -6,7 +6,11 @@ Advanced performance analysis and insights for your trading activity.
 
 The Analytics page provides deep insights into your trading patterns, helping you identify strengths, weaknesses, and opportunities for improvement.
 
-Navigate to **Metrics** > **Performance** to open the Analytics page.
+Navigate to **Reports** > **Performance** to open the Analytics page.
+
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
+
+![Analytics page with the Overview tab open](../assets/images/screenshots/analytics.png)
 
 ## Page Layout
 
@@ -14,14 +18,16 @@ Charts and tables are grouped into four tabs:
 
 | Tab | Contents |
 |-----|----------|
-| **Overview** | Overview stats and detailed stats |
-| **By Time** | Performance over time, drawdown, daily volume, day of week, hold time, hour of day, and MAE / MFE analysis |
-| **By Symbol & Strategy** | Sector performance, news sentiment correlation (Pro), tag performance, and strategy/setup performance |
+| **Overview** | Overview stats, detailed stats, and the What-If Mistake Simulator (Pro) |
+| **By Time** | Performance over time, drawdown, daily volume, day of week (Pro), hold time, hour of day (Pro), and MAE / MFE analysis (Pro) |
+| **By Symbol & Strategy** | Sector performance (Pro), news sentiment correlation (Pro), tag performance, and strategy/setup performance (Pro) |
 | **By Trade Size** | Trade distribution by price, performance by price, performance by volume, and performance by position size |
+
+On free tradetally.io accounts, sections marked Pro show a short description of the feature in place of the chart.
 
 ### R-Multiple Mode
 
-Open the filter panel and turn on **Display Charts in R-Multiples** to show performance in risk units instead of dollar amounts. R-multiples use each trade's stop loss. See the [Dashboard](dashboard.md#hero-metrics-ribbon) for how R is calculated.
+Turn on **Show charts in R-multiples** in the toolbar under the **Filters** card to show performance in risk units instead of dollar amounts. R-multiples use each trade's stop loss. See the [Dashboard](dashboard.md#hero-metrics-ribbon) for how R is calculated.
 
 ## Performance Analysis
 
@@ -31,7 +37,7 @@ Cumulative and period P&L, grouped **Daily**, **Weekly**, or **Monthly**.
 
 ### Drawdown Analysis
 
-Track peak-to-trough declines in your equity over the selected period.
+Track peak-to-trough declines in your equity over the selected period. In R-multiple mode the drawdown is measured in R and uses only trades that have a stop loss. If no trade in the range has one, the chart says so instead of drawing empty axes.
 
 ### By Hold Time
 
@@ -49,7 +55,7 @@ Analyze performance across different hold durations:
 - **1-4 weeks**
 - **1+ months**
 
-### By Day of Week
+### By Day of Week (Pro)
 
 Identify your most profitable trading days:
 
@@ -63,7 +69,7 @@ Identify your most profitable trading days:
 - Identify weekly patterns
 - Optimize trading schedule
 
-### By Time of Day
+### By Time of Day (Pro)
 
 The **Hour of Day Performance** table breaks down results by the hour each trade was entered (in your timezone setting), so you can compare the open, mid-day, the last hour, and extended-hours trading.
 
@@ -91,19 +97,29 @@ Entry prices in other currencies are converted to US dollars before bucketing.
 - Best size ranges
 - Whether results change as size grows
 
-### MAE / MFE Analysis
+### MAE / MFE Analysis (Pro)
 
 Maximum adverse excursion (MAE) and maximum favorable excursion (MFE) show how far each trade moved against you and in your favor while it was open:
 
 - **MFE vs. Result** scatter chart with a dashed "Perfect exit" reference line
+- **MAE Distribution: Winners** (how much heat your winning trades took)
 - **Exit efficiency** and average profit left on the table for winners
-- Average heat (MAE) on winning trades
 - How far losing trades ran in your favor before closing
-- After-trade continuation (how far price kept moving after you exited)
+- After-trade continuation (how far price kept moving after you exited, within the configured post-exit window)
+
+Options above the charts:
+
+| Option | What it does |
+|--------|--------------|
+| Currency code (for example USD) / **Points** / **R-Multiples** | Show values in your display currency, in futures points, or in R. Points are available only when every trade shown is a futures trade with a quantity and point value. R needs a stop loss on the trades. |
+| **Hide outliers** | Leave out trades whose MAE, MFE, or result is orders of magnitude beyond the rest (often bad data) from the stats and charts. A note lists the hidden symbols, with a **Show all** link. |
+| **Log scale** | Compress large values so small and very large moves are readable on the same chart |
+
+Click **How to read this** for an explanation of each measurement. MAE and MFE come from values you enter on a trade or are calculated for closed trades when market data is available.
 
 ## Sector Analysis
 
-### Sector Performance
+### Sector Performance (Pro)
 
 Break down performance by sector:
 
@@ -117,17 +133,37 @@ Break down performance by sector:
 ## Tag and Strategy Performance
 
 - **Tag Performance** -- results for each tag you use
-- **Strategy/Setup Performance** -- results for each strategy and setup
+- **Strategy/Setup Performance** (Pro) -- results for each strategy and setup
 
 Use these tables to compare setups and confirm which ones actually produce your edge.
 
+## What-If Mistake Simulator (Pro)
+
+The **What-If Mistake Simulator** on the Overview tab replays the trades in the current filters with rules you choose, and compares your actual equity curve with the result. It needs at least 2 closed trades.
+
+![What-If Mistake Simulator with a daily loss limit turned on](../assets/images/screenshots/what-if-simulator.png)
+
+**Rules you could follow** (the impact of each rule on its own is shown beside it):
+
+| Rule | What it simulates |
+|------|-------------------|
+| **Daily loss limit** | Stop trading for the day after losing a set dollar amount |
+| **Max trades per day** | Stop after a set number of trades each day |
+| **Time cutoff** | No new entries from a chosen time of day |
+| **Skip broken-playbook trades** | Remove reviewed trades where the plan was marked as not followed or the adherence score was low (see [Playbooks](playbooks.md)) |
+| **Skip trades tagged** | Remove trades with a mistake tag you choose, such as `#fomo`. A tag needs at least two trades. |
+
+**Patterns found in your history** suggests trades to remove based on what already happened, such as post-loss re-entries, oversized losses, your worst symbol, or your worst entry hour. These are hindsight choices, so treat them as a guide rather than a forecast.
+
+As you turn rules and patterns on, the card shows actual and simulated P&L, win rate, the number of trades skipped, and both equity curves. Click **Reset** to clear your choices.
+
 ## AI Analysis
 
-### AI Assistant
+### AI Assistant (Pro)
 
-Click **AI Assistant** in the page header to open an AI conversation about the trades matching your current filters. Start an analysis, then ask follow-up questions in the same session. Click **New Analysis** to start over.
+Click **AI Assistant** in the toolbar to open an AI conversation about the trades matching your current filters. Start an analysis, then ask follow-up questions in the same session. Click **New Analysis** to start over. For questions beyond the current filters, such as a stock you hold, use [AI Chat](ai-chat.md).
 
-The Dashboard's **AI Insight of the Day** uses the same AI provider. See [Dashboard](dashboard.md#ai-insight-of-the-day).
+The Dashboard's **AI Insight of the Day** can also use your AI provider. See [Dashboard](dashboard.md#ai-insight-of-the-day-pro).
 
 ### AI Analysis Instructions
 
@@ -179,7 +215,7 @@ Click **Filters** at the top of the page to expand the filter panel. You can com
 - P&L type
 - Quality grade
 
-A badge on the **Filters** button shows how many filters are active.
+A badge on the **Filters** button shows how many filters are active. The price, quantity, P&L, hold time, market session, day of week, option type, sector, news, broker, P&L type, and quality grade filters are the Advanced Filters (Pro); see [Trades](trades.md#filters).
 
 **Time Period Options**:
 
@@ -200,9 +236,10 @@ The global account filter in the navigation bar also applies to all analytics. T
 
 ### Chart Layout
 
-- **Reorder Charts** -- drag chart sections into the order you prefer, then click **Done**
-- **Chart Visibility & Size** -- show or hide each stat block, chart, and table, and switch charts between **Full Width** and **Half Width**
-- **Reset to Default** -- restore the default layout
+The toolbar under the **Filters** card has the layout controls:
+
+- **Reorder Charts** -- drag chart sections into the order you prefer, then click **Done**. While reordering, **Reset to Default** restores the default order.
+- **Show/Hide Charts** -- opens the **Chart Visibility & Size** dialog, where you show or hide each stat block, chart, and table, switch charts between **Full Width** and **Half Width**, or click **Reset to Defaults**
 
 ### Metric Preferences
 
@@ -227,6 +264,43 @@ Trades that finish close to zero can be counted as breakeven instead of wins or 
 
 In both modes, commissions and fees are ignored, and a value of 0 counts only exact breakeven trades. Breakeven trades are excluded from win and loss counts across the dashboard, analytics, and trade management statistics.
 
+## Trade Management (Pro)
+
+**Reports** > **Trade Management** analyzes how well you executed and managed trades, measured in R. It uses the same **Filters** panel as the Performance page.
+
+### R-Multiple Performance
+
+A cumulative chart of your filtered trades with three lines and summary figures:
+
+- **Actual R (Net)**: the R you actually achieved, after commissions and fees
+- **Target R (Net)**: the R you planned for, based on which level was hit first
+- **Management R**: actual R minus planned R, which shows whether your management added or gave back R
+- **R Left on Table**: target R minus actual R, for trades that have a take profit
+
+Only trades with a stop loss are included. See the R calculation rules in the [Dashboard](dashboard.md#hero-metrics-ribbon) note.
+
+### Individual Trade Analysis
+
+Pick a closed trade under **Select a Trade to Analyze** to see:
+
+- A candlestick chart with your entry, exit, stop, and targets (not shown for grouped multi-leg positions or unsupported instruments)
+- **R-Multiple Analysis**: actual R against target R, and the R comparison
+- **Trade Summary**: entry and exit, quantity, risk amount, risk:reward, actual and target P&L, and the **Trade Management Impact**. You can edit the stop loss and take profit here.
+- Which level was hit first (take profit or stop loss). It is worked out from chart data when available, and you can set it manually.
+- Any TradingView charts attached to the trade
+
+If a trade has no stop loss, a form asks for one before the analysis runs. You can set a single take profit or **Multiple Targets**, use the **Quick set stop loss** buttons (1%, 2%, 3%, or 5% risk), and click **Save & Analyze**.
+
+## Monthly Performance
+
+**Reports** > **Monthly** shows one year at a time:
+
+- Year totals: total P&L (or total R), total trades, win rate, best trade, and worst trade
+- A month-by-month chart of P&L and win rate
+- A **Month-by-Month Breakdown** table with trades, wins, losses, breakeven, win rate, total and average P&L, average win and loss, average and total R, and trading days
+
+Choose the **Year**, filter by **Tags** or **Strategy / Setup**, and click **Show R** to switch the figures to R-multiples.
+
 ## Allocation Report
 
 If you use the optional trade allocations feature, the **Allocation report** (`/metrics/allocations`) shows proportional results for each allocation group. Normal analytics are unchanged by allocations. See [Trading Accounts](accounts.md#trade-allocations-optional).
@@ -239,7 +313,7 @@ Establish routine:
 
 - **Daily**: Quick dashboard review
 - **Weekly**: Detailed performance analysis
-- **Monthly**: Deep dive with the AI Assistant, using the **This Month** or **Last Month** period
+- **Monthly**: Review **Reports** > **Monthly**, then go deeper with the AI Assistant using the **This Month** or **Last Month** period
 - **Quarterly**: Strategy review and adjustments
 
 ### Focus Areas
@@ -274,20 +348,16 @@ TradeTally offers several specialized analytics modules beyond the core analytic
 
 Deep pattern detection for trading psychology, including revenge trading, overconfidence, loss aversion analysis, and a session activity timeline. See the dedicated [Behavioral Analytics](behavioral-analytics.md) page.
 
-### Monthly Performance
-
-Month-by-month breakdown of trading results with comparison tools and trend identification.
-
 ### Year Wrapped
 
-Annual summary of your trading year, including top trades, achievements earned, and key statistics. Available at the end of each calendar year.
+A year-in-review summary of your trading, including top trades, monthly results, and key statistics. From December 17 to 31 a banner on the [Dashboard](dashboard.md#year-wrapped-banner) opens it. You can open any year at `/year-wrapped/<year>`.
 
 ### Gamification & Achievements
 
 Track milestones and compete with peers through the XP-based achievement system and leaderboards. See the dedicated [Leaderboards & Achievements](leaderboards.md) page.
 
-!!! note "Requirements"
-    Enable with `ENABLE_GAMIFICATION=true` in backend `.env`
+!!! note "Self-hosted"
+    Gamification is on by default. Set `ENABLE_GAMIFICATION=false` in `.env` to turn it off.
 
 ## Troubleshooting
 

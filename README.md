@@ -5,14 +5,19 @@ This repository contains the documentation for TradeTally, built with MkDocs and
 ## Prerequisites
 
 - Python 3.9+
-- `mkdocs`
-- `mkdocs-material`
-- `mkdocs-minify-plugin`
 
-Install dependencies if needed:
+Install the dependencies listed in `requirements.txt` (MkDocs, Material for MkDocs, PyMdown Extensions, and the minify plugin):
 
 ```bash
-pip install mkdocs mkdocs-material mkdocs-minify-plugin
+pip install -r requirements.txt
+```
+
+Using a virtual environment is recommended:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Local Development
@@ -23,20 +28,33 @@ pip install mkdocs mkdocs-material mkdocs-minify-plugin
 ./serve.sh
 ```
 
+The site is served at `http://127.0.0.1:8000` and reloads as you edit.
+
 ### Build the static site
 
 ```bash
 ./build.sh
 ```
 
-Both scripts now use `mkdocs` from your `PATH`. You can also override the executable with `MKDOCS_PATH=/path/to/mkdocs`.
+Both scripts use `mkdocs` from your `PATH`. You can also override the executable with `MKDOCS_PATH=/path/to/mkdocs`.
 
 ## Project Structure
 
 ```text
 tradetally-docs/
-├── docs/
-├── mkdocs.yml
+├── .github/workflows/   # Deployment workflow
+├── docs/                # Documentation pages (Markdown)
+│   ├── assets/          # Images and screenshots
+│   ├── deployment/      # Docker, administration, backup and restore
+│   ├── features/        # Feature guides
+│   ├── getting-started/ # Native installation and API configuration
+│   ├── stylesheets/     # Custom CSS
+│   ├── usage/           # Importing trades
+│   └── index.md         # Overview page
+├── overrides/           # Material theme template overrides
+├── mkdocs.yml           # Site configuration and navigation
+├── requirements.txt     # Python dependencies
+├── Dockerfile
 ├── build.sh
 └── serve.sh
 ```
@@ -46,4 +64,4 @@ tradetally-docs/
 - **Live Demo**: https://tradetally.io
 - **GitHub**: https://github.com/GeneBO98/tradetally
 - **Docker Hub**: https://hub.docker.com/r/potentialmidas/tradetally
-- **Forum**: https://forum.tradetally.io
+- **Forum**: https://tradetally.io/forum

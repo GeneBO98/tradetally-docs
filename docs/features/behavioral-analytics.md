@@ -4,20 +4,23 @@ Identify destructive trading patterns, understand your psychological tendencies,
 
 ## Overview
 
-Behavioral Analytics is a **Pro feature** that examines your completed trades to detect harmful psychological patterns such as revenge trading, overconfidence, loss aversion, and emotional decision-making. Rather than relying on self-reporting, TradeTally automatically analyzes your trade history to surface patterns you might not notice on your own.
+Behavioral Analytics **(Pro)** examines your completed trades to detect harmful psychological patterns such as revenge trading, overconfidence, loss aversion, and emotional decision-making. Rather than relying on self-reporting, TradeTally automatically analyzes your trade history to surface patterns you might not notice on your own.
 
-!!! info "Pro Feature"
-    Behavioral Analytics requires a Pro tier subscription. Self-hosted users must also set `FEATURES_BEHAVIORAL_ANALYTICS_ENABLED=true` in their environment configuration.
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
-Navigate to **Metrics** > **Behavioral** to access the full behavioral analytics dashboard.
+Navigate to **Reports** > **Behavioral** to open the behavioral analytics dashboard.
+
+![Behavioral Analytics Overview tab](../assets/images/screenshots/behavioral.png)
 
 The page is organized into three tabs:
 
-- **Overview** -- active alerts, summary cards, and insights
-- **Patterns** -- detailed pattern analysis, including the [Session Activity Timeline](#session-activity-timeline)
-- **Settings** -- detection settings
+- **Overview** -- active alerts, summary cards, behavioral insights with an overall risk score, and your trading personality
+- **Patterns** -- revenge trading, the [Session Activity Timeline](#session-activity-timeline), loss aversion, [missed profit opportunities](#missed-profit-opportunities), and overconfidence
+- **Settings** -- [detection settings](#behavioral-settings) and a risk level legend
 
 Use the filter panel at the top to limit the analysis to a date range (including **This Month** and **Last Month** presets), symbols, and other trade filters. The global account filter in the navigation bar also applies.
+
+Money amounts are shown in your display currency (Settings > General > Analytics Preferences > **Display Currency**). Prices stay in each instrument's own currency, as they do on the trade pages.
 
 ## Behavioral Patterns Detected
 
@@ -27,8 +30,8 @@ TradeTally's detection engine runs across four primary behavioral categories. Ea
 
 Revenge trading occurs when a trader enters new positions impulsively after a significant loss, attempting to recover the money quickly. TradeTally detects this by analyzing:
 
-- **Trigger events** -- significant losses within a rolling two-hour window
-- **Follow-up trades** -- positions opened shortly after a loss that show increased position sizing
+- **Trigger events** -- losses that are large relative to your estimated account size (the threshold depends on your [detection sensitivity](#behavioral-settings))
+- **Follow-up trades** -- positions opened within a short window after the loss (for example, at Medium sensitivity, two hours for the same symbol and one hour for a different symbol)
 - **Position size escalation** -- whether the follow-up trades used larger monetary amounts compared to normal activity
 - **Time proximity** -- how quickly after a loss the next trade was entered
 
@@ -61,7 +64,7 @@ The system also tracks broader emotional trading indicators by correlating trade
 
 ## Active Alerts
 
-When the system identifies a behavioral pattern in real time, it generates alerts displayed at the top of the dashboard. Alerts are categorized into three levels:
+When the system identifies a behavioral pattern, it creates an alert shown under **Active Alerts** at the top of the **Overview** tab. Alerts are categorized into three levels:
 
 | Alert Type | Description |
 |---|---|
@@ -69,7 +72,7 @@ When the system identifies a behavioral pattern in real time, it generates alert
 | **Recommendation** | A suggestion to adjust behavior, such as taking a break after consecutive losses |
 | **Blocking** | A high-severity alert indicating dangerous behavior that may warrant stopping for the day |
 
-Each alert can be acknowledged to dismiss it from the active alerts panel.
+Click **Acknowledge** to dismiss an alert from the list.
 
 ## Session Activity Timeline
 
@@ -106,6 +109,16 @@ Click any symbol to open that trade.
 !!! tip "Using the Timeline"
     Step back through the sessions marked with amber dots. If the busy blocks consistently follow a loss, consider a fixed pause after losing trades before taking the next entry.
 
+## Missed Profit Opportunities
+
+The **Top Missed Profit Opportunities** card on the **Patterns** tab lists trades where you exited early and price kept moving in your favor. Click **Find Early Exit Trades** to run the analysis. The card shows:
+
+- **Trades Analyzed**, **Trades Exited Too Early**, **Total Missed Profit**, and **Avg Missed %**
+- A ranked list of trades with the peak price after your exit, the potential profit, an exit quality score, and a better entry price where one can be found
+- A recommendation for each trade
+
+The analysis needs market data for the period after each exit.
+
 ## Analyze Historical Trades
 
 Click the **Analyze Historical Trades** button to run a full scan of your completed trade history. This process:
@@ -131,81 +144,63 @@ The personality profiling section classifies your trading style based on actual 
 
 Each archetype receives a percentage score, and you can click any archetype to view the trades that matched that strategy pattern. A confidence rating and overall performance score are displayed alongside the primary personality classification.
 
-## Health Analytics
+## Health Analytics (Pro)
 
-Navigate to **Metrics** > **Health** to access the Health Analytics dashboard. This feature correlates physical health metrics with trading performance across four key indicators:
+Navigate to **Reports** > **Health** to open the Health Analytics dashboard. It correlates health metrics with trading performance across four indicators:
 
-- **Average Heart Rate** -- resting heart rate trends during trading periods
-- **Average Sleep Score** -- sleep quality score out of 100
-- **Average Sleep Hours** -- total hours of sleep per night
-- **Average Stress Level** -- calculated stress percentage
+- **Avg Heart Rate** -- average heart rate in BPM
+- **Avg Sleep Score** -- sleep quality score out of 100
+- **Avg Sleep Hours** -- hours of sleep per night
+- **Avg Stress Level** -- a calculated stress percentage
 
-The **Performance by Health Condition** table breaks down your trading results (trade count, win rate, average P&L, total P&L) across different health states. Use the **Sync Health to Trades** button to correlate health data with trade outcomes.
+Each indicator is compared with the previous period. The **Performance by Health Condition** table breaks down your trading results (trade count, win rate, average P&L, total P&L) across different health states. Click **Sync Health to Trades** to match health data to your trades.
 
-When syncing health to trades, each trade is stamped with the heart rate reading closest to its entry time (within ±10 minutes), along with that day's sleep hours and sleep score. A per-trade stress level is derived from the entry-time heart rate combined with sleep quality.
+When syncing health to trades, each trade is stamped with the heart rate reading closest to its entry time (within 10 minutes either side), along with that day's sleep hours and sleep score. A per-trade stress level is derived from the entry-time heart rate combined with sleep quality.
 
 !!! note "Health Data Sources"
-    Health data is collected from entries in the TradeTally health tracking system. The system analyzes 90 days of data by default, including both sleep metrics and heart rate readings.
+    Health data (sleep and heart-rate readings) is submitted to TradeTally through its health API, for example from a connected device. The dashboard analyzes the last 90 days by default.
 
 !!! note "Heart Rate Precision"
     Heart rate readings come from your device's background sampling. Apple Watch, for example, records at most one background reading per 5-minute window and only while you are still, so a trade may occasionally have no reading close enough to match. Readings taken during workouts are much more frequent.
 
-The **Personalized Health Insights** section provides AI-generated recommendations based on correlations found between your health data and trading performance. Each insight includes a confidence score and an actionable flag.
+The **Personalized Health Insights** section lists recommendations based on correlations between your health data and trading performance, written by your AI provider when one is configured. Each insight shows a confidence score and may be marked **Actionable**. Click **Refresh Insights** to rebuild them.
 
-## Partial Exit Analytics
+## Partial Exit Analytics (Pro)
 
-Navigate to **Metrics** > **Partial Exits** to analyze how your scaling-out strategy performs across trades. This view requires trades with at least two exit executions.
+Navigate to **Reports** > **Partial Exits** to analyze how your scaling-out strategy performs. Only trades with two or more exit executions are included.
 
-The dashboard displays:
+The page shows:
 
-- **Trades Analyzed** -- total number of trades with partial exits
-- **Max Partial Levels** -- the highest number of partial exit levels found
+- **Trades Analyzed** -- number of trades with partial exits
+- **Max Partial Levels** -- the highest number of partial exits found on a trade
 - **Partial Indices** -- the number of distinct exit levels being tracked
 
-You can filter by minimum and maximum partial levels, as well as set a minimum number of eligible trades per level. The analytics table shows performance metrics for each partial exit index, helping you determine whether your scaling strategy is adding or reducing value.
+Use **Min Partials**, **Max Partials**, and **Min Eligible Trades** to narrow the analysis. The table shows results for each partial exit (first exit, second exit, and so on), including:
 
-## Monthly Performance
+- **Abs. Hit %**: trades where this partial was profitable, out of all trades analyzed
+- **Cond. Hit %**: trades where this partial was profitable, given the previous partial was also profitable
+- R and average stop loss columns, shown as "--" for trades without a stop loss
 
-Navigate to **Metrics** > **Monthly Performance** to compare your trading results month-by-month. Select a year from the dropdown to view:
+## Monthly Performance and Year Wrapped
 
-- Year summary statistics across all months
-- Month-over-month P&L comparison
-- Win rate trends by month
-- Trade volume distribution throughout the year
+Month-by-month results are on **Reports** > **Monthly**. See [Analytics](analytics.md#monthly-performance).
 
-This view helps identify seasonal patterns in your trading performance and highlights your strongest and weakest months.
-
-## Year Wrapped
-
-The **Year Wrapped** feature provides an annual summary of your trading activity in a visual, presentation-style format. Access it from the dashboard or navigate directly to **Metrics** > **Year Wrapped**.
-
-Year Wrapped displays:
-
-- Total trades executed during the year
-- Overall P&L performance
-- Key milestones and achievements
-- Performance highlights and statistics
-
-!!! note "Data Requirement"
-    Year Wrapped requires at least one completed trade in the selected year. If no data is available, you will be prompted to import trades.
+Year Wrapped is a year-in-review of your trading. It is opened from a banner on the [Dashboard](dashboard.md#year-wrapped-banner) from December 17 to 31, or directly at `/year-wrapped/<year>`. It needs at least one completed trade in that year.
 
 ## Behavioral Settings
 
-The behavioral analytics system respects per-user settings stored in the `behavioral_settings` table. These settings control:
+The **Settings** tab holds the detection settings. Changes save as you make them.
 
-- Whether revenge trading detection is active
-- Sensitivity thresholds for pattern detection
-- Cooling period recommendations after detected events
+| Setting | What it does |
+|---------|--------------|
+| **Revenge Trading Detection** | Turn revenge trading detection on or off |
+| **Detection Sensitivity** | How large a loss must be, relative to your account, to count as a trigger: **Low** (5% or more), **Medium** (3% or more, the default), or **High** (1% or more). Changing it reloads the analysis. |
+| **Cooling Period** | The recommended break after a loss, in minutes (0 to 1440, default 30) |
 
-Settings are managed through the behavioral analytics dashboard and persist across sessions.
+The tab also explains the risk levels (high, medium, low) used in the analysis, and the difference between loss aversion analysis and missed profit opportunities.
 
-## Configuration for Self-Hosted Users
+## Next Steps
 
-To enable behavioral analytics on a self-hosted instance, add the following to your `.env` file:
-
-```bash
-FEATURES_BEHAVIORAL_ANALYTICS_ENABLED=true
-```
-
-!!! warning "Pro Tier Required"
-    Even with the feature flag enabled, users must have Pro tier access to use behavioral analytics. The feature flag controls whether the feature is available on the instance at all.
+- [Analytics](analytics.md) - Performance charts and the What-If Mistake Simulator
+- [Trading Journal](journal.md) - Record mindset and lessons with each session
+- [Playbooks](playbooks.md) - Grade trades against your rules

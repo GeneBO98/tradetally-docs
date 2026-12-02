@@ -6,6 +6,10 @@ Visualize your trading performance across time with a color-coded calendar view.
 
 The **Calendar** page displays your trading activity as a year-at-a-glance heatmap, with each day colored by its profit or loss (net by default, or gross -- see [Net and Gross P&L](#net-and-gross-pl)). Expand any month into a detailed weekly grid to analyze day-by-day results, or click individual days to drill down into the specific trades that contributed to that day's performance.
 
+Open it from **Calendar** in the sidebar. The page is titled **Trading Calendar**.
+
+![Trading Calendar with a month expanded](../assets/images/screenshots/calendar.png)
+
 ## Yearly Overview
 
 The default view shows all 12 months of the selected year as a grid of mini-calendars. Each mini-calendar displays:
@@ -21,7 +25,7 @@ Use the left and right arrow buttons next to the year label to switch between ye
 
 ## Expanded Month View
 
-Click **Open** on any mini-calendar to expand it into a detailed month view. The expanded view shows a weekday-only grid (Monday through Friday) with a weekly P&L summary column.
+Click **Open** on any mini-calendar to expand it into a detailed month view, and **Close** to return to the year. The expanded view shows a Monday through Friday grid with a weekly P&L summary column. If the month has trades dated on a Saturday or Sunday (for example forex or crypto), **Sat** and **Sun** columns are added so the visible days always add up to the month total.
 
 ### Month Statistics
 
@@ -35,10 +39,10 @@ Three summary cards appear at the top of the expanded month:
 
 ### Weekly Grid
 
-The expanded grid displays five weekday columns plus a weekly total column:
+The expanded grid displays the weekday columns (plus weekend columns when needed) and a weekly total column:
 
 - Each day cell shows the date, dollar P&L (or R-value), and trade count
-- The rightmost column (**Week Net P/L** or **Week Gross P/L**) shows the aggregated weekly P&L or R-value
+- The rightmost column (**Week Net P/L**, **Week Gross P/L**, or **Week R** in R-value mode) shows the aggregated weekly P&L or R-value
 - Navigate between months using the left and right arrows next to the month name
 
 ### Color Coding
@@ -77,7 +81,7 @@ Click the **Show R-Value** button in the top-right corner to switch the calendar
 When R-value mode is active:
 
 - Day cells display R-multiples instead of dollar amounts
-- Weekly totals show aggregated R-values
+- Weekly totals show aggregated R-values under the **Week R** heading
 - The monthly summary card switches to "Performance in R"
 - The Net/Gross P&L button is hidden while R mode is on
 - The toggle button text changes to "Show Net P&L ($)" or "Show Gross P&L ($)" to switch back
@@ -98,7 +102,7 @@ Click any day with trades to open a modal listing every trade that contributed t
 The modal footer displays:
 
 - Total net or gross P&L (or total R) for the day
-- Average initial risk across trades with stop loss data
+- **Avg initial risk** across trades with stop loss data
 
 Click any trade row to navigate directly to that trade's detail page. The modal can be expanded to full-screen using the expand button for easier viewing when many trades occurred on a single day.
 
@@ -110,7 +114,7 @@ When you change the account filter, the calendar automatically refreshes to refl
 
 ## Using the Calendar for Pattern Recognition
 
-The calendar is one of the most powerful tools for identifying patterns in your trading behavior. Here are practical ways to use it:
+The calendar makes patterns in your trading easy to spot. Here are practical ways to use it:
 
 ### Identify Your Best and Worst Days
 

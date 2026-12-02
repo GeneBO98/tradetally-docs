@@ -1,207 +1,126 @@
-# Watchlists & Markets
+# Watchlists
 
-Create custom watchlists, track real-time prices, set price alerts, and analyze stocks with fundamental data and valuation tools.
+Group the symbols you follow into watchlists, see live prices, news, and upcoming earnings for them, and set price alerts.
 
 ## Overview
 
-The Watchlists feature is a **Pro feature** that provides a central hub for monitoring stocks you are interested in trading or investing in. You can organize symbols into multiple watchlists, view live price data, set price alerts, and access detailed stock analysis including an 8-pillar fundamental scoring system and DCF valuation calculator.
+Navigate to **Investing** > **Watchlists** (Pro) in the sidebar, or go to `/markets`.
 
-!!! info "Pro Feature"
-    Watchlists, price alerts, and stock analysis are available to Pro tier users only. Free tier users will see an upgrade prompt when navigating to this section.
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
-Navigate to **Analysis** > **Watchlists** (at `/markets`) to access the watchlists dashboard.
+The Watchlists page has two tabs:
 
-## Watchlists Dashboard
+- **Watchlists**: create and manage your watchlists
+- **Price Alerts**: view and manage your price alerts and the webhook destinations that receive triggered alerts
 
-The Watchlists page is organized into two tabs:
+![A watchlist with live prices, daily change, and per-symbol actions](../assets/images/screenshots/watchlists.png)
 
-- **Watchlists** -- manage your watchlists and their symbols
-- **Price Alerts** -- view and manage your price alerts and the webhook destinations that receive triggered alerts
+For stock research, holdings, and the 8 Pillars scanner, see [Investments](investments.md).
 
 ## Creating a Watchlist
 
-1. Navigate to **Analysis** > **Watchlists**
-2. Click **Create Watchlist**
-3. Enter a **Name** for the watchlist
-4. Optionally add a **Description**
-5. Click **Save**
+1. Open **Investing** > **Watchlists**.
+2. Click **Create Watchlist**.
+3. Enter a **Name** and, optionally, a **Description (optional)**.
+4. Check **Set as default watchlist** if you want it listed first.
+5. Click **Create**.
 
-Each user starts with the ability to create multiple watchlists. One watchlist can be marked as **Default**, which appears first in the list and is indicated with a badge.
+On tradetally.io you can have up to 20 watchlists, each holding up to 100 symbols. Self-hosted instances have no limit.
 
 ## Managing Watchlists
 
-Each watchlist card displays:
+Under **Your Watchlists**, each card shows the watchlist name and description, the number of symbols, and the number of price alerts for its symbols. The default watchlist has a **Default** badge.
 
-- Watchlist name and description
-- Number of symbols tracked
-- Number of active price alerts for symbols in the watchlist
+- Click a card to open the watchlist.
+- Click **Edit** to change the name, description, or default setting, then click **Update**.
+- Click **Delete** to remove the watchlist. The default watchlist can't be deleted.
 
-From any watchlist card you can:
+## Adding Symbols
 
-- **Click** the card to open the watchlist detail view
-- **Edit** to rename or update the description
-- **Delete** to remove the watchlist (not available for the default watchlist)
+1. Open a watchlist.
+2. Click **Add Symbol** in the top right.
+3. Enter the **Symbol** (for example AAPL, TSLA, or SPY).
+4. Optionally add **Notes (optional)**, for example "Watching for a breakout above 150".
+5. Click **Add Symbol**.
 
-## Adding Symbols to a Watchlist
+## Watchlist Detail
 
-1. Open a watchlist by clicking on its card
-2. Click **Add Symbol** in the top right
-3. Enter the ticker symbol (for example, AAPL, TSLA, SPY)
-4. Optionally add **Notes** for the symbol (for example, "Watching for breakout above 150")
-5. Click **Add**
-
-## Watchlist Detail View
-
-When you open a watchlist, the detail view displays a table of all symbols with the following columns:
+An open watchlist (`/watchlists/<id>`) shows a table of its symbols:
 
 | Column | Description |
 |---|---|
-| **Symbol** | Ticker symbol and any notes you added |
-| **Current Price** | Latest price from market data feeds |
-| **Change** | Dollar amount change from previous close |
-| **% Change** | Percentage change from previous close |
-| **Added** | Date the symbol was added to the watchlist |
-| **Actions** | Alert, Edit, and Remove buttons |
+| **Symbol** | Ticker and any notes you added |
+| **Current Price** | Latest quote |
+| **Change** | Dollar change from the previous close |
+| **% Change** | Percentage change from the previous close |
+| **Added** | When the symbol was added |
+| **Actions** | **Alert**, **Edit**, and **Remove** |
 
-Price data is sourced from the price monitoring system, which polls market data APIs for current quotes.
+For each symbol you can:
 
-### Symbol Actions
+- **Alert**: open the Price Alerts page with a new alert for the symbol already started
+- **Edit**: change the notes, then click **Update Notes**
+- **Remove**: take the symbol off the watchlist
 
-For each symbol in the watchlist, you can:
+### Recent News
 
-- **Alert** -- create a price alert for the symbol
-- **Edit** -- update the notes attached to the symbol
-- **Remove** -- delete the symbol from the watchlist
+When the watchlist has symbols, **Recent News** lists articles about them with the related symbol, headline (linked to the source), summary, date, and source. Choose **Last 3 days**, **Last 7 days**, **Last 14 days**, or **Last 30 days**, and click **Refresh** to reload.
 
-## Price Alerts
+### Upcoming Earnings
 
-Price alerts notify you when a symbol reaches a target price. You can create alerts from the watchlist detail view or from the **Price Alerts** tab on the Watchlists page.
-
-### Creating a Price Alert
-
-1. Click **Alert** next to any symbol in your watchlist
-2. Check the symbol's current price, which is shown in the alert form
-3. Choose the alert type (**Price Above**, **Price Below**, or **% Change**)
-4. Set the **Target Price** or change percentage, and choose how you want to be notified
-5. Save the alert
-
-Active alerts are counted and displayed on each watchlist card.
-
-### Managing Alerts
-
-The **Price Alerts** tab on the Watchlists page provides a consolidated view of your alerts, filterable to active alerts only or all alerts. From here you can review, edit, or delete individual alerts, and set up Slack, Discord, or custom webhook destinations for triggered alerts. See [Alerts and Notifications](alerts-notifications.md) for the full price alert reference.
-
-## News Feed
-
-When your watchlist contains symbols, a **Recent News** section appears below the symbol table. This section aggregates news articles related to the symbols in your watchlist, providing:
-
-- The related symbol
-- Article headlines with links to the source
-- A short summary
-- Publication date
-- Source attribution
-
-News data is fetched from the integrated news service and updates periodically. Click **Refresh** to reload it.
-
-## Upcoming Earnings
-
-The watchlist detail view also includes an **Upcoming Earnings** section for tracked symbols. Choose a window of the next 14, 30, or 60 days to see earnings report dates that may cause volatility in the stocks you are watching.
-
-## 8 Pillars for Watchlist Symbols
-
-The watchlist detail view includes an **8 Pillars Analysis** section that shows the 8 Pillars check (described below) for the symbols in your watchlist. If no cached analysis exists yet, click **Analyze All Symbols**. Click **Refresh** to re-run the analysis later.
-
-## Stock Analysis
-
-For deeper research on any symbol, TradeTally provides a dedicated stock analysis view. Navigate to it by searching for a symbol or clicking through from relevant screens.
-
-### Summary Card
-
-The analysis summary displays:
-
-- **Current Price** -- latest market price
-- **Market Cap** -- total market capitalization
-- **Industry** -- the company's industry classification
-- **Data Periods** -- number of years of financial data analyzed
-- **Last Updated** -- when the analysis was most recently refreshed
-
-### Price Chart
-
-An interactive price chart displays historical price action for the symbol, allowing you to visualize trends and key price levels.
+**Upcoming Earnings** shows report dates for your symbols in the **Next 14 days**, **Next 30 days**, or **Next 60 days**, and whether each company reports **Before Market Open** or **After Market Close**.
 
 ### 8 Pillars Analysis
 
-The core of the stock analysis is the **8 Pillars Analysis**, based on Paul Gabrail's value investing methodology. Each pillar evaluates a different fundamental aspect of the company:
+The **8 Pillars Analysis** section shows how many of the eight pillars each symbol passes, with a pass or fail marker per pillar. If nothing has been analyzed yet, click **Analyze All Symbols**. Click **Refresh** to re-run it, or **View Details** to open a symbol's full analysis. Results for watchlist symbols are also refreshed in the background once a day.
 
-| Pillar | Focus Area |
+See [The 8 Pillars](investments.md#the-8-pillars) for what each pillar checks.
+
+## Price Alerts
+
+Price alerts notify you when a symbol reaches a price or moves by a percentage. Create them from a watchlist with **Alert**, or from the **Price Alerts** tab with **Create Alert**.
+
+1. Enter the **Symbol** (filled in when you start from a watchlist).
+2. Choose the **Alert Type**: **Price Above**, **Price Below**, or **% Change**.
+3. Enter the **Target Price ($)** or **Change Percentage (%)**.
+4. Choose your **Notification Methods**.
+5. Click **Create**.
+
+The **Price Alerts** tab lists your alerts with their type, target, current price, status, and notification methods. Filter by symbol, or switch between **Active Only** and **All Alerts**. From here you can edit, test, or delete alerts, and click **Webhook Destinations** to send triggered alerts to Slack, Discord, or a custom webhook.
+
+See [Alerts and Notifications](alerts-notifications.md) for the full price alert reference.
+
+## Web Mentions
+
+**Web Mentions** (Pro) watches curated financial news feeds and notifies you when the symbols or terms you care about are mentioned.
+
+Click **Web Mentions** at the top of a watchlist to start a rule for that watchlist's symbols. The same button on a holding's detail page in [Investments](investments.md) starts a rule for that symbol. Both open the Web Mentions page (`/web-mentions`) with the rule name and scope filled in.
+
+In the **Rule Builder** you set:
+
+| Field | Description |
 |---|---|
-| Pillar 1 | Revenue consistency and growth |
-| Pillar 2 | Earnings quality and stability |
-| Pillar 3 | Balance sheet strength |
-| Pillar 4 | Cash flow generation |
-| Pillar 5 | Debt management |
-| Pillar 6 | Return on equity and capital |
-| Pillar 7 | Dividend history and sustainability |
-| Pillar 8 | Valuation relative to intrinsic value |
+| **Rule name** | A name for the rule |
+| Symbols | Pick current holdings, use **Monitor Custom** to enter your own symbols, or keep the watchlist scope you started from |
+| **Trusted sources** | Which curated feeds the rule checks |
+| **Terms** | Optional words or phrases to match, such as product or company names |
+| **Article threshold** | How many matching articles trigger an alert |
+| **Term matches required** | How many of your terms an article must contain |
+| **Window hours** | The period the article threshold is counted over (default 24) |
+| **Cooldown hours** | The minimum time between alerts for the rule (default 12) |
 
-Each pillar displays a pass or fail status along with calculation details when expanded. A summary at the bottom shows the total **Pillars Passed** out of 8.
+Click **Save Rule**. Your rules appear under **Active Rules**, where you can **Enable** or **Disable**, **Edit**, or **Delete** each one. Matching articles are listed under **Recent Mentions**.
 
-!!! tip "Using the 8 Pillars"
-    A higher number of pillars passed generally indicates a more fundamentally sound company. However, this is one tool among many -- always combine pillar analysis with your own research and trading plan.
+Matches are delivered as notifications in the **Web Mention Alerts** category. See [Alerts and Notifications](alerts-notifications.md).
 
-### Financial Statement Tabs
+!!! note "Self-hosted"
+    Web mention feeds are checked by a background scheduler controlled by `ENABLE_WEB_MENTION_SCHEDULER` (on by default). It does not run when `DISABLE_BACKGROUND_JOBS=true`.
 
-Below the pillars, a tabbed section provides access to the company's financial statements:
+## Data Sources
 
-- Income statement data
-- Balance sheet data
-- Cash flow statement data
+Quotes, news, and earnings dates come from the server's market data provider (Finnhub by default, or Financial Modeling Prep when configured). Crypto prices come from CoinGecko. See [Investments](investments.md#self-hosting-notes) for configuration.
 
-These statements show multiple periods of historical data for trend analysis.
+## Related
 
-### DCF Valuation Calculator
-
-The **DCF (Discounted Cash Flow) Valuation** section lets you estimate the intrinsic value of a stock by adjusting key assumptions:
-
-- Growth rate projections
-- Discount rate
-- Terminal value assumptions
-
-The calculator uses the company's financial data as a starting point and allows you to modify inputs to explore different valuation scenarios.
-
-## Stock Screener
-
-Navigate to **Analysis** > **Investments** to access the **Stock Screener** tab. The Investments page has four tabs: **Stock Screener**, **Holdings**, **Stock Scanner**, and **Income**. The screener allows you to scan for stocks that meet specific fundamental criteria based on the 8 Pillars system.
-
-### Running a Scan
-
-1. Select the **Investments** page
-2. Click the **Stock Screener** tab
-3. Configure your pillar filter criteria using the filter chips
-4. Run the scan to find matching stocks
-
-Scan results are displayed in a table showing each stock's pillar scores and overall pass count. You can click through to the full stock analysis for any result.
-
-### Stock Scanner Tab
-
-The **Stock Scanner** tab lists US stocks that pass the 8 Pillars value investing criteria. Scans run automatically on a quarterly schedule in the background. Administrators can also start a scan manually from the scan status badge.
-
-### Holdings Tab
-
-The Investments page also includes a **Holdings** tab where you can track long-term investment positions separately from active trades. Click **Add Position** to record a new holding with:
-
-- **Symbol** -- stock tickers and common cryptocurrencies (for example, BTC, ETH, or SOL, labeled **Crypto**) appear in the symbol search
-- **Number of Shares** -- fractional quantities are supported, which is useful for crypto
-- **Cost Per Share** and **Purchase Date**
-- **Account** (optional) -- link the holding to one of your trading accounts that has an account identifier; the broker is filled in from the account
-- **Broker or custodian** (optional) -- for example, a brokerage name or "Cold storage"
-- **Notes** (optional)
-
-## Adding to Holdings from Analysis
-
-When viewing a stock analysis, click **Add to Holdings** in the top right to quickly add the stock as a tracked holding with the current price pre-filled.
-
-## Configuration Notes
-
-!!! note "Market Data APIs"
-    Real-time price data requires a configured Finnhub API key. The stock analysis and 8 Pillars features use Alpha Vantage for financial data. Crypto holdings are priced from CoinGecko. Free API tiers have rate limits -- see the deployment documentation for details on API configuration.
+- [Investments](investments.md)
+- [Alerts and Notifications](alerts-notifications.md)

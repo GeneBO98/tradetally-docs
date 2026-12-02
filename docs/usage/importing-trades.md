@@ -1,46 +1,71 @@
 # Importing Trades
 
-Learn how to import your trades from various brokers into TradeTally.
+Import trades from your broker's export files. Open **Import** > **CSV Import** in the sidebar.
+
+![CSV Import page with a file selected and the pre-import check](../assets/images/screenshots/import.png)
+
+To import automatically through a broker's API instead, see [Broker Sync](../features/broker-sync.md).
 
 ## Supported Brokers
 
-TradeTally supports importing trades from the following brokers. Brokers marked "Auto-Detect only" do not appear in the **Broker Format** dropdown; leave the dropdown on **Auto-Detect** and TradeTally recognizes the file from its headers.
+The first column is the option in the **Broker Format** dropdown. Brokers marked "Auto-Detect only" are not in the dropdown; leave it on **Auto-Detect** and TradeTally recognizes the file from its headers.
 
-| Broker | Format | FIFO Matching | Commission Tracking |
-|--------|--------|---------------|---------------------|
-| Lightspeed | CSV | Yes | Yes |
-| Charles Schwab | CSV | No (uses broker P&L) | Yes |
-| ThinkorSwim | CSV | Yes | Yes |
-| Interactive Brokers | CSV | Yes | Yes |
-| CapTrader | CSV | Yes | Yes |
-| E*TRADE | CSV | Yes | Yes |
-| Firstrade (Alpha) | CSV | Yes | Yes |
-| Fidelity (Auto-Detect only) | CSV | Yes | Yes |
-| ProjectX (Futures, Auto-Detect only) | CSV | Yes | Trades export only |
-| Questrade | CSV | Yes | Yes |
-| Tastytrade | CSV | Yes | Yes |
-| PaperMoney (ThinkorSwim) | CSV | Yes | No |
-| TradingView | CSV | Yes | Yes |
-| TradingView Performance | CSV | No (uses broker P&L) | No |
-| TradeStation | CSV | Yes | Yes |
-| TraderVue | CSV | No (uses exported P&L) | No |
-| Webull | CSV | Yes | No |
-| Tradovate (Futures) | CSV | Yes | No |
-| NinjaTrader (Futures) | CSV | Yes | Yes |
-| Sierra Chart (Futures) | TXT export or `.data` log | Yes | No (use a fee profile) |
-| AvaTrade | CSV | Yes | Yes |
-| Generic | CSV | Yes (execution rows) | Optional |
+| Broker Format | Position Matching | Commissions Imported |
+|---------------|-------------------|----------------------|
+| Lightspeed Trader | Yes | Yes |
+| Charles Schwab | Transaction History: Yes. Realized Gain/Loss: uses broker P&L | Transaction History only |
+| ThinkorSwim | Yes | Full statements: No. Cash Balance-only files: Yes |
+| Interactive Brokers | Yes | Yes |
+| CapTrader | Yes | Yes |
+| E*TRADE | Yes | Yes |
+| Firstrade (Alpha) | Yes | Yes |
+| Fidelity (Auto-Detect only) | Yes | Yes |
+| ProjectX (futures, Auto-Detect only) | Yes | Trades export only |
+| Questrade | Yes | Yes |
+| Tastytrade | Yes | Yes |
+| PaperMoney | Yes | No |
+| TradingView | Yes | Yes |
+| TradingView Performance (select TradingView or Auto-Detect) | No (uses exported P&L) | No |
+| TradeStation | Yes | Yes |
+| TraderVue | No (uses exported P&L) | No |
+| Webull | Yes | No |
+| Tradovate (futures) | Yes. Performance exports are already paired | Fills exports with a Commission column |
+| NinjaTrader (futures) | Yes | Yes |
+| Sierra Chart (futures) | Yes | No (use a fee profile) |
+| AvaTrade | Yes | Yes |
+| Generic CSV | Yes (execution rows) | Optional |
 
-TradeTally also auto-detects several other exports and imports them through the Generic CSV parser. See [Other Auto-Detected Formats](#other-auto-detected-formats).
+TradeTally also auto-detects several other exports, including Wealthsimple, Robinhood, Trading 212 and MetaTrader. See [Other Auto-Detected Formats](#other-auto-detected-formats). For anything else, use [Generic CSV](#generic-csv-format) or a custom importer.
+
+## Supported Files
+
+| File type | How it is read |
+|-----------|----------------|
+| CSV, TXT, TSV | Comma, semicolon and tab separators are detected automatically |
+| Excel workbook (`.xlsx`, `.xlsm`) | The sheet with the most rows is imported. Cells formatted as dates in Excel are read as dates |
+| HTML report (`.html`, `.htm`) | The largest table in the report is imported |
+| ZIP archive | See below |
+| Sierra Chart `.data` | Raw Trade Activity Log files |
+
+Files can be up to 50MB (self-hosted administrators can change this with `MAX_FILE_SIZE`). You import one file at a time. If your broker offers several export formats, choose CSV or Excel. On tradetally.io, free accounts can import up to 100 trades per file.
+
+**ZIP archives**: you can upload a broker's ZIP download without extracting it. TradeTally looks through the archive, including subfolders, and imports the largest CSV, TXT, TSV, Excel or HTML file it finds. `__MACOSX` folders and hidden files are skipped. Only one file from the archive is imported, so put one export per ZIP. A ZIP stored inside another ZIP is not opened. Password-protected archives, archives that expand to more than 200MB, and archives with more than 2,000 files cannot be opened.
+
+**Files that cannot be imported** are rejected with a hint:
+
+| File | What to do |
+|------|------------|
+| Legacy Excel `.xls` | Open it in Excel or LibreOffice and save it as `.xlsx` or CSV |
+| PDF statement | Export your trades as CSV or Excel from your broker instead |
+| Screenshot (PNG, JPG) | Export your trades as CSV or Excel from your broker instead |
+| Apple Numbers `.numbers` | Export the sheet as CSV or Excel (`.xlsx`) |
+| OpenDocument `.ods` | Save the sheet as `.xlsx` or CSV |
 
 ## Import Process
 
-!!! info "Supported File Types"
-    The import page accepts **CSV** and **TXT** files, plus raw Sierra Chart **`.data`** Trade Activity Log files, up to 50MB. Comma, semicolon, and tab separators are detected automatically. If your broker offers multiple export formats (like XML, Excel, or PDF), choose **CSV**. One file is imported at a time.
-
 ### Step 1: Export from Your Broker
 
-=== "Lightspeed"
+=== "Lightspeed Trader"
 
     ### Web Portal Export
 
@@ -52,14 +77,14 @@ TradeTally also auto-detects several other exports and imports them through the 
     6. Select your desired **date range**
     7. Click **Apply** to display trades
     8. Click the **CSV button** to download
-    9. **Extract the ZIP file** (downloads as ZIP format)
+    9. Upload the downloaded file. It arrives as a ZIP, which you can upload as is
 
     !!! tip "Alternative Navigation"
         **My View** → **Reports** from top menu → Click **Confirm** (top right) → Select your account → Choose **Blotter** from submenu
 
     !!! note "Important"
         - Export is from **Lightspeed website**, not desktop application
-        - File downloads as ZIP - must extract before importing
+        - The ZIP download can be uploaded directly; there is no need to extract it
         - Depending on browser, you may need to right-click and "Save As"
 
     **Required Columns**:
@@ -100,7 +125,7 @@ TradeTally also auto-detects several other exports and imports them through the 
         - **Schwab does not include trade times** - options data may be incomplete
         - Consider using ThinkorSwim instead for complete options information
 
-    **Required Columns**:
+    **Required Columns (Realized Gain/Loss)**:
     - Symbol
     - Opened Date
     - Closed Date
@@ -109,42 +134,54 @@ TradeTally also auto-detects several other exports and imports them through the 
     - Proceeds Per Share
     - Gain/Loss ($)
 
+    Realized Gain/Loss rows are already completed trades, so TradeTally keeps Schwab's reported gain or loss. This export has no commission column.
+
+    **Required Columns (Transaction History)**:
+    - Date
+    - Action
+    - Symbol
+    - Description
+    - Quantity
+    - Price
+    - Fees & Comm
+    - Amount
+
+    Transaction History rows are individual buys and sells, which TradeTally matches into round-trip trades. **Fees & Comm** is imported as the trade's costs.
+
 === "ThinkorSwim"
 
-    ### Desktop Platform Export
+    ### Export the Account Statement
 
-    1. Open **ThinkorSwim desktop platform**
-    2. Go to **Monitor** tab
-    3. Open **Account Statement** page
-    4. Adjust time frame selector at top of page (default shows past day)
-    5. Verify correct account is selected
-    6. Click the **menu icon** (three lines) in upper right corner
-    7. Select **"Export to file"** from dropdown
-    8. CSV file saves to your computer as **AccountStatement.csv**
+    1. Open the **thinkorswim** desktop platform
+    2. Go to the **Monitor** tab and open the **Account Statement** page
+    3. Set the time frame at the top of the page (the default shows the past day) and confirm the correct account is selected
+    4. Click the **menu icon** (three lines) in the upper right corner and choose **Export to file**
+    5. Upload the saved **AccountStatement.csv** with **Auto-Detect** or **ThinkorSwim**
 
     !!! warning "Export Limitation"
-        **Maximum 365 days (1 year) per export** - for multi-year data, export separate files for each year
+        **Maximum 365 days (1 year) per export**. For multi-year history, export a separate file for each year.
 
-    !!! tip "Alternative Method"
-        Via TD Ameritrade website: **My Account** → **History & Statements** → **Transactions** → Set Type to "All transaction types" → Select date range → Click **Download**
+    !!! note "Which Section Is Imported"
+        A full Account Statement has several sections, such as Cash Balance, Account Order History and Account Trade History. TradeTally imports the fills from **Account Trade History**. Canceled and working orders from Account Order History are ignored.
 
-    **Required Columns** (Account Statement export includes these):
-    - **DESCRIPTION** or **Description** - Contains trade details (e.g., "BOT +1,000 AAPL @150.00")
-    - **TYPE** or **Type** - Must be "TRD" for trade rows
-    - **DATE** or **Date** - Trade date
-    - **TIME** or **Time** - Trade time
-    - **Misc Fees** - Optional fees
-    - **Commissions & Fees** - Optional commission
+    **Columns Used** (Account Trade History section):
 
-    !!! note "How ThinkorSwim Format Works"
-        ThinkorSwim Account Statement exports include trade details in the DESCRIPTION field. The parser extracts:
+    - **Exec Time** - Execution time
+    - **Spread**, **Pos Effect** - Order type and TO OPEN / TO CLOSE
+    - **Side** - BUY or SELL
+    - **Qty** - Quantity
+    - **Symbol** - Ticker or option underlying
+    - **Exp**, **Strike**, **Type** - Option expiration, strike and CALL/PUT (Type is STOCK for shares)
+    - **Price** or **Net Price** - Execution price
 
-        - Action (BOT/SOLD) from description
-        - Quantity from description
-        - Symbol from description
-        - Price from description
+    !!! warning "Commissions and Fees"
+        Account Trade History has no commission or fee columns, so trades imported from a full statement have commissions and fees of $0. The statement has no account column either, so to record costs, choose the account under **Trading Account** on the Import page and assign that account a fee profile in **Settings** (**Named fee profiles**) before importing. Otherwise, edit the trades afterwards.
 
-        Example: `"BOT +1,000 AAPL @150.00"` is parsed as Buy 1000 shares of AAPL at $150.00
+    !!! info "Export Timezone"
+        thinkorswim writes times in the timezone the platform is set to display (under **Setup** > **Application Settings**, usually your local time). When a thinkorswim or PaperMoney file is selected or detected, the Import page shows a **thinkorswim export timezone** selector. It starts at your profile timezone. Change it if thinkorswim displays a different timezone.
+
+    !!! note "Cash Balance-Only Files"
+        If the file has only the Cash Balance layout (columns **DATE**, **TIME**, **TYPE**, **REF #** and **DESCRIPTION**), TradeTally imports rows whose TYPE is **TRD** and reads the action, quantity, symbol and price from the description. For example, `BOT +1,000 AAPL @150.00` is imported as a buy of 1,000 AAPL at $150.00. These files include **Misc Fees** and **Commissions & Fees**, which are imported.
 
 === "Interactive Brokers"
 
@@ -242,6 +279,9 @@ TradeTally also auto-detects several other exports and imports them through the 
         - **Positive quantity** = Buy transaction
         - **Negative quantity** = Sell transaction
 
+    !!! info "IBKR Report Timezone"
+        IBKR timestamps have no timezone. When an IBKR file is selected or detected, the Import page shows an **IBKR report timezone** selector (default **America/New_York**). Set it to the timezone used by the Date/Time column in your export. It is separate from the timezone TradeTally uses to display trades. [Broker Sync](../features/broker-sync.md) uses your profile timezone instead.
+
     !!! tip "Other IBKR Layouts"
         - **Full multi-section Activity Statements** are recognized even when the Trades section starts hundreds of lines into the file. Subtotal, total, and notes rows are skipped automatically.
         - **Compact Flex Query trade exports** (columns such as `ClientAccountID`, `Buy/Sell`, `TradeDate`, `CurrencyPrimary`, and `AssetClass`) are detected automatically.
@@ -255,7 +295,7 @@ TradeTally also auto-detects several other exports and imports them through the 
     1. Export an **Activity Statement** or **Transaction History** from CapTrader as **CSV**
     2. Upload the raw file and leave the broker on **Auto-Detect**, or select **CapTrader**
 
-    TradeTally identifies CapTrader files from the `CapTrader` name or German metadata columns in the statement and then parses them the same way as IBKR Activity Statements.
+    TradeTally identifies CapTrader files from the `CapTrader` name or German metadata columns in the statement and then parses them the same way as IBKR Activity Statements. The **IBKR report timezone** selector is not shown for CapTrader files; their times are read in your profile timezone.
 
 === "E*TRADE"
 
@@ -283,7 +323,7 @@ TradeTally also auto-detects several other exports and imports them through the 
     10. Click **Download** button (lower right)
 
     !!! note "Supported Formats"
-        Save or convert the download to **CSV** before importing. The import page accepts CSV and TXT files only. Both the compact export (`Transaction Date`, `Transaction Type`) and the detailed account-history export (`Activity/Trade Date`, `Activity Type`, `Quantity #`, `Price $`) are recognized.
+        Upload the CSV or Excel (`.xlsx`) download directly. A legacy `.xls` file must be saved as `.xlsx` or CSV first. Both the compact export (`Transaction Date`, `Transaction Type`) and the detailed account-history export (`Activity/Trade Date`, `Activity Type`, `Quantity #`, `Price $`) are recognized.
 
     **Required Columns**:
     - Symbol
@@ -293,7 +333,7 @@ TradeTally also auto-detects several other exports and imports them through the 
     - Transaction Type
     - Commission
 
-=== "Firstrade"
+=== "Firstrade (Alpha)"
 
     ### Export Account History
 
@@ -357,6 +397,8 @@ TradeTally also auto-detects several other exports and imports them through the 
     - **Commission ($)** - Optional
     - **Fees ($)** - Optional
 
+    Newer single-account exports without **Account Number**, with plain **Price**, **Commission** and **Fees** headers and a **Settlement Date** column, are also recognized.
+
 === "ProjectX (Futures)"
 
     ### Export from Trades Tab
@@ -383,6 +425,8 @@ TradeTally also auto-detects several other exports and imports them through the 
     TradeTally also imports the ProjectX **order history** export. Only orders with a status of **Filled** are imported; rejected, cancelled, and unfilled orders are skipped and listed with a reason in the import results. `Bid` rows are treated as buys and `Ask` rows as sells, and the filled orders are matched into round-trip trades. The order history export does not include fees, so commissions are recorded as $0 unless you have a fee profile set up.
 
     Order history files are recognized by these columns: `ContractName`, `Status`, `Size`, `Side`, `FilledAt`, `ExecutePrice`, `PositionDisposition`, plus an order ID column (`Id`, `PlatformOrderId`, or `ExchangeOrderId`).
+
+    A completed-orders export used by some ProjectX-based prop firms (columns `order_id`, `account_id`, `trading_symbol`, `qty_done`, `price_done`) is also recognized. Only completed rows are imported.
 
     If you accidentally select **TradingView** for a ProjectX order history file, TradeTally uses the ProjectX parser anyway and notes this in the import warnings.
 
@@ -524,11 +568,11 @@ TradeTally also auto-detects several other exports and imports them through the 
     "SLV20Feb26C55.00","STC","4","10.30","USD","24 Dec 2025 10:47:11 AM","4,120.00","24 Dec 2025 10:47:11 AM","Call","","3.96","23456789 - TFSA (+)"
     ```
 
-=== "PaperMoney (ThinkorSwim)"
+=== "PaperMoney"
 
     ### Export from PaperMoney Platform
 
-    PaperMoney is ThinkorSwim's paper trading simulator. The export contains multiple sections, and TradeTally automatically extracts the "Filled Orders" section.
+    PaperMoney is thinkorswim's paper trading simulator. The export contains multiple sections, and TradeTally automatically extracts the "Filled Orders" section. Times are read in the timezone chosen in the **thinkorswim export timezone** selector (see the ThinkorSwim tab).
 
     1. Open **ThinkorSwim** desktop platform
     2. Switch to the **PaperMoney** account (paper trading mode)
@@ -540,7 +584,7 @@ TradeTally also auto-detects several other exports and imports them through the 
     8. Save the CSV file to your computer
 
     !!! note "Multi-Section CSV"
-        PaperMoney exports contain multiple sections (Filled Orders, Canceled Orders, Rolling Strategies, etc.). TradeTally automatically finds and processes only the **Filled Orders** section -- no manual editing required.
+        PaperMoney exports contain multiple sections (Filled Orders, Canceled Orders, Rolling Strategies, etc.). TradeTally automatically finds and processes only the **Filled Orders** section, so no manual editing is required.
 
     !!! info "No Commission Data"
         PaperMoney is a simulated trading environment, so commission data is not included in the export. All commissions will be recorded as $0.
@@ -582,7 +626,7 @@ TradeTally also auto-detects several other exports and imports them through the 
         - Order exports that use **Status time** and **Fill quantity** are supported. The filled quantity is used instead of the requested quantity, and orders with zero filled quantity are skipped.
         - Executions that were already imported are skipped and counted in the import results.
         - **Trade history** exports (columns `Symbol`, `Trade number`, `Type`, `Date and time`, `Price`, `Size (qty)`, and a currency-labeled column such as `Net PnL USD`) are supported. Each trade's entry and exit rows are paired by account, symbol, and trade number, and the reported net P&L is kept. Trades missing an entry or exit row are rejected with a reason.
-        - Index CFD symbols such as `BLACKBULL:NAS100` are no longer mistaken for futures, so no futures multiplier is applied. TradingView futures symbols from futures exchanges (for example `CME_MINI:MNQZ6`) and AvaTrade-style `F.US.MNQZ26` symbols keep their futures point values.
+        - Index CFD symbols such as `BLACKBULL:NAS100` are treated as CFDs, not futures, so no futures multiplier is applied. TradingView futures symbols from futures exchanges (for example `CME_MINI:MNQZ6`) and AvaTrade-style `F.US.MNQZ26` symbols keep their futures point values.
         - Balance history and activity/journal logs do not contain complete entry and exit executions and cannot be imported as trades. Export order or trade history instead.
 
     **Required Columns** (included in TradingView export):
@@ -603,7 +647,7 @@ TradeTally also auto-detects several other exports and imports them through the 
 
     ### Export from TradingView Strategy Performance
 
-    This format is for TradingView's **Strategy Tester** performance export, which provides completed round-trip trades with entry and exit data already paired.
+    This format is for TradingView's **Strategy Tester** performance export, which provides completed round-trip trades with entry and exit data already paired. It has no separate dropdown entry: leave the dropdown on **Auto-Detect** or select **TradingView**.
 
     1. Open **TradingView** in your browser
     2. Apply a **Pine Script strategy** to your chart
@@ -758,14 +802,16 @@ TradeTally also auto-detects several other exports and imports them through the 
 
     ### Export from Tradovate Platform
 
-    Tradovate is a futures trading platform. The export provides individual filled orders that TradeTally groups into round-trip trades with proper futures point value calculations.
+    Tradovate is a futures trading platform. TradeTally imports three kinds of Tradovate export: **Orders** (one row per filled order), **Fills** (one row per fill) and **Performance** (one row per completed, already-paired trade). Orders and fills are grouped into round-trip trades with the correct futures point values.
 
     1. Open **Tradovate** desktop or web platform
-    2. Navigate to the **Orders** or **Order History** section
+    2. Open the **Orders**, **Fills** or **Performance** report
     3. Set your desired **date range**
     4. Click **Export** or the download icon
     5. Select **CSV** format
     6. Save the file to your computer
+
+    To import automatically instead, see [Tradovate sync](../features/broker-sync.md#tradovate).
 
     !!! tip "Futures Point Values"
         TradeTally automatically detects the futures product (e.g., MES, NQ, ES) from the contract symbol and applies the correct point value for accurate P&L calculations.
@@ -773,10 +819,10 @@ TradeTally also auto-detects several other exports and imports them through the 
     !!! note "Contract Symbol Format"
         Tradovate uses standard futures contract symbols like `MESZ5` where `MES` is the product, `Z` is the month code (December), and `5` is the year (2025). TradeTally parses this automatically.
 
-    !!! info "No Fee Data"
-        Tradovate's order export does not include a separate fees column. Commissions will be recorded as $0. You can manually edit trades after import to add fee data if needed.
+    !!! info "Commissions"
+        When the export has a **Commission** column (common in Fills exports), it is imported. Orders and Performance exports usually have no fee data, so commissions are recorded as $0. Assign a fee profile to the account in **Settings** to apply your per-contract costs during import, or edit the trades afterwards.
 
-    **Required Columns** (included in Tradovate export):
+    **Required Columns (Orders export)**:
 
     - **Contract** - Full contract symbol (e.g., `MESZ5`)
     - **Product** - Base product name (e.g., `MES`)
@@ -796,6 +842,10 @@ TradeTally also auto-detects several other exports and imports them through the 
     12345,DEMO,MESZ5,MES,Micro E-mini S&P 500,Filled,Buy,2,5025.50,11/25/2025 04:38:24,
     12346,DEMO,MESZ5,MES,Micro E-mini S&P 500,Filled,Sell,2,5030.25,11/25/2025 05:12:10,Exit
     ```
+
+    **Required Columns (Fills export)**: **Contract**, **B/S**, **Quantity**, **Price**, **Timestamp**, **Order ID**, and **Fill ID** (or `_id`). **Commission** is optional.
+
+    **Required Columns (Performance export)**: **Contract**, **Qty** or **Paired Qty**, **Buy Price**, **Sell Price**, **Bought Timestamp**, **Sold Timestamp**, and the trade's **P/L** (`pnl`). Each row is imported as one completed trade.
 
     **Futures Month Codes**:
 
@@ -895,6 +945,7 @@ These exports are not listed in the **Broker Format** dropdown. Leave the dropdo
 
 | Export | How It Is Recognized | Notes |
 |--------|----------------------|-------|
+| Wealthsimple activities | `activity_type`, `activity_sub_type`, `unit_price`, `net_cash_amount`, and `transaction_date` or `effective_date` | Only `Trade` rows with a buy or sell sub-type are imported. Commissions are imported, and option prices quoted per contract are converted to per-share |
 | Robinhood account history | `Activity Date`, `Process Date`, `Settle Date`, `Instrument`, `Trans Code` | Imported with the Generic CSV parser |
 | Trading 212 | `Action`, `Ticker`, `ISIN`, `No. of shares`, `Price / share` | Imported with the Generic CSV parser |
 | MetaTrader 4/5 history | `ticket`, `opening_time_utc`, `closing_time_utc`, `symbol`, and `lots` or `original_position_size` | Each row is a completed trade |
@@ -906,20 +957,21 @@ These exports are not listed in the **Broker Format** dropdown. Leave the dropdo
 
 ### Step 2: Import into TradeTally
 
-1. Navigate to the **Import** page in TradeTally
+1. Open **Import** > **CSV Import** in the sidebar
 2. Click **Browse files** (or drag and drop) and select your export file
 3. Choose a **Broker Format**:
    - Leave it on **Auto-Detect (Recommended)** in most cases
    - Select your broker only if auto-detection does not work. The **Quick pick** buttons under the dropdown select common brokers.
    - Select **Generic CSV** for unsupported brokers or your own spreadsheet
    - Saved custom importers appear at the bottom of the dropdown under **Custom Importers**
-4. **Trading Account** (shown only if you have accounts defined):
+4. For Interactive Brokers and thinkorswim files, check the **IBKR report timezone** or **thinkorswim export timezone** selector. IBKR defaults to America/New_York; thinkorswim defaults to your profile timezone. See the broker's tab above.
+5. **Trading Account** (shown only if you have accounts defined):
    - **Automatically detect from file** (default) uses the account identifier embedded in each row of the export
    - Pick a specific account to attach every imported trade to that account, overriding anything in the file
    - **None (different broker/account)** imports the trades without linking them to any account
-5. **Strategy handling**: choose **Automatically classify**, **Leave blank**, or one of your strategies to apply to every imported trade
-6. **Import notes and descriptions**: turn this on to copy notes or descriptions from the file into each trade's journal notes. It is off by default. Existing notes are never erased when an import updates a trade.
-7. Review the **Pre-import check**, then click **Import Trades**
+6. **Strategy handling**: choose **Automatically classify**, **Leave blank**, or one of your strategies to apply to every imported trade
+7. **Import notes and descriptions**: turn this on to copy notes or descriptions from the file into each trade's journal notes. It is off by default. Existing notes are never erased when an import updates a trade.
+8. Review the **Pre-import check**, then click **Import Trades**
 
 !!! tip "Remembered Choices"
     Your **Strategy handling** and **Import notes and descriptions** choices are remembered for your next import and sync across your devices.
@@ -938,22 +990,36 @@ These exports are not listed in the **Broker Format** dropdown. Leave the dropdo
 !!! warning "Broker Format Mismatch"
     If you select a specific broker but the file looks like a different broker's export, TradeTally shows a **Broker Format Mismatch** dialog. You can use the detected format (recommended), keep your selection anyway, or cancel.
 
-!!! tip "Unrecognized Files and Custom Importers"
-    If you use **Auto-Detect** or **Generic CSV** and the headers are not recognized, TradeTally opens a column mapping dialog where you match your columns (at minimum symbol, quantity, and price). The mapping is saved as a custom importer so future files with the same layout import in one step. You can view and delete saved importers in the **Custom Importers** section of the Import page.
-
 !!! tip "Account Association"
     TradeTally automatically detects account columns in CSV files with flexible matching (Account, Account ID, AcctId, etc.). Account identifiers are privacy-redacted to show only the last 4 characters (e.g., `****5678`). When the account mode is **Automatically detect from file**, new accounts are auto-created for unrecognized identifiers. No accounts are created when you choose **None**.
+
+#### Unrecognized Files and Custom Importers
+
+If you use **Auto-Detect** or **Generic CSV** and the headers are not recognized, TradeTally opens the **Match your CSV columns** dialog. Each of your columns is listed with a sample value, and you pick the TradeTally field it holds. Symbol, Quantity and Entry Price are required. Columns TradeTally recognizes by name are pre-filled.
+
+The mapping is saved as a custom importer, so future files with the same layout import in one step. You can view and delete saved importers in the **Custom Importers** section of the Import page.
+
+**AI column matching (Pro)**: when name matching leaves a required column unmatched, TradeTally asks AI to match the columns as soon as the dialog opens. Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
+
+- The AI only fills in the form. Nothing is imported until you review the matches and click **Save mapping & import**, and any field you set yourself while it runs is kept.
+- When name matching already found every required column, AI is not run automatically. Click **Match with AI instead** to use it anyway, or **Match again** to retry.
+- Only your column headers and up to three sample values per column are sent. Account numbers and other long identifiers are masked before anything leaves your browser and again on the server. Values in columns whose header names an account, customer, card or tax ID are replaced entirely. A short all-number account ID in a column with an unlabeled header can look like a quantity and is not masked.
+- On tradetally.io, each successful match uses 1 AI credit. Nothing is charged if the AI finds no columns or you close the dialog first.
+- On a self-hosted instance, AI column matching needs an AI provider configured in **AI Provider Settings** (or a default set by an administrator in **Admin AI Provider Settings**). Without one, the dialog says AI matching isn't available and you match the columns yourself.
 
 ### Step 3: Review Imported Trades
 
 When the import finishes, a results summary shows how many trades were imported, how many duplicates were skipped, and any rows that failed with their reasons.
+
+!!! info "First Diagnosis"
+    After a successful import, the results can include a **First leak diagnosis** or **First edge detected** card. It is a rule-based summary of your closed trades: the biggest net leak (trades re-entered within 30 minutes of a loss, an average loss much larger than your average win, your worst symbol, or your worst entry hour), or, when there is no net leak, your strongest symbol. If the import added at least 5 closed trades, the card covers **This import**; otherwise it covers your **Account history**. It needs at least 3 closed trades and links to the matching report.
 
 !!! note "Sell-Only Executions"
     If the file contains sells with no matching opening buy or existing position, they are listed as **sell-only executions that need review**. Click **Review** to confirm whether each row was a short entry, the close of an existing long, or should be ignored.
 
 Then:
 
-1. Go to **Trade List** to view all imported trades
+1. Open **Trades** to view all imported trades
 2. Verify trade details are correct:
    - Entry/exit dates and times
    - Prices and quantities
@@ -1043,13 +1109,13 @@ Symbol,Entry Date,Exit Date,Quantity,Entry Price,Exit Price,P&L
 MNQZ5,2025-10-01,2025-10-01,8,25024.75,25027.25,-40.00
 ```
 
-The system automatically detects instrument types and applies correct multipliers.
+TradeTally detects the instrument type from the symbol and applies the contract multiplier. For futures, the point value comes from the contract's product (for example `MNQ` or `ES`). If TradeTally does not know a futures product's point value, the trade is rejected with "Unknown futures point value for *symbol*" instead of being imported with a guessed multiplier. These rows are listed in the import results.
 
 ## Multi-Currency Support
 
-TradeTally supports importing trades in multiple currencies:
+Currency conversion during import is a **(Pro)** feature on tradetally.io.
 
-### Adding Currency Column
+### Adding a Currency Column
 
 Add a `Currency` column to your CSV:
 
@@ -1059,29 +1125,16 @@ AAPL,2025-01-15,2025-01-16,100,150.00,155.00,500.00,USD
 HKD:2828,2025-01-15,2025-01-16,1000,50.00,52.00,2000.00,HKD
 ```
 
-### Supported Currencies
-
-TradeTally uses Finnhub forex API for currency conversion:
-
-- USD (US Dollar)
-- EUR (Euro)
-- GBP (British Pound)
-- HKD (Hong Kong Dollar)
-- JPY (Japanese Yen)
-- CAD (Canadian Dollar)
-- AUD (Australian Dollar)
-- And many more...
-
 ### Conversion Process
 
-1. System detects `Currency` column in CSV
-2. Fetches historical exchange rate for trade date
-3. Converts all values to USD
-4. Stores both original and converted values
-5. All analytics use USD for consistency
+1. TradeTally detects the `Currency` column in the file
+2. It looks up the exchange rate for each trade's date
+3. Prices, P&L and costs are converted to USD
+4. The original currency and values are stored with the trade
 
-!!! note "Pro Feature"
-    Currency conversion requires a Pro subscription on SaaS platform or `FINNHUB_API_KEY` for self-hosted.
+Exchange rates come from Finnhub when the server has a `FINNHUB_API_KEY`, and otherwise from Frankfurter (published ECB rates, no key needed).
+
+If conversion is not available for your account, the trades are imported in their original currency without conversion, and the import results show a warning. Questrade imports always keep their source currency (CAD or USD).
 
 ## CUSIP Resolution
 
@@ -1094,7 +1147,7 @@ During import, TradeTally attempts to resolve CUSIPs using:
 1. **Cache**: Previously resolved mappings
 2. **Finnhub**: Symbol search API
 3. **OpenFIGI**: Bloomberg's CUSIP database
-4. **AI Fallback**: Optional (disabled by default)
+4. **AI Fallback**: optional and off by default. A self-hosted administrator turns it on with `ENABLE_AI_CUSIP_RESOLUTION=true`
 
 ### Manual Resolution
 
@@ -1117,8 +1170,7 @@ Ticker: AAPL
 **Delete Incorrect Mapping**:
 Click the trash icon next to the mapping
 
-**Export Mappings**:
-Mappings are stored in `backend/src/data/cusip_cache.json`
+Mappings are stored in the database and reused on later imports.
 
 ## Duplicate Detection
 
@@ -1176,13 +1228,23 @@ To re-import corrected data:
 **Solutions**:
 - Check broker format selection
 - Verify CSV column names
-- Try **Auto-detect** broker format
+- Try the **Auto-Detect** broker format
 - Use generic CSV format with correct columns
 - Export trade, order, fill, or execution history rather than account summaries, balance reports, or open-position snapshots. These reports do not contain the entry and exit executions needed to build trades.
 - Check the failed-row reasons in the import results summary
 
 !!! note "Import Logs"
     The **View Logs** button in Import History, which shows the server's detailed import logs, is shown only to admin and owner accounts. On a self-hosted instance, sign in with an admin account to use it.
+
+### File Rejected
+
+- Check the file type against [Supported Files](#supported-files). Legacy `.xls`, PDF, screenshots, `.numbers` and `.ods` files are rejected with a hint on how to convert them.
+- For a ZIP, make sure it contains a CSV, TXT, Excel or HTML file directly or in a subfolder, not another ZIP. The error lists the files it found inside.
+- "The file has an Excel extension but is not an Excel workbook" usually means a CSV was renamed to `.xlsx`. Rename it back to `.csv`.
+
+### Futures Rows Rejected
+
+"Unknown futures point value for *symbol*" means TradeTally does not know the contract multiplier for that futures product, so it rejects the row instead of guessing. Contact support with the symbol so the product can be added.
 
 ### Wrong P&L Calculations
 
@@ -1210,7 +1272,7 @@ To re-import corrected data:
 - Configure `FINNHUB_API_KEY` and `OPENFIGI_API_KEY`
 - Wait a few minutes for rate limits to reset
 - Use manual CUSIP mapping
-- Check console logs for errors
+- Ask an administrator to check the server logs for errors
 
 ### Date Parsing Issues
 
@@ -1235,14 +1297,14 @@ To re-import corrected data:
 
 ### During Import
 
-1. Use **Auto-detect** for broker format
-2. Review the import preview carefully
+1. Use **Auto-Detect** for the broker format
+2. Review the **Pre-import check** carefully
 3. Check for validation warnings
 4. Verify trade counts match expectations
 
 ### After Import
 
-1. Review imported trades in Trade List
+1. Review imported trades in **Trades**
 2. Verify P&L calculations
 3. Add tags and notes for organization
 4. Check for unresolved CUSIPs

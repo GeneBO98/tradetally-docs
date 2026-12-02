@@ -15,10 +15,13 @@ TradeTally supports tracking trades across multiple brokerage accounts. Each acc
 
 ### Accessing Account Management
 
-Open the **Trading Accounts** page in either of these ways:
+Open the **Trading Accounts** page (`/accounts`) in any of these ways:
 
+- **Accounts** > **Trading Accounts** in the sidebar
 - **Settings** > **Trading** tab > **Trading Accounts** > **Manage Accounts**
 - Click the account selector in the navigation bar and choose **Manage Accounts**
+
+![Trading Accounts page with the account form and account list](../assets/images/screenshots/accounts.png)
 
 ### Creating an Account
 
@@ -173,7 +176,7 @@ Imports use the assigned account's fee profile before any legacy broker defaults
 
 ## Trade Allocations (Optional)
 
-Trade allocations divide a trade proportionally across private accounting groups -- for example, to track how much of a trade belongs to "Core" versus "Partner" capital. This is an optional recordkeeping tool. It does not alter brokerage records, legal ownership, tax lots, or your tags, and normal analytics are unchanged.
+Trade allocations divide a trade proportionally across private accounting groups, for example to track how much of a trade belongs to "Core" versus "Partner" capital. This is an optional recordkeeping tool. It does not alter brokerage records, legal ownership, tax lots, or your tags, and normal analytics are unchanged.
 
 ### Enabling Allocations
 
@@ -199,7 +202,11 @@ Use the **Allocation group** dropdown to focus on a single group.
 
 ## Cashflow Tracking
 
-Navigate to **Dashboard** > **Account & Cashflow** in the navigation to record deposits and withdrawals and view daily cash movement and balances for each account. See [Cashflow & Equity Tracking](cashflow.md) for details.
+Navigate to **Accounts** > **Account & Cashflow** in the sidebar to record deposits and withdrawals, link bank or brokerage accounts through Plaid, and see each account's daily cash movement (trades, fees, and transfers) and running balance. See [Cashflow & Equity Tracking](cashflow.md) for details.
+
+## Prop Firm Rules
+
+If an account is a prop firm evaluation or funded account, you can attach the firm's rules (daily loss limit, maximum drawdown, profit target, minimum trading days) to it on **Strategy** > **Prop Firm**. A rule profile needs an account with an **Account Identifier**, and each account can have one profile. See [Prop Firm](prop-firm.md).
 
 ## Filtering Trades by Account
 

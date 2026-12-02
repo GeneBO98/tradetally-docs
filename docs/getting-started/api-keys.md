@@ -1,12 +1,23 @@
 # API Key Configuration
 
-TradeTally integrates with several external APIs to provide enhanced features. This guide will help you configure these APIs.
+TradeTally integrates with several external APIs for market data, CUSIP resolution, AI, and broker sync. This guide explains how to configure them.
+
+## Where Settings Go
+
+API keys and other server settings go in your environment file:
+
+- **Docker:** the `.env` file next to `docker-compose.yaml`. Apply changes with `docker compose up -d`.
+- **Native installs:** `backend/.env`. Restart the backend after changes.
+
+Placeholder values copied from `.env.example`, such as `your_finnhub_api_key_here`, are treated as not set, so you can leave unused keys as they are.
+
+AI providers are the exception: they are configured in the web app, not in `.env`. See [AI Provider Configuration](#ai-provider-configuration).
 
 ## Overview
 
 | API | Purpose | Free Tier | Self-Hosted |
 |-----|---------|-----------|-------------|
-| Finnhub | Real-time quotes, CUSIP resolution, sector analysis (default market data provider) | Limited (60 calls/min) | **Basic plan required for full features** |
+| Finnhub | Real-time quotes, CUSIP resolution, sector analysis (default market data provider) | Limited (60 calls/min) | Recommended; chart candles need a paid plan |
 | Financial Modeling Prep (FMP) | Alternative market data provider | Varies by plan | Optional |
 | Databento | CME futures data for charts, MAE/MFE, replay, and backtesting | Signup credits | Optional |
 | Yahoo Finance | No-cost chart fallback for equities, futures, and forex | No key required | Enabled by default |
@@ -14,26 +25,25 @@ TradeTally integrates with several external APIs to provide enhanced features. T
 | OpenFIGI | CUSIP resolution | 25,000/month | Recommended |
 | CoinGecko | Cryptocurrency prices and charts | Works without a key | Optional |
 | Alpaca Market Data | Live option quotes for open positions | Free account | Optional |
-| Various AI Providers | AI recommendations and analysis | Varies | Optional |
+| Various AI Providers | AI recommendations and analysis (configured in the app) | Varies | Optional |
 | Schwab | Automatic trade syncing | Free (requires developer account) | Optional |
 | IBKR | Automatic trade syncing | Free (requires Flex Query setup) | Optional |
 | Trading 212 | Automatic trade syncing | Free (requires an account API key) | Optional |
-| TradeStation, Alpaca, Webull | Automatic trade syncing via OAuth | Requires app credentials from the broker | Optional |
+| TradeStation, Alpaca, Webull, Tradovate | Automatic trade syncing via OAuth | Requires app credentials from the broker | Optional |
 
-## Finnhub API (Required for Full Features)
+## Finnhub API (Recommended)
 
-Finnhub provides real-time market data, CUSIP resolution, and sector analysis.
+Finnhub provides real-time market data, CUSIP resolution, and sector analysis. It is the default market data provider.
 
-!!! warning "Self-Hosted Requirement"
-    For self-hosted deployments to access all Pro features (real-time quotes, advanced charts, sector analysis), a [Finnhub Basic plan](https://finnhub.io/pricing) is required. The free tier has significant limitations.
+!!! note "Free and paid Finnhub plans"
+    The Finnhub free tier covers real-time quotes, company profiles, and CUSIP lookups. Candle (chart) data needs a paid [Finnhub plan](https://finnhub.io/pricing). Without one, charts fall back to Yahoo Finance and Alpha Vantage (see [Chart Data](#chart-data-self-hosted)).
 
 ### Setup
 
 1. Visit [Finnhub.io](https://finnhub.io/register)
 2. Sign up for an account
-3. **Recommended**: Upgrade to Basic plan ($0-20/month depending on needs)
-4. Generate an API key from your dashboard
-5. Add to your `.env` file:
+3. Generate an API key from your dashboard
+4. Add to your `.env` file:
 
 ```env
 FINNHUB_API_KEY=your_finnhub_api_key
@@ -41,13 +51,10 @@ FINNHUB_API_KEY=your_finnhub_api_key
 
 ### Features Enabled
 
-- **Real-time Stock Quotes**: Live market data for open position tracking
-- **Advanced Chart Data**: High-resolution candlestick charts (Basic plan+)
+- **Real-time Stock Quotes**: Live market data for open position tracking and price alerts
+- **Chart Data**: Candlestick charts (paid Finnhub plans)
 - **CUSIP to Ticker Resolution**: Symbol search and identification
 - **Sector Analysis**: Industry-based performance breakdown
-- **Rate Limiting**: Built-in rate limiting (varies by plan)
-- **Free Tier**: 60 API calls/minute (limited features)
-- **Basic Plan**: Enhanced limits and features for full TradeTally functionality
 
 ### Rate Limits
 
@@ -62,7 +69,7 @@ FINNHUB_RATE_LIMIT_PER_SECOND=1
 ### Priority in System
 
 1. Real-time quotes (primary source)
-2. CUSIP resolution (primary after cache)
+2. CUSIP resolution (first lookup after the cache)
 3. Sector data for analytics
 
 ## Choosing a Market Data Provider
@@ -100,7 +107,7 @@ DATABENTO_API_KEY=your_databento_api_key
 
 ## Yahoo Finance Fallback (Self-Hosted)
 
-Self-hosted instances use Yahoo Finance as a no-cost chart fallback when the configured providers cannot serve candles. It needs no API key and covers equities, futures, and forex, including intraday bars for recent trades. Configured providers are always tried first. It is never used when billing is enabled.
+Self-hosted instances use Yahoo Finance as a no-cost chart fallback when the configured providers cannot serve candles. It needs no API key and covers equities, futures, and forex, including intraday bars for recent trades. Configured providers are always tried first.
 
 To turn it off:
 
@@ -182,12 +189,12 @@ OpenFIGI is the **recommended CUSIP resolution method** because:
 
 ## AI Provider Configuration
 
-AI features are configured in the web interface under **Settings** > **AI & Integrations**.
+AI features are configured in the web interface under **Settings** > **AI & Integrations**, not through environment variables. The `GEMINI_API_KEY` setting (and the Gemini prompt in `quick-deploy.sh`) does not power the AI features; save a key in the app instead.
 
-- **AI Provider Settings** - Each user can choose a provider, model, and API key. Users who leave these empty use the admin defaults.
-- **Admin AI Provider Settings** - Admins set the default provider for all users.
-- **CUSIP AI Provider Settings** - A separate provider can be set for AI CUSIP lookups.
-- **Analysis instructions** - Optional instructions that personalize trade reviews and performance analysis.
+- **AI Provider Settings**: each user can choose a provider, model, and API key. Users who leave these empty use the admin defaults.
+- **Admin AI Provider Settings**: admins set the default provider for all users (see [Administration](../deployment/admin.md#ai-provider-defaults)).
+- **CUSIP AI Provider Settings**: a separate provider can be set for AI CUSIP lookups. **Admin CUSIP AI Provider Settings** sets the default for all users.
+- **Analysis instructions**: optional instructions that personalize trade reviews and performance analysis.
 
 ### Supported Providers
 
@@ -335,7 +342,7 @@ IBKR sync uses Flex Queries to retrieve trade data.
 2. Navigate to **Settings** > **Reporting** > **Flex Queries**
 3. Create or use an existing Activity Flex Query
 4. Generate a **Flex Web Service Token** under **Settings** > **Reporting** > **FlexWeb Service**
-5. In TradeTally, go to **Settings** > **Broker Sync** > **Add IBKR Connection**
+5. In TradeTally, go to **Import** > **Broker Sync** and add an IBKR connection
 6. Enter your Flex Query Token and Query ID
 
 **Features Enabled:**
@@ -385,7 +392,7 @@ Trading 212 sync uses an API key and secret created by the user in Trading 212. 
 **Setup:**
 
 1. Generate an API key pair in Trading 212 account settings.
-2. In TradeTally, go to **Settings** > **Broker Sync**.
+2. In TradeTally, go to **Import** > **Broker Sync**.
 3. Select **Trading 212** and choose the matching live or demo environment.
 4. Enter the API key and secret, then configure the initial sync range and schedule.
 
@@ -396,7 +403,7 @@ Trading 212 sync uses an API key and secret created by the user in Trading 212. 
 - Manual or scheduled syncing
 - Encrypted credential storage
 
-### TradeStation, Alpaca, and Webull (OAuth)
+### TradeStation, Alpaca, Webull, and Tradovate (OAuth)
 
 These brokers connect through OAuth, so the server needs app credentials from each broker. Register an app with the broker, set the callback URL shown below, and add the credentials to your `.env`:
 
@@ -422,9 +429,16 @@ WEBULL_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/webull/c
 # WEBULL_SCOPE=user:trade:wr
 # Optional: use Webull's UAT environment during app approval
 # WEBULL_ENVIRONMENT=uat
+
+# Tradovate - apply through the Tradovate partner program
+TRADOVATE_CLIENT_ID=
+TRADOVATE_CLIENT_SECRET=
+TRADOVATE_REDIRECT_URI=https://your-domain.com/api/broker-sync/connections/tradovate/callback
+# live (default) or demo
+TRADOVATE_ENV=live
 ```
 
-`BROKER_ENCRYPTION_KEY` is also required. Alpaca offers separate **Alpaca Live** and **Alpaca Paper** connections in **Settings** > **Broker Sync**.
+`BROKER_ENCRYPTION_KEY` is also required. Alpaca offers separate **Alpaca Live** and **Alpaca Paper** connections in **Import** > **Broker Sync**.
 
 ## Other Market Data Keys (Optional)
 
@@ -440,13 +454,15 @@ ALPACA_API_SECRET_KEY=
 
 ## CUSIP Resolution Priority
 
-The system uses the following priority for CUSIP resolution:
+TradeTally tries these sources in order and stops at the first match:
 
-1. **Cache**: Previously resolved mappings (fastest)
-2. **Finnhub**: Symbol search API (primary)
-3. **OpenFIGI**: Bloomberg's CUSIP-to-ticker API (reliable fallback)
-4. **AI Fallback**: Optional, disabled by default
-5. **Manual Entry**: User mapping through import interface
+1. **Cache**: previously resolved mappings
+2. **Finnhub**: symbol search, accepted only on an exact CUSIP match
+3. **AI**: only when `ENABLE_AI_CUSIP_RESOLUTION=true`
+4. **OpenFIGI**: Bloomberg's CUSIP-to-ticker mapping
+5. **Manual entry**: map the CUSIP yourself in the import interface
+
+Unresolved CUSIPs are cached as not found so they are not looked up repeatedly.
 
 ## Market Data Priority
 
@@ -514,9 +530,8 @@ All APIs implement rate limiting to prevent quota exhaustion:
 
 1. Verify key is correctly copied (no extra spaces)
 2. Check API key is in the right `.env` file: the root `.env` for Docker, `backend/.env` for native installs
-3. Restart the backend (or run `docker compose up -d`) after adding keys
-4. For Docker, confirm the variable is listed in the `app` service in `docker-compose.yaml`; unlisted variables do not reach the container
-5. Check API provider dashboard for usage limits
+3. Run `docker compose up -d` (Docker) or restart the backend (native) after adding keys
+4. Check API provider dashboard for usage limits
 
 ### CUSIP Resolution Failing
 
@@ -527,9 +542,9 @@ All APIs implement rate limiting to prevent quota exhaustion:
 
 ### Real-time Quotes Not Updating
 
-1. Verify `FINNHUB_API_KEY` is set in backend `.env`
-2. Check backend server is running on port 3000
-3. Verify frontend is proxying to correct backend
+1. Verify `FINNHUB_API_KEY` (or `FMP_API_KEY` with `MARKET_DATA_PROVIDER=fmp`) is set
+2. Check that `ENABLE_PRICE_MONITORING` is not `false`
+3. Check the backend logs for API errors or rate-limit messages
 4. Confirm ticker symbols are valid (not CUSIPs)
 
 ## Cost Considerations
@@ -541,21 +556,10 @@ All APIs implement rate limiting to prevent quota exhaustion:
 - **OpenFIGI**: 25,000/month (very generous)
 - **AI Providers**: Varies (check provider pricing)
 
-### Self-Hosted vs SaaS
-
-**Self-Hosted**:
-- All Pro features included for free
-- You provide your own API keys
-- No subscription fees
-
-**SaaS (tradetally.io)**:
-- API keys provided by platform
-- Higher rate limits
-- No setup required
-- Pro subscription required for Pro features (see [Plans & Billing](../features/billing.md))
+Self-hosted instances include every feature. You provide your own API keys, so your costs depend only on the plans you choose with each provider.
 
 ## Next Steps
 
-- [Quick Start Guide](quick-start.md) - Start using TradeTally
-- [Docker Deployment](../deployment/docker.md) - Deploy with Docker
-- [Features Guide](../features/dashboard.md) - Explore features
+- [Docker Deployment](../deployment/docker.md#first-run): first run and post-install checklist
+- [Administration](../deployment/admin.md): users, registration, and AI defaults
+- [Features Guide](../features/dashboard.md): explore features

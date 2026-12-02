@@ -1,104 +1,128 @@
 # Leaderboards and Gamification
 
-Track achievements, compete with peers, and level up your trading skills through TradeTally's gamification system.
+Track achievements, compare results with other traders, and level up through TradeTally's gamification system.
 
 ## Overview
 
-The **Leaderboard** page brings a gamification layer to your trading journey. Earn experience points (XP) by unlocking achievements, climb leaderboard rankings across multiple categories, and join community challenges -- all designed to encourage disciplined trading habits rather than reckless risk-taking.
+Open **Community > Leaderboard** in the sidebar (`/leaderboard`). You earn experience points (XP) by unlocking achievements and completing challenges, and you appear in leaderboard rankings across several categories. The system is built to reward disciplined habits rather than risk-taking.
 
-!!! info "Background Processing"
+!!! info "Background processing"
     Gamification is enabled by default. A background scheduler refreshes leaderboards, creates the rotating weekly and monthly challenges, and updates challenge progress. Setting `ENABLE_GAMIFICATION=false` (or `DISABLE_BACKGROUND_JOBS=true`) in your `.env` file stops that scheduler.
 
 ## XP and Leveling
 
-Every achievement you unlock awards XP, which accumulates to determine your level. Your current level, total points, and progress toward the next level are displayed in the page header alongside a radial progress indicator.
+Every achievement you unlock awards XP, which accumulates to determine your level. Your current level, total points, and progress toward the next level are shown in the page header with a radial progress indicator.
 
-**Level progression formula:**
+| Level | XP needed from the previous level | Cumulative XP |
+|-------|-----------------------------------|---------------|
+| 1     | 0                                 | 0             |
+| 2     | 100                               | 100           |
+| 3     | 100                               | 200           |
+| 4     | 150                               | 350           |
+| 5     | 200                               | 550           |
+| 6     | 250                               | 800           |
 
-| Level | XP Required to Reach | Cumulative XP |
-|-------|---------------------|---------------|
-| 1     | 0                   | 0             |
-| 2     | 100                 | 100           |
-| 3     | 150                 | 250           |
-| 4     | 200                 | 450           |
-| 5     | 250                 | 700           |
-| 6     | 300                 | 1,000         |
-
-Each subsequent level requires 50 more XP than the previous increment. The system scales indefinitely, so there is no level cap. Challenge rewards count toward the same XP total as achievements.
+Levels 2 and 3 each need 100 XP. From level 4 onward, each level needs 50 more XP than the one before it. There is no level cap. Challenge rewards count toward the same XP total as achievements.
 
 ## Page Tabs
 
-The Leaderboard page is organized into four tabs: **Overview**, **Achievements**, **Challenges**, and **Rankings**. The last tab you viewed is remembered.
+The Leaderboard page has four tabs: **Overview**, **Achievements**, **Challenges**, and **Rankings**. The last tab you viewed is remembered.
+
+You can link straight to a tab with the `tab` query parameter:
+
+| Tab | Link |
+|-----|------|
+| Overview | `/leaderboard?tab=overview` |
+| Achievements | `/leaderboard?tab=achievements` |
+| Challenges | `/leaderboard?tab=challenges` |
+| Rankings | `/leaderboard?tab=leaderboards` |
 
 ### Overview
 
-The Overview tab provides a quick snapshot of your gamification progress:
+The Overview tab gives a quick snapshot of your progress:
 
-- **Achievements** -- Total number of achievements earned
-- **Rank** -- Your current overall leaderboard position
-- **Current Streak** -- Consecutive days with trading activity
-- **Progress** -- XP bar showing progress toward the next level
+- **Achievements**: total number of achievements earned
+- **Rank**: your current overall leaderboard position
+- **Current Streak**: consecutive days with trading activity
+- **Progress**: XP bar showing progress toward the next level
 
-Below the stats cards, the **Recent Achievements** section lists your most recently unlocked achievements with their XP values. Use the "Check for new achievements" button to trigger an immediate check against your latest trading data.
+Below the stats cards, **Recent Achievements** lists your most recently unlocked achievements with their XP values. Click **Check for new achievements** to check your latest trading data right away instead of waiting for the background job.
 
 ### Achievements
 
-A grid of all available achievements, each displayed as a card showing:
+A grid of all available achievements. Each card shows:
 
 - Achievement name and description
-- XP reward value
-- Earned or Locked status
+- XP reward
+- Earned or locked status
 - Date earned (if unlocked)
+- Rarity: the share of traders who have earned it, for example "4.2% of traders". Hover over it to see how many traders that is.
 
-Earned achievements appear with a highlighted border and "Earned" badge. Locked achievements are dimmed with a lock indicator.
+The rarity percentage is colored by how rare the achievement actually is (2% or less, up to 10%, up to 30%, up to 60%, and more common), not by its XP value.
+
+Earned achievements have a highlighted border and an "Earned" badge. Locked achievements are dimmed with a lock icon.
 
 **Achievement categories include:**
 
-- **Trading Milestones** -- First trade, trade count thresholds (10, 50, 100, 500 trades)
-- **Profitability** -- First profitable trade, green days, profitable streaks, weekly P&L targets
-- **Risk Management** -- Setting stop losses and take profits, closing trades for 2R or 3R or more, staying within plan (stop loss set and no loss beyond 1R)
-- **Discipline** -- No revenge trading for consecutive days, discipline score maintenance. No-revenge badges only count days that the background revenge trading analysis has already checked, so missing analysis is not treated as a clean day.
-- **Activity** -- Trading streaks, early/late market trades (for example, within the first 10 minutes after the 9:30 ET open), weekend activity
-- **Diversity** -- Trading different symbols, sector diversity
-- **Community** -- Completing challenges, peer group rankings
+- **Trading Milestones**: first trade and trade count thresholds (10, 50, 100, 500 trades)
+- **Profitability**: first profitable trade, green days, profitable streaks, weekly P&L targets
+- **Risk Management**: setting stop losses and take profits, closing trades at 2R or 3R or more, staying within plan (stop loss set and no loss beyond 1R). Risk/reward badges are based on R-multiples.
+- **Discipline**: no revenge trading for consecutive days, discipline score maintenance. No-revenge badges only count days that the background revenge trading analysis has already checked, so a day without analysis is not treated as a clean day.
+- **Activity**: trading streaks, early and late market trades (for example, within the first 10 minutes after the 9:30 ET open), weekend activity
+- **Diversity**: trading different symbols, sector diversity
+- **Community**: completing challenges, peer group rankings
 
-Achievement criteria were corrected in October 2026 so that each badge matches its description. For example, risk/reward badges are based on R-multiples, Portfolio Booster uses the starting balance from Account & Cashflow, and the Pattern Spotter badge was retired. High Roller now awards less XP and adds a $100k tier; users who already earned it keep the XP they were awarded. Stored levels were also recalculated to follow the XP curve above.
+Portfolio Booster uses the starting balance from **Accounts > Account & Cashflow**. High Roller has four tiers; the top one is for a single position of $100,000 or more.
 
-### Challenges
+### Challenges (Pro)
+
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
 The Challenges tab lists the challenges running this week and this month, with time remaining, your progress, the XP reward, and how many traders have joined or finished. A history section shows past challenges you joined, marked as completed (with the XP earned) or missed. See [Challenge Details](#challenge-details) below.
 
 ### Rankings
 
-The Rankings tab displays two sections:
+The Rankings tab has two sections:
 
-1. **My Rankings** -- Your personal position across all active leaderboards, with optional peer group filtering
-2. **All Leaderboards** -- Full ranked tables for each leaderboard category
+1. **My Rankings**: your position on each active leaderboard, with optional peer group filtering
+2. **All Leaderboards**: full ranked tables for each leaderboard category
+
+Without Pro, each leaderboard shows the top 10 entries. Full leaderboards (up to 100 entries) are **(Pro)**.
 
 ## Leaderboard Categories
 
-| Category | Metric | Period |
-|----------|--------|--------|
-| All-Time P&L | Total cumulative profit/loss | All time |
-| Monthly P&L | Profit/loss for the current month | Monthly (resets) |
-| Weekly P&L | Profit/loss for the current week | Weekly (resets) |
-| Best Trade | Highest single-trade profit | All time |
-| Consistency | Score based on profitable day percentage and P&L stability | Configurable |
+| Leaderboard | Metric | Period |
+|-------------|--------|--------|
+| All-Time P&L Rankings | Total profit/loss across closed trades | All time |
+| Monthly P&L Rankings | Profit/loss for the current month | Monthly (resets) |
+| Weekly P&L Rankings | Profit/loss for the current week | Weekly (resets) |
+| Best Single Trade | Highest profit from a single trade | All time |
+| Worst Single Trade | Largest loss from a single trade | All time |
+| Most Consistent Trader | Consistency score (see below) | All time |
 
-The **Consistency Score** rewards traders who maintain steady, reliable results. It factors in the percentage of profitable trading days and penalizes high P&L standard deviation, favoring consistent performers over those with volatile swings.
+Every trader is ranked unless they opt out (see [Privacy and Anonymous Usernames](#privacy-and-anonymous-usernames)). Amounts in other currencies are converted to USD for ranking.
 
-## Peer Group Filtering
+### Consistency Score
 
-!!! tip "Compare with Similar Traders"
-    Use the "Filter by Peers" button on the Rankings tab to narrow leaderboard results to traders with similar characteristics.
+The **Most Consistent Trader** leaderboard ranks traders on a score from 0 to 100 that rewards repeatable, positive results:
+
+- You need at least **10 closed trades** to appear.
+- A trader whose average P&L per trade is zero or negative scores 0.
+- The score combines three parts: expectancy (45%), P&L stability (35%, lower volatility relative to your average trade size scores higher), and win rate (20%).
+- The result is scaled by sample size, so the score reaches its full weight at about 50 closed trades.
+
+## Peer Group Filtering (Pro)
+
+!!! tip "Compare with similar traders"
+    Click **Filter by Peers** on the Rankings tab to narrow leaderboard results to traders with similar characteristics.
 
 Available filters:
 
-- **Trading Strategy** -- Filter by strategy type (scalping, day trading, swing, etc.)
-- **Average Position Size** -- Micro (under $1K), Small ($1K-$10K), Medium ($10K-$50K), Large ($50K+)
-- **Average Profit Per Trade** -- Group by typical trade profit ranges
+- **Trading Strategy**: filter by strategy type (scalping, day trading, swing, and so on)
+- **Average Position Size**: Micro (under $1K per trade), Small ($1K to $10K), Medium ($10K to $50K), Large ($50K to $250K), Extra Large ($250K and up)
+- **Average Profit Per Trade**: Small ($0 to $50), Moderate ($50 to $100), Good ($100 to $200), High ($200 to $500), Exceptional ($500 and up)
 
-Filters persist across sessions via local storage.
+Your filter choices are remembered between visits.
 
 ## Challenge Details
 
@@ -119,14 +143,11 @@ Administrators can also create one-off challenges, which appear alongside the mo
 
 **How challenges work:**
 
-1. Open the **Challenges** tab on the Leaderboard page
-2. Click **Join** on a challenge to begin tracking your progress
-3. Progress updates automatically based on your trades during the challenge period
-4. Completing a challenge awards its XP once and may unlock a linked achievement
-5. Challenges that end without completion appear as **Missed** in your history
-
-!!! note "Pro Feature"
-    **Revenge-Free Week** depends on behavioral analytics and is marked as a Pro feature for Free tier users. All other challenges can be joined on any tier.
+1. Open the **Challenges** tab on the Leaderboard page.
+2. Click **Join** on a challenge to start tracking your progress.
+3. Progress updates automatically based on your trades during the challenge period.
+4. Completing a challenge awards its XP once and may unlock a linked achievement.
+5. Challenges that end without completion appear as **Missed** in your history.
 
 ## Celebrations
 
@@ -138,37 +159,24 @@ When you earn an achievement, complete a challenge, or level up, a full-screen c
 
 ## Privacy and Anonymous Usernames
 
-All leaderboard entries use **anonymous display names** rather than real usernames to protect trader privacy. Your anonymous leaderboard name is shown at the top of the page.
+All leaderboard entries use **anonymous display names** rather than real usernames. Your anonymous leaderboard name is shown at the top of the page.
 
-Privacy controls are stored per user and are available through the `/api/gamification/privacy` endpoint (there is currently no toggle for them in the web app). They allow users to:
+Privacy controls are stored per user and are available through the `/api/gamification/privacy` endpoint (there is no toggle for them in the web app). They let you:
 
-- **Show on Leaderboards** -- Toggle whether your data appears in any leaderboard rankings
-- **Participate in Challenges** -- Toggle whether you can join challenges
+- **Show on Leaderboards**: choose whether your data appears in any leaderboard rankings. This is on by default.
+- **Participate in Challenges**: choose whether you can join challenges.
 
-!!! warning "Opting Out"
-    If you disable leaderboard visibility, your scores are excluded from all leaderboard calculations. You will not appear in any rankings and other users cannot see your performance data.
-
-## Free vs. Pro Tier
-
-| Feature | Free | Pro |
-|---------|------|-----|
-| Achievements | Full access | Full access |
-| Leaderboard visibility | Top 10 entries only | Full leaderboard (up to 100) |
-| Challenges | All except Revenge-Free Week | Full access |
-| Peer group filtering | Available | Available |
-| XP and leveling | Full access | Full access |
-
-!!! info "Self-Hosted Instances"
-    On self-hosted instances without billing enabled, all users have full access to all gamification features with no tier restrictions.
+!!! warning "Opting out"
+    If you turn off leaderboard visibility, your results are excluded from all leaderboard calculations. You will not appear in any rankings and other users cannot see your performance data.
 
 ## How XP Is Earned
 
-XP is earned by unlocking achievements and completing challenges. Each achievement and challenge has a defined point value that is added to your total XP when you earn it. There is no XP awarded for simply placing trades or generating profit -- the system rewards disciplined behavior patterns.
+XP is earned by unlocking achievements and completing challenges. Each achievement and challenge has a set point value that is added to your total when you earn it. No XP is awarded for simply placing trades or making a profit.
 
-When new achievements are earned:
+When you earn new achievements:
 
-1. XP is added to your `user_gamification_stats` record
-2. Your level is recalculated based on the updated XP total
-3. If your level increased, a level-up notification is sent
-4. Leaderboard rankings are refreshed to reflect your new score
-5. An achievement notification appears in your notification feed and, if you use the iOS app with push notifications enabled, on your device
+1. XP is added to your total.
+2. Your level is recalculated from the new total.
+3. If your level increased, a level-up notification is sent.
+4. Leaderboard rankings are refreshed to reflect your new score.
+5. An achievement notification appears in your notification feed and, if you use the iOS app with push notifications enabled, on your device.

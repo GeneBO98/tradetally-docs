@@ -12,6 +12,10 @@ The Dashboard is your central hub for monitoring:
 - Key performance metrics
 - Market news and upcoming earnings (Pro)
 
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
+
+![Dashboard with open positions, the journal card, news, and the daily win rate chart](../assets/images/screenshots/dashboard.png)
+
 The Dashboard respects the global account filter in the navigation bar. When a specific account is selected, a **Viewing:** badge under the page title shows which account the numbers belong to.
 
 ## Main Sections
@@ -32,27 +36,69 @@ A summary strip for the selected date range:
 - Profit factor with a plain-language rating (Strong, Solid, Marginal, Losing)
 - Current streak, plus your longest run of consecutive winning days
 
+**Score**: your Performance Score for the range (see below)
+
 **$ / R Toggle**:
 - Switch the ribbon between dollars and R-multiples
 - Useful for sharing results without revealing dollar amounts
 - Your choice is remembered and synced across devices
 
+**Today strip**: on days you have closed trades, a line under the ribbon shows today's trade count, today's P&L (or R in R mode), and your average number of trades per day.
+
 !!! note "How Dashboard R Is Calculated"
     R-multiples use each trade's own stop loss: `P&L / ((entry - stop) x quantity x multiplier)`. If you use a dollar-based default stop and a trade's current stop no longer defines positive risk (for example, after trailing it through breakeven), the configured dollar amount is used as a fallback so the trade is not dropped. A dollar default never overrides a valid stop stored on the trade.
+
+### Performance Score
+
+The **Score** tile rates the results in the selected range from 0 to 100. It appears once the range has 20 closed trades; until then the tile shows your progress (for example "12/20 trades"). Click the tile to show or hide the breakdown.
+
+![Performance Score expanded to show its six factors](../assets/images/screenshots/performance-score.png)
+
+The score combines six measures. Each is scored from 0 to 100 and weighted into the total:
+
+| Factor | What it measures | Weight |
+|--------|------------------|--------|
+| **Profit factor** | Gross profit divided by gross loss | 25% |
+| **Expectancy** | Average result per trade, in units of your average loss | 20% |
+| **Drawdown control** | Net profit divided by your largest drawdown | 20% |
+| **Consistency** | Share of trading days that finished positive | 15% |
+| **Win rate** | Winning trades as a share of winners and losers | 10% |
+| **Risk-adjusted return** | Average trade result divided by how much your results vary | 10% |
+
+Consistency needs at least five trading days with a non-zero result. When a factor has no basis in the range, it is left out and the other weights are scaled up. Every factor is a ratio, so the score does not depend on account size or display currency.
+
+The total falls into one of five bands:
+
+| Score | Band |
+|-------|------|
+| 80-100 | Strong |
+| 65-79 | Solid |
+| 50-64 | Developing |
+| 35-49 | Fragile |
+| 0-34 | Weak |
+
+The score follows the date range, filters, and account filter, so you can compare periods, strategies, or accounts.
 
 ### Today's Journal Entries
 
 Shows your journal for today:
 
-- Count of entries written today
-- Your most recent entry, with a link to the journal for the rest
-- **New Entry** button to start another entry for today
+- Count of entries written today and the market bias of the latest one
+- Your most recent entry, with a link to the journal for the rest. Expand the card to see key levels, watchlist, tags, whether you followed your plan, and lessons learned.
+- **New Entry** starts another entry for today and **Edit** opens the latest one
+- **View All** opens the journal
 
-See [Trading Journal](journal.md) for details.
+When there is no entry yet, click **Start today's entry** for a quick form with **Market Bias** and **Quick Notes**. See [Trading Journal](journal.md) for details.
 
-### AI Insight of the Day
+### AI Insight of the Day (Pro)
 
-AI-generated insights based on the trades in the current date range and filters. Requires a configured AI provider. Your saved analysis instructions (Settings > AI & Integrations) are applied. See [Analytics](analytics.md#ai-analysis-instructions).
+A card of short observations about the trades in the current date range and filters: edges, tendencies, discipline, streaks, open positions, news, and upcoming earnings. Insights are built from your trade data and do not need an AI provider. When an AI provider is configured, an insight may be rewritten by it and shows an **AI** badge.
+
+- Use the **Previous insight** and **Next insight** arrows, or the dots under the insight, to move between insights. The card does not rotate on its own.
+- Click the refresh button to rebuild the insights.
+- Some insights include a link to the related page or trade.
+
+Your saved analysis instructions (Settings > AI & Integrations) are applied when the AI rewrites an insight. See [Analytics](analytics.md#ai-analysis-instructions).
 
 ### Equity Curve & Calendar
 
@@ -125,11 +171,27 @@ The stop and target come from the newest open trade in the position. Positions w
 
 ### Market Risk Indicators
 
-Macro valuation and market stress gauges.
+Macro valuation and market stress gauges. A summary line counts the indicators in the red, amber, and green zones, and each tile shows the current reading, its zone, and a short detail. Hover over or click an indicator name to read its definition:
+
+| Indicator | Definition |
+|-----------|------------|
+| **Shiller CAPE ratio** | The S&P 500 price divided by its average inflation-adjusted annual earnings over the past 10 years |
+| **Buffett Indicator** | The total value of US stocks divided by annual US GDP, as a percentage |
+| **Tobin's Q** | The market value of companies divided by the estimated cost to replace their assets |
+| **Yield curve (10y-2y)** | The 10-year US Treasury yield minus the 2-year yield. A negative spread is an inverted yield curve. |
+| **S&P 500 / M2** | The S&P 500 index level divided by the M2 money supply |
+| **VIX (volatility)** | Expected S&P 500 volatility over the next 30 days, from options prices |
+| **High-yield credit spread** | The extra yield on lower-rated corporate bonds over US Treasuries |
+
+Indicators without current data are not shown. Click **Full breakdown** to open the Market Risk Indicators page (`/market-risk`), which explains each indicator and how to read the zones.
 
 ### News & Earnings (Pro)
 
 When you have open positions, news for those symbols and upcoming earnings appear in a right-hand rail beside the main dashboard (below it on mobile).
+
+### Year Wrapped Banner
+
+From December 17 to 31, a banner at the top of the Dashboard announces your Trading Wrapped for the year. Click **View Wrapped** to open the year in review, or dismiss the banner for the rest of the session. You can also open a past year at `/year-wrapped/<year>`.
 
 ### Optional Sections
 
@@ -142,6 +204,10 @@ These sections are hidden by default and can be turned on in customize mode:
 - **Performance by Symbol & Top Trades** -- per-symbol results plus your best and worst trades
 - **Additional Statistics** -- including Sharpe ratio, symbols traded, trading days, and commissions
 - **Recent Trades**, **Upcoming Earnings**, and **Trade News** as standalone sections
+
+## Wrap Up Today's Session
+
+Click **Wrap up** in the header to close out the day in about a minute. The Session Wrap-Up dialog shows today's net P&L, win/loss record, win rate, best and worst trades, and lets you record whether you followed your plan, your market read, execution and mindset tags, and one lesson for tomorrow. Saving it creates today's journal entry, or updates it if one exists. See [Session Wrap-Up](journal.md#session-wrap-up).
 
 ## Filters and Date Ranges
 
@@ -188,12 +254,6 @@ Set in **Settings** > **General** > **Analytics Preferences**:
 - Breakeven tolerance (see [Analytics](analytics.md#breakeven-tolerance))
 - Display currency
 
-### Theme Options
-
-- Light mode
-- Dark mode
-- Auto-detect system preference
-
 ## Mobile View
 
 Dashboard is fully responsive:
@@ -209,12 +269,13 @@ Dashboard is fully responsive:
 
 1. **Morning Check**: Review open positions and overnight changes
 2. **During Trading**: Monitor real-time and daily P&L on open positions, and switch to the Stop & target view to see how close each position is to its plan
-3. **End of Day**: Review completed trades and update journal
+3. **End of Day**: Click **Wrap up** to review the session and save a journal entry
 4. **Weekly Review**: Analyze weekly performance and trends
 
 ### Metric Focus
 
 **For Day Traders**:
+- Performance Score and its factors
 - Win rate
 - Profit factor
 - Net R for the day

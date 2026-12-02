@@ -10,9 +10,9 @@ The mobile API is available at `/api/v1/` and includes dedicated endpoints for d
 
 ## Getting Started
 
-### iOS TestFlight
+### Installing the App
 
-The TradeTally iOS app is available through Apple TestFlight for beta testing. Visit the [TradeTally mobile app repository](https://github.com/tradetally/mobile-app) for TestFlight access links and installation instructions.
+Download TradeTally for iOS from the [App Store](https://apps.apple.com/us/app/tradetally/id6748022992). Beta builds are available through Apple TestFlight; see the [TradeTally mobile app repository](https://github.com/tradetally/mobile-app) for access links.
 
 ### Connecting to Your Instance
 
@@ -36,10 +36,10 @@ The mobile app uses an enhanced login flow that registers the device during auth
 
 ### JWT Refresh Token Flow
 
-Mobile sessions use a refresh token system for seamless authentication:
+Mobile sessions use refresh tokens so you stay signed in:
 
-1. **Access token** -- Short-lived JWT used for API requests. Sent as `Authorization: Bearer <token>`.
-2. **Refresh token** -- Long-lived token used to obtain new access tokens without re-entering credentials.
+1. **Access token**: a short-lived JWT used for API requests, sent as `Authorization: Bearer <token>`.
+2. **Refresh token**: a long-lived token used to get new access tokens without re-entering credentials.
 3. When the access token expires, the app sends the refresh token to `POST /api/v1/auth/refresh`.
 4. A new access token and rotated refresh token are returned.
 
@@ -111,12 +111,12 @@ When the device limit is reached, you must remove an existing device before regi
 
 ### Trusted Devices
 
-Devices can be marked as trusted or untrusted for security purposes:
+Devices can be marked as trusted or untrusted:
 
-- **Trust a device** -- `POST /api/v1/devices/:id/trust`
-- **Untrust a device** -- `POST /api/v1/devices/:id/untrust`
+- **Trust a device**: `POST /api/v1/devices/:id/trust`
+- **Untrust a device**: `POST /api/v1/devices/:id/untrust`
 
-Trusted devices may receive enhanced session durations or reduced re-authentication requirements.
+The trusted flag is stored on the device record and returned in device details for the app to display. It does not change session length or sign-in requirements.
 
 ### Device Endpoints
 
@@ -187,6 +187,8 @@ POST /api/notifications/device-token
 
 `environment` is `development` or `production` (default `production`). If `bundle_id` is sent, it must match `APNS_BUNDLE_ID`.
 
+A device token is active on one account at a time. If you sign the same phone into a different TradeTally account, the token moves to that account and the previous account stops sending pushes to the phone.
+
 Users can turn all push notifications off with the `push_notifications` setting at `GET`/`PUT /api/notifications/preferences`, and send themselves a test push with `POST /api/notifications/test-push`.
 
 ### Supported Push Notification Types
@@ -216,18 +218,19 @@ The server also sends silent background pushes to wake the iOS widgets:
 
 ### Token Lifecycle
 
-- Tokens are marked as **active** when registered.
+- Tokens are marked **active** when registered, and only for the account that registered them most recently.
 - If Apple reports a token as invalid (`BadDeviceToken` or `410` status), the token is automatically marked inactive.
-- Users can manually remove push tokens via `DELETE /api/v1/devices/current/push-token`.
+- To stop pushes to a device, for example on sign-out, call `DELETE /api/notifications/device-token` with `{"device_token": "<apns_device_token>"}`. This deactivates the token for the signed-in account.
+- `DELETE /api/v1/devices/current/push-token` clears the token from the current device record (identified by `X-Device-ID`) and deactivates the same token if it was registered through `/api/notifications/device-token`. To reliably stop pushes, call `DELETE /api/notifications/device-token`.
 
 ## Home Screen Widgets
 
 The iOS app includes home screen widgets that show a snapshot of your trading:
 
-- **This week** -- P&L, win rate, and trade count for the current trading week (Monday through today, in your timezone)
-- **Open positions** -- unrealized P&L, number of open positions, how many are winning, and today's P&L on those positions (the daily move)
-- **News** -- the top headline and up to five recent articles for symbols in your open positions
-- **Insight** -- your top trading insight
+- **This week**: P&L, win rate, and trade count for the current trading week (Monday through today, in your timezone)
+- **Open positions**: unrealized P&L, number of open positions, how many are winning, and today's P&L on those positions (the daily move)
+- **News**: the top headline and up to five recent articles for symbols in your open positions
+- **Insight**: your top trading insight
 
 Outside regular US market hours (9:30 AM to 4:00 PM ET on weekdays), the daily move is frozen at the completed session total instead of changing as delayed quotes arrive. Widget news is refreshed in the background when it is more than about 75 minutes old, so a widget refresh never waits on the news provider.
 
@@ -235,25 +238,17 @@ Widgets cannot use the app's login, so the app requests a separate, read-only wi
 
 ## File Uploads
 
-The mobile API supports file uploads with a default maximum size of **52 MB**. This is used for importing trade CSV files from your mobile device. The upload limit can be adjusted via server configuration.
+Trade file imports from the app (`POST /api/v1/trades/import`, multipart field `file`) accept files up to **50 MB** by default (52,428,800 bytes). Change the limit with `MAX_FILE_SIZE` (in bytes) on the server. Trade images uploaded through `POST /api/v1/trades/:id/images` are limited to 50 MB each, up to 10 per request.
 
 ## Available API Endpoints
 
 The mobile app has access to the full v1 API, including:
 
-- **Trades** -- List, create, update, delete, and bulk operations
-- **Analytics** -- Trading performance metrics and summaries
-- **Users** -- Profile, avatar, password, and preferences
-- **Settings** -- User preferences and configuration
-- **Devices** -- Device management and push tokens
-- **Server** -- Server information and health checks
+- **Trades**: List, create, update, delete, and bulk operations
+- **Analytics**: Trading performance metrics and summaries
+- **Users**: Profile, avatar, password, and preferences
+- **Settings**: User preferences and configuration
+- **Devices**: Device management and push tokens
+- **Server**: Server information and health checks
 
 For complete API endpoint documentation, see the [API Keys and Webhooks](api-webhooks.md) page, the OpenAPI specification at `/.well-known/openapi.json`, or the interactive API docs at `/api-docs` when Swagger is enabled on your instance.
-
-## Billing (iOS In-App Purchase)
-
-The mobile app supports Apple In-App Purchase for Pro tier subscriptions. Transactions are verified server-side using StoreKit 2 JWS signed transactions. The server validates the transaction, grants Pro tier access, and stores the transaction record.
-
-Pro access from the App Store stays in sync with the subscription: renewals extend it, a billing grace period keeps it active, and it ends when the subscription expires. The app can also ask the server to re-check your App Store entitlement at any time. See [Billing and Tiers](billing.md#ios-in-app-purchase).
-
-For self-hosted instances, billing is typically disabled and all features are available to all users regardless of the app's purchase flow.

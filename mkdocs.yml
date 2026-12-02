@@ -68,7 +68,7 @@ extra:
       link: https://tradetally.io
       name: TradeTally Website
     - icon: fontawesome/solid/comments
-      link: https://forum.tradetally.io
+      link: https://tradetally.io/forum
       name: TradeTally Forum
 
   version:
@@ -120,35 +120,50 @@ plugins:
 
 nav:
   - Overview: index.md
-  - Deployment:
+  - Self-Hosting:
       - Quick Start (Docker): deployment/docker.md
+      - Administration: deployment/admin.md
       - Backup & Restore: deployment/backup.md
-  - Development:
       - Native Installation: getting-started/installation.md
-      - API Configuration: getting-started/api-keys.md
-  - Usage:
-      - Importing Trades: usage/importing-trades.md
-      - Broker Sync: features/broker-sync.md
-  - Features:
-      - Dashboard: features/dashboard.md
-      - Analytics: features/analytics.md
-      - Behavioral Analytics: features/behavioral-analytics.md
-      - Trading Journal: features/journal.md
-      - Calendar: features/calendar.md
-      - Playbooks: features/playbooks.md
-      - Trading Accounts: features/accounts.md
-      - Cashflow & Equity: features/cashflow.md
-      - Watchlists & Analysis: features/watchlists.md
-      - Leaderboards & Achievements: features/leaderboards.md
-      - Alerts & Notifications: features/alerts-notifications.md
-      - User Profile: features/profile.md
-      - Plans & Billing: features/billing.md
+      - API Keys & Providers: getting-started/api-keys.md
+  - Using TradeTally:
+      - Trading:
+          - Dashboard: features/dashboard.md
+          - Trades: features/trades.md
+          - Journal: features/journal.md
+          - Calendar: features/calendar.md
+          - AI Chat: features/ai-chat.md
+      - Reports:
+          - Performance & Analytics: features/analytics.md
+          - Edge Report: features/edge-report.md
+          - Tax Report: features/tax-report.md
+          - Behavioral & Health: features/behavioral-analytics.md
+      - Strategy:
+          - Playbooks & Grading: features/playbooks.md
+          - Backtest Sandbox: features/backtest.md
+          - Prop Firm: features/prop-firm.md
+      - Investing:
+          - Investments: features/investments.md
+          - Watchlists: features/watchlists.md
+          - Retirement Planner: features/retirement.md
+      - Accounts:
+          - Trading Accounts: features/accounts.md
+          - Cashflow & Equity: features/cashflow.md
+      - Import:
+          - Importing Trades: usage/importing-trades.md
+          - Broker Sync: features/broker-sync.md
+      - Community & Alerts:
+          - Leaderboards & Achievements: features/leaderboards.md
+          - Alerts & Notifications: features/alerts-notifications.md
+      - Your Account:
+          - Profile: features/profile.md
+          - Settings: features/settings.md
   - Integrations:
       - API & Webhooks: features/api-webhooks.md
       - Mobile App: features/mobile.md
   - About:
       - Live Demo: https://tradetally.io
-      - Forum: https://forum.tradetally.io
+      - Forum: https://tradetally.io/forum
       - GitHub: https://github.com/GeneBO98/tradetally
       - Docker Hub: https://hub.docker.com/r/potentialmidas/tradetally
 

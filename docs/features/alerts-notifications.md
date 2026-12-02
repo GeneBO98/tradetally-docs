@@ -1,167 +1,172 @@
 # Alerts and Notifications
 
-Set price alerts on symbols and receive real-time notifications when targets are hit.
+Set price alerts on symbols and get notified when targets are hit.
 
 ## Overview
 
-TradeTally's alerts and notifications system lets you monitor price movements and receive timely updates through multiple channels. Price alerts are a **Pro tier** feature that support in-app browser notifications, email alerts, and push notifications to mobile devices.
+TradeTally's alerts and notifications let you monitor price movements and receive updates through several channels. Price alerts **(Pro)** can notify you in the browser, by email, by push notification on the iOS app, and through webhook destinations such as Slack or Discord.
 
-The notification system also delivers other event types including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, achievement and challenge updates, and broker reconnection reminders.
+Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
+
+The notification system also delivers other event types, including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, achievement and challenge updates, and broker reconnection reminders.
+
+![Price Alerts page with webhook destinations and the alert list](../assets/images/screenshots/alerts.png)
 
 ## Price Alerts
 
 ### Alert Types
 
-TradeTally supports three types of price alerts:
-
 | Alert Type | Description | Required Field |
 |-----------|-------------|----------------|
-| **Above** | Triggers when the price rises above a target | `target_price` |
-| **Below** | Triggers when the price falls below a target | `target_price` |
-| **Change Percent** | Triggers when the price changes by a given percentage | `change_percent` |
+| **Price Above** | Triggers when the price rises to or above a target | Target price |
+| **Price Below** | Triggers when the price falls to or below a target | Target price |
+| **% Change** | Triggers when the price changes by a given percentage | Change percentage |
 
 ### Creating a Price Alert
 
-1. Open **Price Alerts** from the user menu, or the **Price Alerts** tab on the **Watchlists** page.
+1. Open **Price Alerts** from the user menu (click your name at the bottom of the sidebar), or open the **Price Alerts** tab on **Investing > Watchlists**.
 2. Click **Create Alert**.
-3. Enter the stock symbol (e.g., `AAPL`). The form shows the symbol's current price below the symbol field so you can pick a sensible target. If the price cannot be loaded, click **Retry**.
-4. Select the alert type: **Price Above**, **Price Below**, or **% Change**.
-5. Enter the target price or percentage threshold.
+3. Enter the stock symbol (for example, `AAPL`). The form shows the symbol's current price below the symbol field so you can pick a sensible target. If the price cannot be loaded, click **Retry**.
+4. Select the **Alert Type**: **Price Above**, **Price Below**, or **% Change**.
+5. Enter the target price or change percentage.
 6. Choose notification methods:
-    - **Browser notifications** -- real-time in-app alerts via SSE (Server-Sent Events)
-    - **Email notifications** -- sends an email when the alert triggers
-7. Optionally enable **Repeat** to keep the alert active after it triggers.
+    - **Email notifications**: sends an email when the alert triggers
+    - **Browser notifications**: real-time in-app alerts while TradeTally is open
+7. Optionally check **Repeat alerts (re-trigger after 1 hour)** to keep the alert active after it triggers.
 8. Click **Create**.
 
+On tradetally.io, each account can have up to 100 active price alerts. Triggered one-time alerts don't count toward the limit. Self-hosted instances have no limit.
+
 !!! note "Price validation"
-    The system validates your target against the current market price. An "above" alert must have a target price higher than the current price, and a "below" alert must have a target lower. You also cannot create a second active alert of the same type at the same target price for a symbol.
+    The target is checked against the current market price. A Price Above alert must have a target higher than the current price, and a Price Below alert must have a target lower than it. You also cannot create a second active alert of the same type at the same target price for a symbol.
 
 ### Managing Alerts
 
-From the **Price Alerts** page, you can:
+The **Price Alerts** page lists your alerts with their status (active, triggered, or triggered with repeat), the notification methods in use, and the date created. From the list you can:
 
-- View all active and triggered alerts with current market prices
-- Edit an alert's target price, percentage threshold, or notification preferences
-- Reactivate a triggered alert by toggling it back to active
-- Delete alerts you no longer need
-- Filter alerts by symbol or active/inactive status
+- **Edit** an alert's target price or change percentage, notification methods, or repeat setting. To change the symbol or alert type, delete the alert and create a new one.
+- **Test** an alert (see [Testing Alerts](#testing-alerts))
+- **Delete** alerts you no longer need
+- Filter by symbol, or switch the **Status** filter between **Active Only** and **All Alerts**
+- Click **Refresh** to reload the list
+
+A one-time alert stops after it triggers and stays in the list as triggered. The web app has no option to reactivate it, so create a new alert if you want to watch the same level again.
+
+The status panel at the top of the page shows whether the market is open and whether your browser is connected to the live notification stream. If your browser has not granted notification permission yet, click **Enable browser notifications**.
 
 ### How Alerts Trigger
 
-A background monitoring process periodically checks active alerts against current market data from the `price_monitoring` table:
+A background process checks active alerts against current market data:
 
-- **Above alerts** trigger when the current price is greater than or equal to the target price
-- **Below alerts** trigger when the current price is less than or equal to the target price
-- **Change percent alerts** trigger when the absolute percentage change meets or exceeds the threshold
+- **Price Above** alerts trigger when the current price is greater than or equal to the target
+- **Price Below** alerts trigger when the current price is less than or equal to the target
+- **% Change** alerts trigger when the absolute percentage change meets or exceeds the threshold
+
+A repeating alert triggers at most once per hour. After it fires, it is skipped until at least an hour has passed since the last trigger.
 
 When an alert triggers:
 
-1. A notification record is created in `alert_notifications`
-2. A browser notification is pushed via SSE if the user is connected
-3. A push notification is sent to registered iOS devices, unless push is turned off for that alert
-4. A `price_alert.triggered` event is sent to any webhook destinations you configured
-5. A one-time alert is marked inactive (you can reactivate it later); a repeating alert stays active and records the trigger time
+1. The trigger is recorded in your notifications.
+2. A browser notification is sent if you have TradeTally open.
+3. An email is sent if email is enabled on the alert and email is configured on the server.
+4. A push notification is sent to your iOS devices, unless push is turned off for that alert.
+5. The alert is sent to any webhook destinations you configured.
+6. A one-time alert is marked inactive. A repeating alert stays active and records the trigger time.
 
 ### Webhook Destinations (Slack, Discord, Custom)
 
-Pro users can send every triggered price alert to Slack, Discord, or a custom HTTP endpoint. Webhook destinations are managed from the **Price Alerts** tab on the Watchlists page or from **Profile** > **Notifications**.
+You can send every triggered price alert to Slack, Discord, or a custom HTTP endpoint. Manage webhook destinations from the **Webhook Destinations** section of the **Price Alerts** page, the **Price Alerts** tab on **Investing > Watchlists**, or **Profile > Notifications**.
 
-1. Expand the webhook destinations panel and add a destination.
-2. Choose the **Destination Type** (Slack, Discord, or Custom). Slack and Discord URLs are detected automatically.
-3. Enter the webhook URL and an optional description. Custom destinations can also send extra HTTP headers.
-4. Use **Test** to send a sample delivery. Each destination shows when it last delivered or failed, and whether it is disabled.
+1. Click **Add Webhook**.
+2. Choose the **Destination Type** (Slack, Discord, or Custom). Slack and Discord URLs are detected automatically and the type is set for you.
+3. Enter the webhook URL and an optional **Description**. Custom destinations can also send extra HTTP headers (click **Add Header**).
+4. Use the test button on a destination to send a sample delivery. Each destination shows when it last delivered or failed, and whether it is disabled.
 
-All destinations receive the `price_alert.triggered` event. Slack and Discord destinations receive a formatted message; custom destinations receive the standard TradeTally webhook payload (see [API Keys and Webhooks](api-webhooks.md#webhooks)).
-
-!!! note "Self-hosted instances"
-    Webhook deliveries are processed by the webhook event bridge, which only runs when `ENABLE_V1_WEBHOOKS=true` is set.
+Slack and Discord destinations receive a formatted chat message. Custom destinations receive the standard signed TradeTally webhook payload for the `price_alert.triggered` event (see [API Keys and Webhooks](api-webhooks.md#webhooks)).
 
 ### Testing Alerts
 
-Each alert has a **Test** option that sends a test notification through all configured channels without requiring the actual price condition to be met. Use this to verify your notification setup is working.
+Click **Test** on an alert to check that in-app notifications reach you. The test adds a "TEST ALERT" entry to your notifications and shows it in the browser if you have TradeTally open. It does not send an email, a push notification, or a webhook delivery, and it does not change the alert.
+
+To test a webhook destination, use the test button on that destination instead.
 
 ## Notification Channels
 
-### In-App Browser Notifications
+### In-App Notifications
 
-Real-time notifications are delivered through Server-Sent Events (SSE). When you are logged in and have the application open, you automatically connect to the notification stream.
+Real-time notifications are delivered over a live connection to the server while you are signed in with TradeTally open. The live connection is **(Pro)**.
 
-The notification bell in the navigation bar shows your unread count and provides quick access to recent notifications.
-
-!!! info "Pro tier required"
-    Real-time SSE notifications require Pro tier. On self-hosted instances where billing is disabled, all users have access.
+The notification bell sits in the icon row at the bottom of the sidebar. It shows your unread count and opens a list of recent unread notifications, with a **View all notifications** link to the full Notifications page.
 
 ### Email Notifications
 
-Email alerts are sent when price targets are hit, provided:
+Price alert emails are sent when a target is hit, provided:
 
-- Email is enabled on the alert (`email_enabled: true`)
+- Email is enabled on the alert
 - Email is configured on the server (SMTP settings in `.env`)
-- The user has email notifications enabled in their preferences
+- You have email notifications enabled in your preferences
 
 !!! warning "Email configuration required"
-    Email alerts require a working SMTP configuration. Self-hosted users must configure `EMAIL_HOST`, `EMAIL_USER`, and `EMAIL_PASS` environment variables. See the deployment documentation for details.
+    Email alerts require a working SMTP configuration. Self-hosted users must configure `EMAIL_HOST`, `EMAIL_USER`, and `EMAIL_PASS`. See the deployment documentation for details.
 
 ### Push Notifications (Mobile)
 
-Push notifications are delivered to registered iOS devices via Apple Push Notification Service (APNS). This requires:
+Push notifications are delivered to registered iOS devices through the Apple Push Notification service (APNs). This requires:
 
 - `ENABLE_PUSH_NOTIFICATIONS=true` in the environment
-- APNS key file and credentials configured (`APNS_KEY_PATH`, `APNS_KEY_ID`, `APNS_TEAM_ID`)
-- A registered device token from the mobile app
+- An APNs key file and credentials configured (`APNS_KEY_PATH`, `APNS_KEY_ID`, `APNS_TEAM_ID`)
+- A device token registered by the mobile app
 - Push notifications left enabled in the app's notification preferences
 
-Push notifications are sent for price alerts and for new inbox notifications: achievements, level ups, challenges joined or completed, leaderboard ranking updates, news on open positions, earnings announcements, behavioral alerts and trade reminders, portfolio alerts, broker reconnection notices, and web mention alerts. The per-category preferences below apply to push as well, and a push failure never prevents the notification from being saved to your inbox or delivered in the browser. See [Mobile App](mobile.md#push-notifications) for setup details.
+Push notifications are sent for price alerts and for new inbox notifications: achievements, level ups, challenges joined or completed, leaderboard ranking updates, news on open positions, earnings announcements, behavioral alerts and trade reminders, portfolio alerts, broker reconnection notices, and web mention alerts. The per-category preferences below apply to push as well, and a push failure never prevents the notification from being saved to your inbox or shown in the browser. See [Mobile App](mobile.md#push-notifications) for setup details.
 
 ## Notification Types
 
-Beyond price alerts, the system delivers several other notification types:
-
 | Notification Type | Description | Preference Setting |
 |------------------|-------------|-------------------|
-| **Price Alerts** | Target price reached or percentage change exceeded | `notify_price_alerts` |
-| **Earnings Announcements** | Upcoming earnings for watchlist and open positions | `notify_earnings_announcements` |
-| **News on Open Positions** | Breaking news for stocks you currently hold | `notify_news_open_positions` |
-| **Trade Reminders** | Behavioral analytics alerts (revenge trading, overconfidence) | `notify_trade_reminders` |
-| **Portfolio Alerts** | Investment holdings crossing the thresholds you set | Configured on the Holdings tab |
-| **Trade Comments** | Comments on your public trades from other users | Always enabled |
-| **Achievement Earned** | Gamification achievements unlocked | Always enabled |
-| **Level Up** | XP level progression updates | Always enabled |
-| **Challenge Updates** | Challenge joined or completed | Always enabled |
-| **Leaderboard Ranking** | Changes to your leaderboard position | Always enabled |
-| **Broker Reconnection** | A broker connection needs to be re-authorized, or will soon | Always enabled |
-| **Web Mention Alerts** | Matches for your web mention rules | `notify_web_mentions` |
+| **Price Alerts** | Target price reached or percentage change exceeded | Price Alerts |
+| **Earnings Announcements** | Upcoming earnings for watchlist symbols and open positions | Earnings Announcements |
+| **News on Open Positions** | Breaking news for stocks you currently hold | News on Open Positions |
+| **Trade Reminders** | Behavioral analytics alerts (revenge trading, overconfidence) | Trade Reminders |
+| **Portfolio Alerts** | Investment holdings crossing the thresholds you set | Set on the Holdings tab |
+| **Trade Comments** | Comments on your public trades from other users | Always on |
+| **Achievement Earned** | Gamification achievements unlocked | Always on |
+| **Level Up** | XP level progression updates | Always on |
+| **Challenge Updates** | Challenge joined or completed | Always on |
+| **Leaderboard Ranking** | Changes to your leaderboard position | Always on |
+| **Broker Reconnection** | A broker connection needs to be re-authorized, or will soon | Always on |
+| **Web Mention Alerts** | Matches for your web mention rules | Always on (controlled by your web mention rules) |
 
 ## Managing Notification Preferences
 
 ### Global Preferences
 
-1. Navigate to **Profile** and open the **Notifications** tab.
-2. Toggle each notification category on or off:
-    - **News on Open Positions** -- receive alerts when news breaks for your current holdings
-    - **Earnings Announcements** -- get notified about upcoming earnings
-    - **Trade Reminders** -- behavioral pattern warnings and trade-related reminders
-    - **Price Alerts** -- enable or disable all price alert notifications
-    - **Marketing Emails** -- weekly summaries, product tips, and similar emails
+1. Open **Profile** from the user menu and select the **Notifications** tab.
+2. Toggle each category on or off:
+    - **News on Open Positions** **(Pro)**: alerts when news breaks for stocks you have open positions in
+    - **Earnings Announcements** **(Pro)**: upcoming earnings for your watchlist
+    - **Trade Reminders** **(Pro)**: behavioral pattern warnings such as revenge trading and overconfidence
+    - **Price Alerts** **(Pro)**: turn all price alert notifications on or off
+    - **Marketing Emails**: weekly trading summaries, product tips, and similar emails
 
 ### Per-Alert Preferences
 
-Each individual price alert has its own notification method settings:
+Each price alert has its own notification methods:
 
-- **Browser enabled** -- receive in-app real-time notification
-- **Email enabled** -- receive email notification
-- **Push enabled** -- receive a push notification on your iOS devices
+- **Browser notifications**: in-app real-time notification
+- **Email notifications**: email notification
+- **Push**: push notification on your iOS devices
 
-The web form shows the browser and email options. The push option is set from the iOS app; alerts created on the web, and alerts created before this option existed, have push enabled by default. At least one notification method must be enabled per alert.
+The web form shows the browser and email options. The push option is set from the iOS app; alerts created on the web have push enabled by default. At least one notification method must be enabled per alert.
 
-## Notification Center
+## Notifications Page (Pro)
 
-The **Notifications** page provides a unified view of all your notifications:
+The **Notifications** page (`/notifications`, or **View all notifications** in the bell menu) shows all your notifications in one feed:
 
-- View price alert triggers, trade comments, achievements, and other account notifications in one feed
+- Price alert triggers, trade comments, achievements, and other account notifications
 - Mark notifications as read, or use **Mark all read**
 - Select notifications to delete, or use **Clear all**
-- Paginated view (20 per page) with newest notifications first
+- 20 notifications per page, newest first
 
 General notifications (achievements, news, broker notices, and similar) are listed for the past 30 days. Price alert triggers and trade comments remain until you delete them.
 
@@ -169,12 +174,12 @@ The notifications API also supports filtering by unread status and by category, 
 
 ### Unread Count
 
-The notification badge in the navigation bar displays your total unread count, combining unread price alert notifications, trade comments, and general notifications.
+The badge on the notification bell shows your total unread count, combining unread price alert notifications, trade comments, and general notifications.
 
 ## Enrichment Updates
 
-When you import trades, the system enriches them with additional data (company names, sectors, etc.). The notification stream delivers real-time enrichment status updates so you can see progress without refreshing the page.
+When you import trades, TradeTally enriches them with additional data (company names, sectors, and so on). The live notification stream delivers enrichment status updates so you can see progress without refreshing the page.
 
 ## System Announcements
 
-Administrators can broadcast system-wide announcements to all connected users through the notification stream. These appear as system notifications in the notification center.
+Administrators can broadcast system-wide announcements to all connected users through the notification stream. These appear as system notifications.
