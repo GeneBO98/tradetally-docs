@@ -56,7 +56,7 @@ Click the adjustments icon in the table header (next to the select-all checkbox)
 - **Reset widths** clears any widths you set by dragging.
 - Click **Apply** to save, or **Cancel** to discard.
 
-Optional columns include Entry Time, Gross P&L, Unrealized, Sector, Comments, Quantity, Commission, Fees, Setup, Broker, Account, Tags, Notes, Hold Time, ROI %, Stop Loss, Take Profit, R-Multiple, MAE, MFE, Instrument Type, Underlying Symbol, Option Type, Strike Price, Expiration Date, Contract Size, Heart Rate, Sleep Hours, Sleep Score, Chart Links, and Images.
+Optional columns include Entry Time, Gross P&L, Unrealized, Sector, Comments, Quantity, Commission, Fees, Setup, Broker, Account, Tags, Notes, Hold Time, ROI %, Stop Loss, Take Profit, R-Multiple, MAE, MFE, **Playbook Review** (Pro — shows the playbook name with adherence score or 0–5 letter grade, a warning tint when the plan was broken, "Not reviewed" otherwise, and a tooltip with the review date), Instrument Type, Underlying Symbol, Option Type, Strike Price, Expiration Date, Contract Size, Heart Rate, Sleep Hours, Sleep Score, Chart Links, and Images.
 
 **Resize columns**
 
@@ -81,7 +81,7 @@ On small screens each trade is a card showing symbol, side, status, entry and ex
 
 ### Filters
 
-Click **Filters** in the page header to open the filter panel. A dot on the button means filters are active.
+Click **Filters** in the page header to open the filter panel. A dot on the button means filters are active. When you scroll past the filter panel, a thin **sticky filter bar** stays pinned to the top of the page displaying active filters as chips, with a **Filters** button to open or adjust them without losing your scroll position.
 
 | Filter | Options |
 |--------|---------|
@@ -98,7 +98,7 @@ Click **Filters** in the page header to open the filter panel. A dot on the butt
 
 - **Range Filters**: Entry Price, Share Quantity, and P&L ($) ranges
 - **Timing & Options**: Hold Time, Market Session (Pre-market, Market, Post-market), Day of Week, and Option Type (Calls, Puts)
-- **Trade Characteristics**: Sector, News (With News, No News), Broker, P&L Type, and Quality Grade
+- **Trade Characteristics**: Sector, News (With News, No News), Broker, P&L Type, Quality Grade, and **Playbook Review** (Reviewed / Not reviewed)
 
 Click **Apply Filters** to apply, or **Reset** to clear them. When you arrive from an import, the panel shows "Showing trades from this import only" with a **Show all trades** link.
 

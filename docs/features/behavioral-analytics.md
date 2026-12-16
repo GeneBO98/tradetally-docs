@@ -158,7 +158,7 @@ Each indicator is compared with the previous period. The **Performance by Health
 When syncing health to trades, each trade is stamped with the heart rate reading closest to its entry time (within 10 minutes either side), along with that day's sleep hours and sleep score. A per-trade stress level is derived from the entry-time heart rate combined with sleep quality.
 
 !!! note "Health Data Sources"
-    Health data (sleep and heart-rate readings) is submitted to TradeTally through its health API, for example from a connected device. The dashboard analyzes the last 90 days by default.
+    Health data (sleep, recovery, and heart-rate readings) can be synced automatically from **Oura** or **WHOOP** on the [Integrations](integrations.md#health-and-wearable-syncs-oura-and-whoop) page, or submitted through TradeTally's health API (for example from Apple Health). The dashboard analyzes the last 90 days by default.
 
 !!! note "Heart Rate Precision"
     Heart rate readings come from your device's background sampling. Apple Watch, for example, records at most one background reading per 5-minute window and only while you are still, so a trade may occasionally have no reading close enough to match. Readings taken during workouts are much more frequent.
@@ -185,7 +185,7 @@ Use **Min Partials**, **Max Partials**, and **Min Eligible Trades** to narrow th
 
 Month-by-month results are on **Reports** > **Monthly**. See [Analytics](analytics.md#monthly-performance).
 
-Year Wrapped is a year-in-review of your trading. It is opened from a banner on the [Dashboard](dashboard.md#year-wrapped-banner) from December 17 to 31, or directly at `/year-wrapped/<year>`. It needs at least one completed trade in that year.
+Year Wrapped is an interactive year-in-review of your trading with benchmark grades, R-multiple and discipline slides, and a downloadable summary card. It is opened from a banner on the [Dashboard](dashboard.md#year-wrapped-banner) from December 17 to 31, or directly at `/year-wrapped/<year>`. It needs at least one completed trade in that year. See [Analytics](analytics.md#year-wrapped).
 
 ## Behavioral Settings
 

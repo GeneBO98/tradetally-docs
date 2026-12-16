@@ -159,6 +159,7 @@ nav:
           - Profile: features/profile.md
           - Settings: features/settings.md
   - Integrations:
+      - Integrations Hub: features/integrations.md
       - API & Webhooks: features/api-webhooks.md
       - Mobile App: features/mobile.md
   - About:

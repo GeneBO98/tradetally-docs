@@ -1,10 +1,21 @@
-# Mobile App
+# Mobile App & PWA
 
-Access TradeTally from your iOS device with native mobile app support.
+Access TradeTally on the go with the native iOS mobile app or by installing the web app as a Progressive Web App (PWA) on mobile or desktop.
 
 ## Overview
 
-TradeTally includes a companion iOS mobile app that connects to your TradeTally instance through the REST API v1. The mobile app provides access to your trades, analytics, and alerts on the go, with native push notifications and device management.
+TradeTally includes a companion iOS mobile app that connects to your TradeTally instance through the REST API v1, as well as **Progressive Web App (PWA)** support for Android, iOS, and desktop browsers.
+
+## Progressive Web App (PWA)
+
+You can install TradeTally directly from your browser for a full-screen, app-like experience with quick launch from your home screen or desktop:
+
+- Supported browsers display an **install prompt** (or use your browser's **Install app** / **Add to Home Screen** menu option).
+- Works on desktop (Chrome, Edge, Safari) and mobile (Android Chrome, iOS Safari) for both hosted and self-hosted HTTPS instances.
+
+## Native iOS App
+
+The iOS app provides access to your trades, analytics, and alerts on the go, with native push notifications, home screen widgets, and device management.
 
 The mobile API is available at `/api/v1/` and includes dedicated endpoints for device registration, authentication with refresh tokens, push notification management, and data synchronization.
 

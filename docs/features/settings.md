@@ -19,7 +19,7 @@ Some account-level options live on the [Profile](profile.md) page instead of Set
 
 - **Timezone** and **time format**: Profile > Profile tab
 - **Notification preferences** and price alert webhook destinations: Profile > Notifications tab
-- **API keys**, two-factor authentication, and passkeys: Profile > Security tab
+- **API keys**, two-factor authentication, and passkeys: Profile > Security tab. Changing or resetting your password automatically revokes all other active sessions, refresh tokens, OAuth tokens, and API keys while keeping your current session signed in.
 - **What the AI should know about you** (About my trading and memory notes): Profile > Trading Profile tab
 
 For developer webhooks, see [API Keys and Webhooks](api-webhooks.md#webhooks).
@@ -116,7 +116,7 @@ For facts about you and your trading that every AI feature should use, fill in *
 
 ### AI Provider Settings
 
-Each user can choose their own AI provider. It is used for analytics recommendations, AI analysis, AI chat, and CUSIP lookups.
+Each user can choose their own AI provider. It is used for analytics recommendations, AI analysis (including screenshot trade analysis with cloud, self-hosted, and custom OpenAI-compatible vision providers), AI chat, and CUSIP lookups.
 
 1. Choose an **AI Provider**: Google Gemini, Anthropic Claude, OpenAI, DeepSeek, Kimi, Ollama, LM Studio, Perplexity AI, Custom (OpenAI-compatible), or Local (Legacy).
 2. Optionally enter a **Model**. For **Custom**, the model is required and must be the exact identifier the endpoint expects.

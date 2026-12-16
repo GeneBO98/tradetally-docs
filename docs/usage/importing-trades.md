@@ -1233,7 +1233,9 @@ To re-import corrected data:
 - Export trade, order, fill, or execution history rather than account summaries, balance reports, or open-position snapshots. These reports do not contain the entry and exit executions needed to build trades.
 - Check the failed-row reasons in the import results summary
 
-!!! note "Import Logs"
+!!! note "Import Logs and Linked Warnings"
+    When an import completes with warnings, each warning links directly to the trade it concerns so you can inspect or fix it right away. If you enabled opt-in sample trades during onboarding, they are automatically removed on your first real import.
+
     The **View Logs** button in Import History, which shows the server's detailed import logs, is shown only to admin and owner accounts. On a self-hosted instance, sign in with an admin account to use it.
 
 ### File Rejected

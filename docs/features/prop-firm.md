@@ -105,6 +105,16 @@ Because the numbers come from your trades, keep the account's trades up to date 
 
 When an evaluation ends, you can delete its profile, or [archive the account](accounts.md#archiving-an-account) to keep its history out of your active account lists.
 
+## Hypothetical Challenge Simulator
+
+Before paying for a new evaluation, use the collapsible **Challenge Simulator** card on the Prop Firm page to test how your own trading history would perform under a firm's rules.
+
+- Resamples your historical daily P&L into simulated evaluation runs.
+- Steps each run against the rules you configure: **profit target**, **max daily loss**, **static or trailing drawdown**, and **trading-day limits**.
+- Estimates your **pass and fail odds** so you can see whether your current risk and consistency fit the challenge rules before starting.
+
+The card's collapsed state is remembered and synced across devices.
+
 ## Where Else the Rules Are Used
 
 - **What-If Mistake Simulator** on the [Performance](analytics.md) page: the daily loss limit rule defaults to your tightest prop firm daily loss limit.

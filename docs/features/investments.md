@@ -171,6 +171,10 @@ The **Account Comparison** panel lists each account's value, position count, ret
 
 Under **Portfolio Alerts**, set **Alert thresholds** for **Drift %** and **Drawdown %**. Holdings that cross a threshold appear under **Active now**. Check **Send drift and drawdown alerts to Notifications** to also get a notification; past notifications are listed under **Recent alerts**. See [Alerts and Notifications](alerts-notifications.md).
 
+### DCA Reminders
+
+Set up configurable recurring **dollar-cost averaging (DCA) reminders** on the Investments page to stay on schedule with periodic contributions. Once configured, recurring DCA reminders are also included in your [Calendar Feed (.ics)](integrations.md#calendar-feed-ics).
+
 ### Plaid Investment Accounts
 
 If you link an investment account through Plaid on the [Account & Cashflow](cashflow.md#plaid-connections) page, its positions sync into Holdings automatically and are marked **Plaid** on the holding detail page. Synced lots mirror what the broker reports, so you can't delete those holdings from the Holdings table.

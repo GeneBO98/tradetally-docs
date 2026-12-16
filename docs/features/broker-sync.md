@@ -18,6 +18,12 @@ Supported brokers:
 | Webull | OAuth (Webull Connect API) | One connection per TradeTally account |
 | Trading 212 | API key and secret | One live and one demo connection |
 | OANDA | Personal access token (v20 API) | Practice or live accounts. Forex, metals and CFDs |
+| ProjectX | API credentials | Futures and prop firm accounts |
+| TradeLocker | API credentials | Forex, CFDs, and prop firm accounts |
+| Coinbase | API key and secret | Crypto spot/exchange trades |
+| Kraken | API key and secret | Crypto trades |
+| Hyperliquid | Wallet / API credentials | Crypto perpetuals and spot trades |
+| tastytrade | API credentials | Stocks, options, and futures |
 
 Open **Import** > **Broker Sync** in the sidebar to manage your connections. **Settings** > **Broker Sync** also has a **Manage Broker Sync** link to the same page.
 
@@ -128,6 +134,11 @@ If your Schwab login has several accounts, open the connection menu and choose *
 Changing this setting does not delete trades already imported from an excluded account.
 
 Trades from different Schwab accounts are matched separately, so a buy in one account is never paired with a sell in another.
+
+### Schwab Sync Behavior and Deleted Trades
+
+- **Multi-leg spreads and open positions**: TradeTally parses every leg of a Schwab spread transaction and attaches synced closes to your stored open leg in place (matched by broker entry order ID), preserving your trade ID, notes, tags, strategy, stop loss, and targets. Closes you already recorded manually are not overwritten.
+- **Deleted Schwab trades stay deleted**: When you delete a trade that came from Schwab sync, TradeTally records an exclusion (matched by exit fills for closes and entry fills for opens) so future syncs skip it. Excluded Schwab trades are listed on the Broker Sync page where you can allow future import again.
 
 ### Schwab Reauthorization
 
@@ -264,6 +275,16 @@ To replace a token, choose **Reconnect OANDA Practice** or **Reconnect OANDA Liv
 - Closed trades are imported with their entry and exit fills. Open trades are included with their full execution history.
 - Commissions are recorded as commission. Financing and dividend adjustments are recorded as fees (credits reduce fees).
 - Prices are converted to USD from the instrument's quote currency, and P&L, commissions and fees are converted from your account currency.
+
+## Key-Based Broker Syncs (ProjectX, TradeLocker, Coinbase, Kraken, Hyperliquid, tastytrade)
+
+In addition to the OAuth and token brokers above, TradeTally supports key-based sync for **ProjectX**, **TradeLocker**, **Coinbase**, **Kraken**, **Hyperliquid**, and **tastytrade**.
+
+1. Open **Import** > **Broker Sync** and click the broker's card.
+2. Enter the broker's API credentials (stored in an encrypted credential bundle using `BROKER_ENCRYPTION_KEY`), optional account label, sync range, and auto-sync schedule.
+3. Click **Connect** to validate credentials and start syncing.
+
+No server-side OAuth app registration is required for these brokers.
 
 ## Sync Features
 

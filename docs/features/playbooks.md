@@ -179,7 +179,7 @@ If the trade's timeframe does not match the playbook's expected timeframe, a pen
 
 ## Adherence Analytics
 
-The **Adherence Analytics** section aggregates data across all your reviews. It follows the global account filter. **Review trades** opens the Trades list.
+The **Adherence Analytics** section aggregates data across all your reviews. It follows the global account filter. **Review trades** shows how many unreviewed trades are waiting and opens the Trades list pre-filtered to unreviewed trades (`/trades?playbook_review=unreviewed`). Saving a playbook review updates filtered analytics summaries immediately.
 
 ### Overview Cards
 

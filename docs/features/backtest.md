@@ -4,7 +4,7 @@ Practice a strategy on a past trading day: pick a symbol and date, play the sess
 
 ## Overview
 
-The Backtest Sandbox replays a completed session on a 1-minute chart. You control playback and send orders from an order ticket, and TradeTally tracks your position and P&L as you go. When you're done you can save the run, with notes, and review it later.
+The Backtest Sandbox replays a completed session bar by bar on an interactive chart with switchable timeframes, indicator studies, and drawing tools. You control playback and send orders from an order ticket, and TradeTally tracks your position and P&L as you go. When you're done you can save the run, with notes and chart state, and review it later.
 
 Sandbox sessions are kept separate from your journal. Saved runs never create trades, so they don't affect your P&L, analytics, or reports.
 
@@ -50,7 +50,14 @@ The controls under the chart work the same way as [Trade Replay](trades.md):
 - A scrubber to jump to any point in the session
 - **Entry** jumps to just before your first fill, and **Exit** jumps to your last fill
 
-Use the **Indicators** toggles above the chart to show **VWAP**, **EMA 9**, **EMA 20**, and **Volume**. VWAP and Volume are on by default.
+### Timeframes, Indicators, and Drawing Tools
+
+Customize the replay chart to match how you trade live:
+
+- **Display timeframes**: switch chart aggregation timeframes during playback while orders continue to fill accurately against the session's underlying bars.
+- **Indicator studies**: add and toggle indicator studies (including **VWAP**, **EMA 9**, **EMA 20**, **Volume**, and additional studies). TradeTally loads the prior session's bars as warmup history so indicators have valid values right at the open.
+- **Drawing tools**: draw **trend lines** and **Fibonacci retracements** directly on the replay chart.
+- **Synced preferences**: your preferred chart settings sync across devices, and each saved session stores its own chart state so **Review** reopens the exact chart you traded on.
 
 ## Placing Orders
 
@@ -103,7 +110,7 @@ The **Saved Sessions** table on the setup screen lists your runs, newest first:
 
 A round trip closes each time your position returns to flat (or flips from long to short or back).
 
-- Click **Review** to replay a saved session with your fills on the chart. The header shows **Reviewing saved session**, the order ticket is hidden, and a **Session Result** card shows **Total P&L**, **Round Trips**, **Wins / Losses**, **Fills**, and your notes.
+- Click **Review** to replay a saved session with your fills and the saved chart state (timeframe, indicators, and drawings) restored. The header shows **Reviewing saved session**, the order ticket is hidden, and a **Session Result** card shows **Total P&L**, **Round Trips**, **Wins / Losses**, **Fills**, and your notes.
 - Click **Delete**, then **Confirm delete**, to remove a run.
 
 ## Tips

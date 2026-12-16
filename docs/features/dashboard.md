@@ -150,14 +150,14 @@ The stop and target come from the newest open trade in the position. Positions w
 - UK listings quoted in pence are converted to pounds before any rate is applied
 - Non-US listings that the Finnhub free tier cannot quote are priced from Yahoo Finance
 
-**Auto-Refresh**:
-- Every 15 seconds during regular market hours
-- Every 30 seconds during pre-market and after-hours
+**Real-Time Quotes and Auto-Refresh**:
+- When `FINNHUB_API_KEY` is configured, TradeTally streams **real-time prices over the Finnhub WebSocket** during market hours, falling back to periodic polling when needed
+- Polling refreshes every 15 seconds during regular market hours and every 30 seconds during pre-market and after-hours
 - Paused while the market is closed and while the browser tab is hidden
 - A countdown to the next refresh is shown under the page title next to the market status
 
 !!! note "Real-time Data"
-    Requires `FINNHUB_API_KEY` configured for live market prices
+    Requires `FINNHUB_API_KEY` configured for live market prices and WebSocket streaming
 
 ### Momentum & Risk Signals
 
@@ -191,7 +191,14 @@ When you have open positions, news for those symbols and upcoming earnings appea
 
 ### Year Wrapped Banner
 
-From December 17 to 31, a banner at the top of the Dashboard announces your Trading Wrapped for the year. Click **View Wrapped** to open the year in review, or dismiss the banner for the rest of the session. You can also open a past year at `/year-wrapped/<year>`.
+From December 17 to 31, a banner at the top of the Dashboard announces your Trading Wrapped for the year (using your profile timezone). Click **View Wrapped** to open the interactive year in review with benchmark grades, R-multiple and discipline slides, and a downloadable summary card, or dismiss the banner for the rest of the session. You can also open any year at `/year-wrapped/<year>`. See [Analytics](analytics.md#year-wrapped).
+
+### Onboarding and Sample Trades
+
+New accounts start with a guided onboarding experience tailored to your experience level:
+
+- **Opt-in sample trades**: try out the Dashboard and analytics with sample data if you want, and TradeTally automatically removes the sample trades once you import your first real trades.
+- **First-trade analytics explanations and metric spotlights**: highlights key live dashboard metrics based on your trading experience and explains how your first trades feed into analytics.
 
 ### Optional Sections
 
@@ -227,7 +234,7 @@ A dot on the button indicates that a range other than All Time is active. Month 
 
 ### More Filters
 
-Click **Filters** to open the full trade filter panel (symbols, strategies, setups, tags, brokers, instrument types, and more). A badge on the button shows how many filters are active. These filters use the same options as the Trades list and [Analytics](analytics.md#filters-and-customization).
+Click **Filters** to open the full trade filter panel (symbols, strategies, setups, tags, brokers, instrument types, and more). A badge on the button shows how many filters are active. When you scroll down the page, a thin **sticky filter bar** stays pinned at the top showing active filters as chips, with a **Filters** button that reopens the panel without losing your scroll position. These filters use the same options as the Trades list and [Analytics](analytics.md#filters-and-customization).
 
 ### Account Filter
 

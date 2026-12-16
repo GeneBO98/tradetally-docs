@@ -148,6 +148,10 @@ The calendar makes patterns in your trading easy to spot. Here are practical way
 !!! tip "Combine with the Journal"
     Use the calendar alongside the [Journal](journal.md) to correlate your best and worst days with market conditions, emotional state, and trading notes. Days that stand out on the calendar are worth reviewing in detail.
 
+## Calendar Feed (.ics)
+
+To see your TradeTally schedule inside Apple Calendar, Google Calendar, or Outlook, enable a private `.ics` feed under **Import** > **Integrations**. The feed can include closed trades, journal reminders, weekly reviews, recurring DCA reminders from [Investments](investments.md#dca-reminders), and (Pro) upcoming earnings for held symbols. See [Integrations](integrations.md#calendar-feed-ics).
+
 ## Navigation from Other Pages
 
 The calendar is accessible from the main navigation bar. It also appears as part of the onboarding tour (step 5 of 5), introduced as the "Performance Calendar" where users learn to read green days, red days, and everything in between.

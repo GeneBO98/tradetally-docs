@@ -84,6 +84,15 @@ On a new instance there are no results until the first scan finishes. To start o
 
 Admins manage in-app backups under **Admin** > **Backups** (**Backup Management**): scheduled backups, retention, manual backups, and restore. Host-level backups with the backup scripts are also recommended. See [Backup & Restore](backup.md).
 
+## Anonymous Error Reporting (Opt-In)
+
+Self-hosted instances can optionally send anonymous daily error counts back to TradeTally to help find and fix server bugs. It is **off by default** and can only be enabled by an administrator.
+
+- **Enable or disable**: go to **Settings** > **System** > **Anonymous error reporting**. The same screen shows the exact pending report that will be sent next and the last report sent.
+- **Force off via environment**: set `TELEMETRY_DISABLED=true` or `DO_NOT_TRACK=1` to keep reporting permanently off regardless of the UI toggle. Turning it off deletes the random install ID and any unsent counts.
+- **What is sent**: structural error fingerprints (error class/code, route template, TradeTally-only stack frames, and counts) plus basic runtime versions (`app_version`, `install_type`, Node/Postgres major versions, OS/arch) and a random UUID rotated every 30 days.
+- **What is never sent**: error messages, real URLs, query strings, request bodies, trades, symbols, accounts, usernames, emails, hostnames, or IP addresses.
+
 ## Post-Install Checklist
 
 - [ ] Register the first account (the admin).

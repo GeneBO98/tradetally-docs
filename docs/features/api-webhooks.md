@@ -8,7 +8,7 @@ TradeTally provides a REST API (v1) for reading and writing trade data programma
 
 Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
-This page covers the user-facing API key and webhook features. For configuring external service API keys (Finnhub, Alpha Vantage, etc.), see the [API Configuration](../getting-started/api-keys.md) documentation.
+This page covers the user-facing API key and webhook features. For configuring external service API keys (Finnhub, Alpha Vantage, etc.), see the [API Configuration](../getting-started/api-keys.md) documentation. For ready-made connectors—including the Remote MCP Server, Trade Intake Webhook (TradingView), Telegram/Discord bots, Google Sheets/Notion sync, and Zapier—see [Integrations](integrations.md).
 
 ## API Keys
 
@@ -96,7 +96,7 @@ Authorization: Bearer tt_live_<your_key>
 X-API-Key: tt_live_<your_key>
 ```
 
-Both methods work interchangeably on the trade, trade image, chart, and analytics endpoints listed below. Other v1 endpoints, including import, export, journal entries, users, settings, devices, and webhook management, require JWT authentication.
+Both methods work interchangeably on the trade, trade image, chart, analytics, and webhook management endpoints listed below. Other v1 endpoints, including import, export, journal entries, users, settings, and devices, require JWT authentication. Webhook management with an API key requires both `trades:read` and `trades:write` scopes, and scope errors name the missing scope.
 
 ### Available Endpoints
 
@@ -245,7 +245,7 @@ ENABLE_V1_WEBHOOKS=true
 
 ### Creating a Webhook
 
-Webhook management endpoints require a logged-in session (JWT); API keys are not accepted for them.
+Webhook management endpoints accept a logged-in session (JWT) or a personal API key with both `trades:read` and `trades:write` scopes. (To push trades *into* TradeTally from TradingView or external scripts without managing API keys, use the [Trade Intake Webhook](integrations.md#trade-intake-webhook-pro) instead.)
 
 1. Send a `POST` request to `/api/v1/webhooks` with the following body:
 

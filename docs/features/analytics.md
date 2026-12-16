@@ -18,7 +18,7 @@ Charts and tables are grouped into four tabs:
 
 | Tab | Contents |
 |-----|----------|
-| **Overview** | Overview stats, detailed stats, and the What-If Mistake Simulator (Pro) |
+| **Overview** | Overview stats, detailed stats, What-If Mistake Simulator (Pro), and Monte Carlo Equity & Risk-of-Ruin Simulation (Pro) |
 | **By Time** | Performance over time, drawdown, daily volume, day of week (Pro), hold time, hour of day (Pro), and MAE / MFE analysis (Pro) |
 | **By Symbol & Strategy** | Sector performance (Pro), news sentiment correlation (Pro), tag performance, and strategy/setup performance (Pro) |
 | **By Trade Size** | Trade distribution by price, performance by price, performance by volume, and performance by position size |
@@ -155,7 +155,16 @@ The **What-If Mistake Simulator** on the Overview tab replays the trades in the 
 
 **Patterns found in your history** suggests trades to remove based on what already happened, such as post-loss re-entries, oversized losses, your worst symbol, or your worst entry hour. These are hindsight choices, so treat them as a guide rather than a forecast.
 
-As you turn rules and patterns on, the card shows actual and simulated P&L, win rate, the number of trades skipped, and both equity curves. Click **Reset** to clear your choices.
+As you turn rules and patterns on, the card shows actual and simulated P&L, win rate, the number of trades skipped, and both equity curves. Click **Reset** to clear your choices. The card is collapsible and remembers its open/closed state across devices.
+
+## Monte Carlo Equity & Risk-of-Ruin Simulation (Pro)
+
+The collapsible **Monte Carlo** card on the Overview tab resamples your filtered closed-trade P&L into simulated equity paths so you can see the range of outcomes your edge can produce—not just the one sequence that happened.
+
+- **Outcome percentiles**: shows the distribution of simulated ending equity paths across percentiles.
+- **Risk of ruin**: estimates the probability of hitting drawdown/ruin thresholds, including tighter ruin levels and an explanation when your starting buffer makes ruin unlikely.
+- **Position size ladder and size multiplier**: test how scaling your position size up or down changes your risk of ruin.
+- **Follows page filters**: simulations run on the trades matching your active filters and account filter, so you can test a single strategy, symbol, or time period.
 
 ## AI Analysis
 
@@ -175,7 +184,7 @@ You can personalize every AI review in **Settings** > **AI & Integrations** > **
 Saved instructions are applied to new trade reviews, performance analyses, AI insights, and their follow-up conversations. The standard analysis structure and your trade data remain part of every review. Click **Clear instructions** to remove them.
 
 !!! note "Chart Screenshots"
-    When you analyze an individual trade with Google Gemini, OpenAI, or Anthropic Claude, up to five recent screenshots attached to the trade are sent to the provider for visual analysis. Chart legends in your instructions only describe markings that are visible in those images.
+    When you analyze an individual trade, up to five recent screenshots attached to the trade can be sent to your AI provider for visual analysis—including Google Gemini, OpenAI, Anthropic Claude, and self-hosted or custom OpenAI-compatible vision providers (such as Ollama or LM Studio). Chart legends in your instructions only describe markings that are visible in those images.
 
 ### Setup Requirements
 
@@ -214,8 +223,9 @@ Click **Filters** at the top of the page to expand the filter panel. You can com
 - Brokers
 - P&L type
 - Quality grade
+- Playbook review status (reviewed / not reviewed)
 
-A badge on the **Filters** button shows how many filters are active. The price, quantity, P&L, hold time, market session, day of week, option type, sector, news, broker, P&L type, and quality grade filters are the Advanced Filters (Pro); see [Trades](trades.md#filters).
+A badge on the **Filters** button shows how many filters are active. When you scroll past the filter panel, a thin **sticky filter bar** stays pinned to the top of the page showing active filters as chips, with a **Filters** button that opens the panel without losing your scroll position. The price, quantity, P&L, hold time, market session, day of week, option type, sector, news, broker, P&L type, quality grade, and playbook review filters are the Advanced Filters (Pro); see [Trades](trades.md#filters).
 
 **Time Period Options**:
 
@@ -350,7 +360,13 @@ Deep pattern detection for trading psychology, including revenge trading, overco
 
 ### Year Wrapped
 
-A year-in-review summary of your trading, including top trades, monthly results, and key statistics. From December 17 to 31 a banner on the [Dashboard](dashboard.md#year-wrapped-banner) opens it. You can open any year at `/year-wrapped/<year>`.
+An interactive year-in-review of your trading, upgraded with FX-normalized results in your display currency, user-timezone patterns, and breakeven-aware streaks. It covers profit factor, payoff ratio, drawdown, fees, R-multiples, long/short breakdown, instrument mix, journaling, discipline, quality grades, and achievements—grading each metric against trading benchmarks and your prior year to highlight strengths and focus areas.
+
+- Interactive slides with animated count-ups, tilt cards, tap-to-reveal best trade, autoplay with pause, confetti, and a calm reduced-motion mode
+- Dedicated **R-Multiple** and **Discipline** slides, a summary of strengths and focus areas, a **downloadable summary card**, and a **year switcher**
+- Optional **Year Wrapped announcement email** (opt-in when SMTP is configured)
+
+From December 17 to 31 a banner on the [Dashboard](dashboard.md#year-wrapped-banner) opens it. You can open any year at `/year-wrapped/<year>`.
 
 ### Gamification & Achievements
 
