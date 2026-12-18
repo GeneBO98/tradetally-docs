@@ -28,7 +28,7 @@ pip install -r requirements.txt
 ./serve.sh
 ```
 
-The site is served at `http://127.0.0.1:8000` and reloads as you edit.
+The site is served at `http://127.0.0.1:8000/docs/` and reloads as you edit.
 
 ### Build the static site
 
@@ -37,6 +37,17 @@ The site is served at `http://127.0.0.1:8000` and reloads as you edit.
 ```
 
 Both scripts use `mkdocs` from your `PATH`. You can also override the executable with `MKDOCS_PATH=/path/to/mkdocs`.
+
+## Production
+
+The Docker image builds the site once and serves the generated files with
+Nginx on port 8000. Use the image's default command. Overriding it with
+`mkdocs serve` would use development URLs and live reload. The public URL is
+`https://tradetally.io/docs/`. The proxy can strip or forward the prefix.
+
+The build checks every generated page against its expected canonical URL
+and the sitemap before publishing. After updating the container, check
+`/docs/sitemap.xml` and a nested page such as `/docs/deployment/admin/`.
 
 ## Project Structure
 

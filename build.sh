@@ -14,6 +14,7 @@ echo "Building MkDocs documentation..."
 echo ""
 
 "$MKDOCS_PATH" build --clean
+python3 check_urls.py
 
 echo ""
 echo "Build successful!"

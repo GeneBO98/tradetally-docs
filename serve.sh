@@ -11,7 +11,7 @@ if [ -z "$MKDOCS_PATH" ]; then
 fi
 
 echo "Starting MkDocs development server..."
-echo "Visit: http://127.0.0.1:8000"
+echo "Visit: http://127.0.0.1:8000/docs/"
 echo "Press Ctrl+C to stop"
 echo ""
 
