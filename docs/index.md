@@ -24,8 +24,8 @@ TradeTally combines trade journaling, performance analytics, charts, broker impo
 **Reports and analytics**
 
 - **Dashboard**: a 0-100 Performance Score, today's results, and your key metrics. See [Dashboard](features/dashboard.md).
-- **Performance analytics**: win rate, P&L, hold time, sector, R-multiple, and MAE/MFE breakdowns, plus a What-If mistake simulator and Monte Carlo equity / risk-of-ruin simulation. See [Analytics](features/analytics.md).
-- **Behavioral analytics**: revenge trading, overconfidence, and other pattern detection. See [Behavioral Analytics](features/behavioral-analytics.md).
+- **Performance analytics**: win rate, P&L, hold time, sector, R-multiple, and MAE/MFE breakdowns, plus Monte Carlo equity and risk-of-ruin simulation. See [Analytics](features/analytics.md).
+- **Behavioral analytics**: revenge trading, overconfidence, and other pattern detection, plus the unified What-If Discipline Simulator, AI pattern summaries, and Strategy Builder. See [Behavioral Analytics](features/behavioral-analytics.md).
 - **Edge Report**: a weekly coaching digest of your best edge and biggest leak. See [Edge Report](features/edge-report.md).
 - **Tax Report**: Form 8949 and Schedule D figures with FIFO lots, wash sales, and section 1256 contracts. See [Tax Report](features/tax-report.md).
 

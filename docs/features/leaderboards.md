@@ -149,9 +149,17 @@ Administrators can also create one-off challenges, which appear alongside the mo
 4. Completing a challenge awards its XP once and may unlock a linked achievement.
 5. Challenges that end without completion appear as **Missed** in your history.
 
+## Practice Rewards, Weekly Quests, and Recaps
+
+Beyond achievements and challenges, TradeTally rewards consistent trading and review habits:
+
+- **Practice rewards**: earn rewards for disciplined review workflows and practice habits. Sample trades from onboarding are isolated from rewards so only real activity counts.
+- **Weekly quests**: rotating weekly objectives focused on repeatable habits (such as reviewing trades, journaling, and honoring stops).
+- **Periodic recaps**: summaries of your recent quest progress, earned rewards, and streaks.
+
 ## Celebrations
 
-When you earn an achievement, complete a challenge, or level up, a full-screen celebration plays with an animated badge, particle effects, and a short synthesized chime. Several achievements earned together are shown as one group, and a level-up shows the new level number.
+When you earn an achievement, complete a challenge or weekly quest, receive a practice reward, or level up, a full-screen celebration plays with updated animations (including animated reward candles), particle effects, and a short synthesized chime. Several achievements earned together are shown as one group, and a level-up shows the new level number.
 
 - On iPhone and iPad, the chime is silenced when the ring/silent switch is set to silent. On other devices it follows your system volume and mute settings.
 - Browsers only allow sound after you interact with the page, so a celebration that arrives before your first click or tap may play without sound.

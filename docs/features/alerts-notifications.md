@@ -8,7 +8,7 @@ TradeTally's alerts and notifications let you monitor price movements and receiv
 
 Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
-The notification system also delivers other event types, including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, achievement and challenge updates, and broker reconnection reminders.
+The notification system also delivers other event types, including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, achievement and challenge updates, import outcomes, broker sync incidents, journal updates, and broker reconnection reminders.
 
 ![Price Alerts page with webhook destinations and the alert list](../assets/images/screenshots/alerts.png)
 
@@ -135,6 +135,8 @@ Push notifications are sent for price alerts and for new inbox notifications: ac
 | **Challenge Updates** | Challenge joined or completed | Always on |
 | **Leaderboard Ranking** | Changes to your leaderboard position | Always on |
 | **Broker Reconnection** | A broker connection needs to be re-authorized, or will soon | Always on |
+| **Import Outcomes & Sync Incidents** | Completed or failed CSV imports and broker sync errors or warnings | Always on |
+| **Journal Updates** | Updates and reminders related to your trading journal | Always on |
 | **Web Mention Alerts** | Matches for your web mention rules | Always on (controlled by your web mention rules) |
 
 ## Managing Notification Preferences

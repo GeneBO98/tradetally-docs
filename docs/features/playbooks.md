@@ -237,4 +237,4 @@ Active profiles show an **Active** badge.
 6. **Monitor adherence trends.** A declining average adherence score is an early warning sign of loosening discipline.
 7. **Iterate on profiles.** As your strategy evolves, update checklist items and rules. Archive profiles that no longer reflect how you trade.
 8. **Use minimum target R.** Setting a minimum reward-to-risk requirement prevents you from taking trades with unfavorable setups.
-9. **Test the cost of broken rules.** The [What-If Mistake Simulator](analytics.md#what-if-mistake-simulator-pro) can remove broken-playbook trades from your history to show what they cost.
+9. **Test the cost of broken rules.** The [What-If Discipline Simulator](behavioral-analytics.md#what-if-discipline-simulator-pro) can remove broken-playbook trades from your history to show what they cost.

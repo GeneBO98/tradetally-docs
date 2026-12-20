@@ -12,13 +12,14 @@ Navigate to **Reports** > **Behavioral** to open the behavioral analytics dashbo
 
 ![Behavioral Analytics Overview tab](../assets/images/screenshots/behavioral.png)
 
-The page is organized into three tabs:
+The page is organized into four tabs:
 
 - **Overview** -- active alerts, summary cards, behavioral insights with an overall risk score, and your trading personality
+- **What-If Simulator** -- the [What-If Discipline Simulator](#what-if-discipline-simulator-pro), AI pattern summary, and Strategy Builder
 - **Patterns** -- revenge trading, the [Session Activity Timeline](#session-activity-timeline), loss aversion, [missed profit opportunities](#missed-profit-opportunities), and overconfidence
 - **Settings** -- [detection settings](#behavioral-settings) and a risk level legend
 
-Use the filter panel at the top to limit the analysis to a date range (including **This Month** and **Last Month** presets), symbols, and other trade filters. The global account filter in the navigation bar also applies.
+Use the filter panel at the top to limit the analysis to a date range (including **This Month** and **Last Month** presets), symbols, and other trade filters. When you scroll down, a thin **sticky filter bar** keeps active filter chips and the **Filters** button accessible. The global account filter in the navigation bar also applies.
 
 Money amounts are shown in your display currency (Settings > General > Analytics Preferences > **Display Currency**). Prices stay in each instrument's own currency, as they do on the trade pages.
 
@@ -73,6 +74,39 @@ When the system identifies a behavioral pattern, it creates an alert shown under
 | **Blocking** | A high-severity alert indicating dangerous behavior that may warrant stopping for the day |
 
 Click **Acknowledge** to dismiss an alert from the list.
+
+## What-If Discipline Simulator (Pro)
+
+The **What-If Simulator** tab replays your filtered trade history through a unified discipline engine so you can measure what specific risk and habit rules would have changed.
+
+### Rules and Diagnostics
+
+Each rule shows its individual impact row alongside the combined simulation:
+
+- **Daily loss limit** and **Max trades per day**: stop trading for the day after reaching a loss threshold or trade count.
+- **Post-loss and big-win rules**: test cooling-off rules after closed losses or big wins, including comparing **same-ticker re-entries** against **switching symbols** after a loss.
+- **MAE-aware stop reality check**: checks whether a simulated stop loss would have been hit intraday using each trade's maximum adverse excursion (MAE).
+- **Entry cutoff**: skip trades entered at or after a chosen time of day in your profile timezone (in half-hour steps).
+- **Skip tagged trades** and **Skip broken-playbook trades**: remove trades with a chosen mistake tag or reviewed trades where you broke your [playbook](playbooks.md).
+- **Hindsight picks** (**Skip Worst Symbol** and **Skip Worst Hour**): clearly labeled as hindsight picks (never counted as the top rule or included in best-plan search) to highlight concentrated leaks.
+
+The simulator adapts to your trading profile and includes session bands and post-loss diagnostics.
+
+### AI Pattern Summary
+
+Click to generate an **AI Pattern Summary** of the findings that pass TradeTally's evidence check:
+
+- Only statistically supported (weak and strong) findings are sent to the model, in your display currency, linked to the rule or table that tests each one.
+- Every AI reading is verified before display—numbers not present in the finding, guesses about motives, or claims of certainty are filtered out.
+- Summaries are generated only on click (never on page load) and cached for 30 days. Own-provider and self-hosted requests are free; failed or empty calls are never charged.
+
+### Strategy Builder, Library, and Sharing
+
+Inside the **What-If Simulator** tab, you can also build, save, share, and replay custom rule strategies against your journal trades:
+
+- **Strategy Builder**: combine entry, exit, and discipline rules into a reusable strategy definition.
+- **Strategy Library**: save strategies to re-run against different date ranges, symbols, or accounts.
+- **Import and share**: export or import strategies as JSON so you can back up or share rule sets with other traders.
 
 ## Session Activity Timeline
 

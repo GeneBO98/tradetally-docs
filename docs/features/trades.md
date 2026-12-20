@@ -128,7 +128,7 @@ Click **Add trade** on the Trades page to open **Add New Trade**. To change an e
 
 | Field | Notes |
 |-------|-------|
-| **Symbol** | Required. Start typing to search symbols |
+| **Symbol** | Required. Start typing to search symbols (includes US equities, the **NSE equity directory**, futures, and crypto including **Nano (XNO)** / Kraken's `NANO` code) |
 | **Side** | Required. Long or Short |
 | **Instrument Type** | Required. Stock, Option, Future, Crypto, Forex, or CFD / Metal |
 | **Currency** | The currency the instrument is priced in |
@@ -146,7 +146,7 @@ Executions are the fills that make up the trade. The form shows an **Estimated P
 
 When a trade contains complete-trade groups, side, stop loss, and take profit are set per execution instead of at the top of the form.
 
-Times are entered in your configured timezone, which is shown next to each time field.
+Times are entered with themed date and time pickers in your configured timezone and 12/24-hour format (from [Profile](profile.md)), which is shown next to each time field.
 
 ### Additional Fields
 
@@ -239,7 +239,13 @@ The **Executions** card lists every fill with its time, side, quantity, price, a
 
 ### Chart Visualization (Pro)
 
-The collapsible **Chart Visualization** card plots the trade on an interactive candlestick chart with execution markers. Click **Load Chart** to open it, then use trend lines, price levels, Fibonacci tools, and moving averages. Charts need a configured market data provider (otherwise the card shows "Chart service not configured"). Open trades are charted up to the present. The card remembers whether you collapsed it.
+The collapsible **Chart Visualization** card plots the trade on an interactive candlestick chart with buy/sell execution markers. Click **Load Chart** to open it, then use trend lines, price levels, Fibonacci tools, moving averages, and the **full-screen** button.
+
+- **Buy and sell markers** stay visible even when a stop-and-target box is displayed.
+- **Price level lines and labels**: thin dotted level lines extend across the chart colored to match their markers, with dollar amounts shown on level labels, a fill-only stop/target box, and the **original stop** drawn from your stop history when you moved a stop.
+- **P&L measurement box**: drag freely anywhere on the chart with readable drawing labels.
+
+Charts need a configured market data provider (otherwise the card shows "Chart service not configured"). Open trades are charted up to the present. The card remembers whether you collapsed it.
 
 ### Chart Links
 

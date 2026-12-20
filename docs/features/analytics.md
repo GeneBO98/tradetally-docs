@@ -18,7 +18,7 @@ Charts and tables are grouped into four tabs:
 
 | Tab | Contents |
 |-----|----------|
-| **Overview** | Overview stats, detailed stats, What-If Mistake Simulator (Pro), and Monte Carlo Equity & Risk-of-Ruin Simulation (Pro) |
+| **Overview** | Overview stats, detailed stats, Monte Carlo Equity & Risk-of-Ruin Simulation (Pro), and a link to the What-If Discipline Simulator (Pro) |
 | **By Time** | Performance over time, drawdown, daily volume, day of week (Pro), hold time, hour of day (Pro), and MAE / MFE analysis (Pro) |
 | **By Symbol & Strategy** | Sector performance (Pro), news sentiment correlation (Pro), tag performance, and strategy/setup performance (Pro) |
 | **By Trade Size** | Trade distribution by price, performance by price, performance by volume, and performance by position size |
@@ -33,7 +33,7 @@ Turn on **Show charts in R-multiples** in the toolbar under the **Filters** card
 
 ### Performance Over Time
 
-Cumulative and period P&L, grouped **Daily**, **Weekly**, or **Monthly**.
+Cumulative and period P&L, grouped **Daily**, **Weekly**, or **Monthly** by each trade's local exit day so Performance totals match the Dashboard.
 
 ### Drawdown Analysis
 
@@ -137,25 +137,9 @@ Break down performance by sector:
 
 Use these tables to compare setups and confirm which ones actually produce your edge.
 
-## What-If Mistake Simulator (Pro)
+## What-If Discipline Simulator (Pro)
 
-The **What-If Mistake Simulator** on the Overview tab replays the trades in the current filters with rules you choose, and compares your actual equity curve with the result. It needs at least 2 closed trades.
-
-![What-If Mistake Simulator with a daily loss limit turned on](../assets/images/screenshots/what-if-simulator.png)
-
-**Rules you could follow** (the impact of each rule on its own is shown beside it):
-
-| Rule | What it simulates |
-|------|-------------------|
-| **Daily loss limit** | Stop trading for the day after losing a set dollar amount |
-| **Max trades per day** | Stop after a set number of trades each day |
-| **Time cutoff** | No new entries from a chosen time of day |
-| **Skip broken-playbook trades** | Remove reviewed trades where the plan was marked as not followed or the adherence score was low (see [Playbooks](playbooks.md)) |
-| **Skip trades tagged** | Remove trades with a mistake tag you choose, such as `#fomo`. A tag needs at least two trades. |
-
-**Patterns found in your history** suggests trades to remove based on what already happened, such as post-loss re-entries, oversized losses, your worst symbol, or your worst entry hour. These are hindsight choices, so treat them as a guide rather than a forecast.
-
-As you turn rules and patterns on, the card shows actual and simulated P&L, win rate, the number of trades skipped, and both equity curves. Click **Reset** to clear your choices. The card is collapsible and remembers its open/closed state across devices.
+The What-If simulator has been unified into the **What-If Simulator** tab on **Reports** > **Behavioral** so every rule runs through a single engine (daily loss limits, max trades per day, entry cutoffs, post-loss rules, MAE-aware stop checks, broken-playbook/tag filters, AI pattern summaries, and the Strategy Builder). The **Overview** tab keeps a direct link to it in place so custom chart layouts keep their order. See [What-If Discipline Simulator](behavioral-analytics.md#what-if-discipline-simulator-pro).
 
 ## Monte Carlo Equity & Risk-of-Ruin Simulation (Pro)
 

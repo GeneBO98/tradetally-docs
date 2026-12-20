@@ -187,7 +187,7 @@ Indicators without current data are not shown. Click **Full breakdown** to open 
 
 ### News & Earnings (Pro)
 
-When you have open positions, news for those symbols and upcoming earnings appear in a right-hand rail beside the main dashboard (below it on mobile).
+When you have open positions, news for those symbols and upcoming earnings appear in a right-hand rail beside the main dashboard (below it on mobile). For Pro accounts, the sidebar is shown by default unless you hide it in customize mode.
 
 ### Year Wrapped Banner
 
@@ -195,9 +195,10 @@ From December 17 to 31, a banner at the top of the Dashboard announces your Trad
 
 ### Onboarding and Sample Trades
 
-New accounts start with a guided onboarding experience tailored to your experience level:
+New accounts start with a guided onboarding experience tailored to your experience level (showing one banner at a time to keep the layout stable):
 
-- **Opt-in sample trades**: try out the Dashboard and analytics with sample data if you want, and TradeTally automatically removes the sample trades once you import your first real trades.
+- **Automatic timezone detection**: new accounts detect your browser timezone at signup, and existing accounts still set to UTC are offered a one-click prompt to switch to their browser timezone.
+- **Opt-in sample trades**: try out the Dashboard and analytics with sample data if you want—sample trades are isolated from real position matching and practice rewards, and TradeTally automatically removes them once you import your first real trades.
 - **First-trade analytics explanations and metric spotlights**: highlights key live dashboard metrics based on your trading experience and explains how your first trades feed into analytics.
 
 ### Optional Sections
