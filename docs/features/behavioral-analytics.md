@@ -79,6 +79,8 @@ Click **Acknowledge** to dismiss an alert from the list.
 
 The **What-If Simulator** tab replays your filtered trade history through a unified discipline engine so you can measure what specific risk and habit rules would have changed.
 
+The full **Filters** panel applies on this tab as well, so you can scope replays by date range, accounts, symbol, strategies, setups, tags, brokers, side, instrument types, market sessions, days of week, P&L/price/quantity bounds, quality grades, hold time, and playbook review status. Active filter chips stay visible in the sticky filter bar as you scroll, and the simulator requires at least **5 closed trades** matching your current filters to run a replay.
+
 ### Rules and Diagnostics
 
 Each rule shows its individual impact row alongside the combined simulation:
@@ -96,6 +98,7 @@ The simulator adapts to your trading profile and includes session bands and post
 
 Click to generate an **AI Pattern Summary** of the findings that pass TradeTally's evidence check:
 
+- Summarizes the exact slice of trades matching your active trade filters for the displayed replay (excluding rule toggles), so filtering by setup, symbol, tag, or session focuses both the replay and the AI summary.
 - Only statistically supported (weak and strong) findings are sent to the model, in your display currency, linked to the rule or table that tests each one.
 - Every AI reading is verified before display—numbers not present in the finding, guesses about motives, or claims of certainty are filtered out.
 - Summaries are generated only on click (never on page load) and cached for 30 days. Own-provider and self-hosted requests are free; failed or empty calls are never charged.
@@ -105,8 +108,8 @@ Click to generate an **AI Pattern Summary** of the findings that pass TradeTally
 Inside the **What-If Simulator** tab, you can also build, save, share, and replay custom rule strategies against your journal trades:
 
 - **Strategy Builder**: combine entry, exit, and discipline rules into a reusable strategy definition.
-- **Strategy Library**: save strategies to re-run against different date ranges, symbols, or accounts.
-- **Import and share**: export or import strategies as JSON so you can back up or share rule sets with other traders.
+- **Strategy Library**: save strategies to re-run against any combination of trade filters (date ranges, symbols, setups, tags, sessions, or accounts).
+- **Import and share**: export or import strategies as JSON so you can back up or share rule sets with other traders (exported files include only rule settings, never account or trade data).
 
 ## Session Activity Timeline
 
