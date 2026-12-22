@@ -23,7 +23,7 @@ All tools are read-only and return amounts in your display currency and dates in
 | `list_trades` | `trades:read` | Up to 50 trades (newest first or ranked by P&L) with IDs and filters |
 | `get_trade` | `trades:read` | Full details for one trade: executions, stop/target, MAE/MFE, notes, playbook reviews, linked journal entries, and news |
 | `get_journal_entries` | `trades:read` | Up to 20 diary or playbook entries filtered by date range, type, or search text |
-| `get_behavioral_insights` | `analytics:read` | 90-day behavioral patterns (revenge trading, overconfidence), streak, and 180-day habits |
+| `get_behavioral_insights` | `analytics:read` | 90-day behavioral patterns (such as revenge trading), trade size and results after winning streaks over the last year (`size_after_wins`), current streak, and 180-day habits |
 | `get_open_positions` | `trades:read` | Up to 50 open positions with cached quotes and unrealized P&L |
 | `get_calendar_pnl` | `analytics:read` | Daily realized P&L, green/red day counts, and best/worst days |
 

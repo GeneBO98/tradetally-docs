@@ -40,7 +40,7 @@ These options change how statistics are calculated and how new trades are filled
 | **Breakeven Tolerance** | Counts trades near zero as breakeven instead of wins or losses. See [Breakeven Tolerance](#breakeven-tolerance) below. |
 | **Display Currency** | Converts trade amounts to the currency you choose when an exchange rate is available. |
 | **Default Trade Chart Resolution** | The candle interval used the first time you open a trade chart: 1 minute, 5 minutes, 15 minutes, 1 hour, or 1 day. A resolution you already picked for a specific trade takes precedence. |
-| **Auto-Close Expired Options** | Closes expired option positions automatically with the matching P&L (long: -100%, short: +100%). The check runs hourly. |
+| **Auto-Close Expired Options** | Automatically closes option positions that expired out of the money at $0 (long: -100%, short: +100%) once the underlying's split history is complete. Contracts that expired in the money are left open for your review. The check runs hourly. |
 | **Default Stop Loss Type** | How a stop loss is filled in on trades that don't have one. See [Default Stop Loss](#default-stop-loss). |
 | **Default Take Profit Type** | How a take profit is filled in on trades that don't have one. See [Default Take Profit](#default-take-profit). |
 
@@ -181,7 +181,7 @@ Runs in the background on your existing trades and may take a few minutes.
 | Action | What it does |
 |--------|--------------|
 | **Export All Data** | Downloads a JSON backup of your TradeTally data, including trades, journal entries, playbook entries, settings, tags, equity history, and your trading profile. |
-| **Export Trades CSV** | Downloads all your trades as a CSV with generic headers that Excel, Google Sheets, and other journals can read. |
+| **Export Trades CSV** | Downloads all your trades as a CSV with generic headers that Excel, Google Sheets, and other journals can read (negative numeric amounts stay numeric). |
 | **Import Data** | Click **Choose File**, pick a TradeTally JSON export, then click **Import Data**. The data is merged with your existing data without duplicating trades. |
 
 To import trades from a broker, use **Import > CSV Import** instead. See [Importing Trades](../usage/importing-trades.md).

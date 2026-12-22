@@ -8,7 +8,7 @@ TradeTally's alerts and notifications let you monitor price movements and receiv
 
 Features marked Pro need a Pro plan on tradetally.io. Self-hosted instances include every feature.
 
-The notification system also delivers other event types, including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, achievement and challenge updates, import outcomes, broker sync incidents, journal updates, and broker reconnection reminders.
+The notification system also delivers other event types, including trade comments from the community, earnings announcements, news alerts for open positions, behavioral pattern warnings, trades to check, achievement and challenge updates, import outcomes, broker sync incidents, journal updates, and broker reconnection reminders.
 
 ![Price Alerts page with webhook destinations and the alert list](../assets/images/screenshots/alerts.png)
 
@@ -127,7 +127,8 @@ Push notifications are sent for price alerts and for new inbox notifications: ac
 | **Price Alerts** | Target price reached or percentage change exceeded | Price Alerts |
 | **Earnings Announcements** | Upcoming earnings for watchlist symbols and open positions | Earnings Announcements |
 | **News on Open Positions** | Breaking news for stocks you currently hold | News on Open Positions |
-| **Trade Reminders** | Behavioral analytics alerts (revenge trading, overconfidence) | Trade Reminders |
+| **Trade Reminders** | Behavioral analytics alerts such as revenge trading | Trade Reminders |
+| **Trades to Check** | Stored trades that need manual review (such as options that expired in the money at $0, unclear splits, or misread imports); clicking opens the filtered list (`needs_review=true`), the trade, or the Import page | Always on |
 | **Portfolio Alerts** | Investment holdings crossing the thresholds you set | Set on the Holdings tab |
 | **Trade Comments** | Comments on your public trades from other users | Always on |
 | **Achievement Earned** | Gamification achievements unlocked | Always on |
@@ -147,7 +148,7 @@ Push notifications are sent for price alerts and for new inbox notifications: ac
 2. Toggle each category on or off:
     - **News on Open Positions** **(Pro)**: alerts when news breaks for stocks you have open positions in
     - **Earnings Announcements** **(Pro)**: upcoming earnings for your watchlist
-    - **Trade Reminders** **(Pro)**: behavioral pattern warnings such as revenge trading and overconfidence
+    - **Trade Reminders** **(Pro)**: behavioral pattern warnings such as revenge trading
     - **Price Alerts** **(Pro)**: turn all price alert notifications on or off
     - **Marketing Emails**: weekly trading summaries, product tips, and similar emails
 

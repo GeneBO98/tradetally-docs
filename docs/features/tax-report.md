@@ -1,6 +1,6 @@
 # Tax Report
 
-Realized gains and losses for a tax year, laid out the way US returns ask for them: Form 8949 lines, Schedule D totals, and a section 1256 figure for futures.
+Realized gains and losses for a tax year, laid out the way US returns ask for them: Form 8949 lines, Schedule D totals, and a section 1256 figure for futures and broad-based index options.
 
 ## Overview
 
@@ -8,8 +8,8 @@ Go to **Reports** > **Tax Report** in the sidebar.
 
 The report turns your closed trades into tax lines:
 
-- **Stocks, options and crypto** become Form 8949 lines, one per lot sold, split into short-term and long-term, with wash sale adjustments.
-- **Futures** are summarized as section 1256 contracts for Form 6781, treated as 60% long-term and 40% short-term whatever the holding period.
+- **Stocks, equity/ETF options, and crypto** become Form 8949 lines, one per lot sold, split into short-term and long-term, with wash sale adjustments.
+- **Futures and broad-based index options** (such as SPX, NDX, RUT, and VIX) are summarized as section 1256 contracts for Form 6781, treated as 60% long-term and 40% short-term whatever the holding period.
 
 ![Tax Report with headline figures and Schedule D totals](../assets/images/screenshots/tax-report.png)
 
@@ -28,7 +28,7 @@ All amounts are in US dollars, whatever your display currency is set to.
 
 | Card | Description |
 |------|-------------|
-| **Net gain or loss** | The year's total across all categories, including futures |
+| **Net gain or loss** | The year's total across all categories, including section 1256 futures and index options |
 | **Short-term** | Net gain or loss and number of short-term sales |
 | **Long-term** | Net gain or loss and number of long-term sales |
 | **Wash sale losses disallowed** | Total loss disallowed by wash sales, and the number of sales adjusted |
@@ -41,9 +41,9 @@ A table with one row per category and columns for **Proceeds**, **Cost basis**, 
 |----------|---------------|
 | **Short-term** | Form 8949 Part I. Held one year or less. |
 | **Long-term** | Form 8949 Part II. Held more than one year. |
-| **Futures (section 1256)** | Form 6781. Net result only. Shown when you closed futures trades in the year. |
+| **Futures and index options (section 1256)** | Form 6781. Net result only. Shown when you closed futures or broad-based index option trades in the year. |
 
-When futures are included, a note under the table splits the net futures result into its 60% long-term and 40% short-term portions.
+When section 1256 contracts are included, a note under the table splits the net result into its 60% long-term and 40% short-term portions.
 
 A sale counts as long-term when it happens after the first anniversary of the purchase.
 
@@ -104,7 +104,7 @@ Short sales are reported in the year they are closed, as short-term.
 
 - Options are not matched against their underlying stock for wash sales.
 - A replacement's holding period is not extended by the lot it replaced.
-- Open futures are not marked to market at year end.
+- Futures and index options still open at year end are not marked to market, which Form 6781 requires.
 - Trader tax status with a section 475 election, corporate actions, option exercise and assignment, dividends, and interest are outside this report.
 
 ## Exporting (Pro)
@@ -125,7 +125,7 @@ In the **Export** section:
     - **TurboTax file (.txf)**: Tax Exchange Format file for desktop tax software. The box you chose sets the Form 8949 category of each line.
     - **Form 8949 CSV**: every line in Form 8949 column order (description, dates, proceeds, basis, adjustment code and amount, gain or loss), plus term, symbol, and account columns, for a spreadsheet or your tax preparer.
 
-Both files include wash sale adjustments and cover the selected tax year and account filter. Futures are not in either file; enter the section 1256 figure on Form 6781.
+Both files include wash sale adjustments and cover the selected tax year and account filter. Futures and index option totals are not in either file; enter the section 1256 figure on Form 6781.
 
 ### Importing Into TurboTax
 

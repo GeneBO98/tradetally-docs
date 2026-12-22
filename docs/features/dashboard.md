@@ -162,7 +162,7 @@ The stop and target come from the newest open trade in the position. Positions w
 ### Momentum & Risk Signals
 
 - **Momentum**: today's result plus your best and worst streaks
-- **Risk Signals**: behavioral analysis of the last 90 days. Pro adds revenge-trade detection, overconfidence tracking, and real-time alerts. See [Behavioral Analytics](behavioral-analytics.md).
+- **Risk Signals**: behavioral analysis of the last 90 days. Pro adds revenge-trade detection, a check on your trade size after wins, and real-time alerts. See [Behavioral Analytics](behavioral-analytics.md).
 
 ### Recent Trades & Win Rate
 

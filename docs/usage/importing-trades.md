@@ -545,8 +545,8 @@ Files can be up to 50MB (self-hosted administrators can change this with `MAX_FI
         - **STO** - Sell to Open (opening a short options position)
         - **BTC** - Buy to Close (closing a short options position)
 
-    !!! info "Multi-Currency Support"
-        Questrade supports both CAD and USD trading. The currency column is automatically detected and preserved during import.
+    !!! info "Multi-Currency & Row Order Support"
+        Questrade supports both CAD and USD trading; the currency column is automatically detected and preserved during import. Activity exports listed newest first are also ordered correctly automatically.
 
     **Required Columns** (automatically included in Questrade Edge export):
 
@@ -947,7 +947,7 @@ These exports are not listed in the **Broker Format** dropdown. Leave the dropdo
 |--------|----------------------|-------|
 | Wealthsimple activities | `activity_type`, `activity_sub_type`, `unit_price`, `net_cash_amount`, and `transaction_date` or `effective_date` | Only `Trade` rows with a buy or sell sub-type are imported. Commissions are imported, and option prices quoted per contract are converted to per-share |
 | Robinhood account history | `Activity Date`, `Process Date`, `Settle Date`, `Instrument`, `Trans Code` | Imported with the Generic CSV parser |
-| Trading 212 | `Action`, `Ticker`, `ISIN`, `No. of shares`, `Price / share` | Imported with the Generic CSV parser |
+| Trading 212 | `Action`, `Ticker`, `ISIN`, `No. of shares`, `Price / share` | Imported with the Generic CSV parser; split rows adjust the position instead of adding purchases |
 | MetaTrader 4/5 history | `ticket`, `opening_time_utc`, `closing_time_utc`, `symbol`, and `lots` or `original_position_size` | Each row is a completed trade |
 | MetaTrader 5 trade-history report (Italian) | Semicolon-delimited report with `Simbolo`, `Tipo`, `Volume`, `Prezzo`, `Profitto` | European decimal prices are supported |
 | Delta Exchange order history | `Time`, `Contract`, `Qty`, `Side`, `Filled/Remaining`, `Exec.Price`, `Order Value`, `Trading Fees`, `Realised P&L`, `Status` | See note below |
@@ -1062,7 +1062,7 @@ Execution rows are matched into round-trip trades using position tracking.
 - **Quantity**: `Quantity`, `Qty`, `Shares`, `Size`, `Volume`, `Lots`, `Filled Qty`, `Fill Qty`
 - **Entry price**: `Entry Price`, `Price`, `Buy Price`, `Open Price`, `Fill Price`, `Avg Price`, `Average Price`, `Trade Price`
 - **Exit price**: `Exit Price`, `Sell Price`, `Close Price`, `Closing Price`
-- **Side**: `Side`, `Direction`, `B/S`, `Buy/Sell`, `Type`, `Action`, `Trans Code`
+- **Side**: `Side`, `Direction`, `B/S`, `Buy/Sell`, `Type`, `Action`, `Trans Code`, `TransactionType`, `Transaction Type`
 
 **Optional Columns**:
 - `P&L`, `PnL`, `Profit`, or `Net`
@@ -1090,8 +1090,8 @@ TradeTally automatically detects and parses a wide range of date formats, includ
 - Timezone suffixes such as `EDT`, `EST`, `UTC+02`, `GMT-04`, and numeric offsets like `+05:30`
 - Unix timestamps (seconds or milliseconds) and Excel serial dates
 
-!!! note "Ambiguous Slash Dates"
-    A slash date such as `05/06/2026` is read as month/day (US). Day-first slash dates are recognized when the first number cannot be a month (for example `20/07/2026`). For Generic CSV files with `Open Date` and `Close Date` columns, TradeTally checks all rows to decide whether the file is day-first or month-first.
+!!! note "Ambiguous & Invalid Dates"
+    A slash date such as `05/06/2026` is read as month/day (US). Day-first slash dates (including two-digit years) are recognized when the first number cannot be a month (for example `20/07/2026`). For Generic CSV files with `Open Date` and `Close Date` columns, TradeTally checks all rows to decide whether the file is day-first or month-first. AM/PM markers in time-only cells are applied when combined with dates, and impossible calendar dates (such as February 30) are rejected rather than rolling over.
 
 ### Options and Futures
 
@@ -1109,7 +1109,7 @@ Symbol,Entry Date,Exit Date,Quantity,Entry Price,Exit Price,P&L
 MNQZ5,2025-10-01,2025-10-01,8,25024.75,25027.25,-40.00
 ```
 
-TradeTally detects the instrument type from the symbol and applies the contract multiplier. For futures, the point value comes from the contract's product (for example `MNQ` or `ES`). If TradeTally does not know a futures product's point value, the trade is rejected with "Unknown futures point value for *symbol*" instead of being imported with a guessed multiplier. These rows are listed in the import results.
+TradeTally detects the instrument type from the symbol and applies the contract multiplier (including spelled-out option contracts and futures imports that use decimal commas). For futures, the point value comes from the contract's product (for example `MNQ` or `ES`). If TradeTally does not know a futures product's point value, the trade is rejected with "Unknown futures point value for *symbol*" instead of being imported with a guessed multiplier. These rows are listed in the import results.
 
 ## Multi-Currency Support
 
@@ -1205,7 +1205,7 @@ TradeTally validates imported data:
 
 ### Importing Several Files
 
-The import page accepts one file at a time. To import several exports (for example, one per year), import each file separately. Duplicate detection prevents overlapping date ranges from creating duplicate trades.
+The import page accepts one file at a time, and imports run one at a time per user so overlapping uploads or syncs do not create duplicate trades. To import several exports (for example, one per year), import each file separately. Duplicate detection prevents overlapping date ranges from creating duplicate trades.
 
 ### Re-import
 

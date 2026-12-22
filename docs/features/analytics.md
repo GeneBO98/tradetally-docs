@@ -71,7 +71,18 @@ Identify your most profitable trading days:
 
 ### By Time of Day (Pro)
 
-The **Hour of Day Performance** table breaks down results by the hour each trade was entered (in your timezone setting), so you can compare the open, mid-day, the last hour, and extended-hours trading.
+The **Hour of Day Performance** card breaks down results by the hour each trade was entered (in your timezone setting), so you can compare the open, mid-day, the last hour, and extended-hours trading. Use the segmented selector at the top of the card to switch between six views (your choice is remembered in your browser, and all views follow **Show charts in R-multiples**):
+
+| View | What it shows |
+|------|---------------|
+| **P&L** | Summary cards for your **Worst hours** and **Best hours** (including what your net P&L or R would be without your worst hours) and a horizontal bar chart of total P&L or R by hour |
+| **Win rate** | **Best win rate** and **Lowest win rate** hours ranked with Wilson score intervals (so an hour with only a few trades cannot top the list on a lucky streak), break-even win rate checks, and a bar chart with an overall win-rate reference line |
+| **Activity** | **Busiest hours** summary cards showing share of total trades and a stacked bar chart of wins, losses, and breakeven trades per hour |
+| **Focus** | Statistical assessment highlighting hours that make money consistently rather than by luck, grouped into **Focus**, **Promising**, and **Made money, but it could be luck**, plus a ranked bar chart |
+| **Avoid** | Statistical assessment highlighting hours that lose money consistently rather than by bad luck, grouped into **Avoid** (with total cost and net P&L or R without them), **Caution**, and **Lost money, but could be bad luck**, plus a ranked bar chart |
+| **Details** | Sortable table for every hour showing Trades, Breakeven (when present), Win rate (incl. and excl. BE), Avg win, Avg loss, **Win ÷ loss**, **Break-even win rate** (with pass/fail badge), Total P&L/R, Average/Median P&L/R, and **Without 2 best trades** |
+
+On **Focus** and **Avoid**, click **How this works** to read the statistical method (bootstrap resampling, 20% trimmed mean, Benjamini–Hochberg false discovery rate, and split-half stability check). Hours with fewer than the minimum sample of trades (or trades with a stop loss in R mode) are not judged.
 
 ### By Price
 
@@ -340,7 +351,7 @@ TradeTally offers several specialized analytics modules beyond the core analytic
 
 ### Behavioral Analytics (Pro)
 
-Deep pattern detection for trading psychology, including revenge trading, overconfidence, loss aversion analysis, and a session activity timeline. See the dedicated [Behavioral Analytics](behavioral-analytics.md) page.
+Plain-language habit analysis and pattern detection for trading psychology, including revenge trading, trade size and results after winning streaks, holding losers too long, early exits, the What-If Discipline Simulator, and the Session Activity Timeline. See the dedicated [Behavioral Analytics](behavioral-analytics.md) page.
 
 ### Year Wrapped
 

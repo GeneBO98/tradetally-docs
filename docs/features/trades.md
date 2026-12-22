@@ -20,7 +20,7 @@ A summary card at the top covers every trade that matches your current filters, 
 |--------|-------------|
 | **Gross** | Total P&L before commissions and fees |
 | **Net** | Total P&L after commissions and fees |
-| **Unrealized** | Open-position P&L (shown only when the Unrealized column is visible) |
+| **Unrealized** | Open-position P&L (shown only when the Unrealized column is visible). On multi-page lists this is labeled **Unrealized (this page)** because live quotes are fetched for the trades currently on screen |
 | **Win Rate** | Win rate including breakeven trades, with the rate excluding breakeven trades underneath |
 
 On phones the summary is a two-column grid so the first trades stay near the top of the screen.
@@ -34,7 +34,7 @@ On desktop, trades are shown in a table. By default it shows 12 columns:
 | Default column | Notes |
 |----------------|-------|
 | Select | Checkbox for bulk actions (required) |
-| Symbol | Ticker, with badges for options, futures, multi-leg strategies, news, and market session (required) |
+| Symbol | Ticker, with badges for options, futures, multi-leg strategies, news, market session, and **Import** / **Check** review warnings (hover to see the details) (required) |
 | Entry Date | |
 | Exit Date | |
 | Side | Long or short |
@@ -100,7 +100,7 @@ Click **Filters** in the page header to open the filter panel. A dot on the butt
 - **Timing & Options**: Hold Time, Market Session (Pre-market, Market, Post-market), Day of Week, and Option Type (Calls, Puts)
 - **Trade Characteristics**: Sector, News (With News, No News), Broker, P&L Type, Quality Grade, and **Playbook Review** (Reviewed / Not reviewed)
 
-Click **Apply Filters** to apply, or **Reset** to clear them. When you arrive from an import, the panel shows "Showing trades from this import only" with a **Show all trades** link.
+Click **Apply Filters** to apply, or **Reset** to clear them. When you arrive from an import, the panel shows "Showing trades from this import only" with a **Show all trades** link. When you arrive from a **Trades to check** notification, it shows "Showing trades to check only" (`needs_review=true`) with a **Show all trades** link.
 
 The same filters drive the [Analytics](analytics.md) page, so statistics stay consistent with the trades you see. When you open the Trades page from a dashboard or report link that carries filters, a **Back** button returns you to where you came from.
 
@@ -210,6 +210,14 @@ Click any trade in the list to open its detail page.
 | **Delete** | Deletes the trade after confirmation |
 
 On phones, the header shows **Analyze Trade**, **Edit**, and a **More actions** menu that holds Share, Replay, Manage, Allocate, and Delete, so the trade itself stays above the fold. The **Performance** card also moves to the top on phones.
+
+### Trade Review & Import Warnings
+
+When a trade needs your attention—either because the importer flagged an issue (**Flagged during import**) or because a background check found something only you can settle (**Check this trade**)—a yellow notice appears near the top of the detail page:
+
+- Each item explains what was found and carries a verdict badge (**Worth checking** or **Safe to ignore**).
+- Common review notes include an option that finished in the money but was closed at $0, a position held through a stock split whose entry price or date could not be matched automatically, or a misread historical import that should be deleted and re-uploaded.
+- Editing the trade's side, quantity, entry/exit price, or entry/exit time clears a review note automatically. You can also click **Dismiss** to clear the warning; dismissed review notes do not come back on future checks.
 
 ### Performance and Timeline
 
