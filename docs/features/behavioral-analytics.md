@@ -14,10 +14,10 @@ Navigate to **Reports** > **Behavioral** to open the behavioral analytics dashbo
 
 The page is organized into four tabs:
 
-- **Overview** -- active alerts, revenge trade summary and statistics, behavioral insights with an overall risk score, and your trading personality
+- **Overview** -- active alerts, measured post-loss revenge trade facts (**After a big loss**), and a live breakdown of your hold times, position size, and win/loss stats (**How you trade**)
 - **What-If Simulator** -- the [What-If Discipline Simulator](#what-if-discipline-simulator-pro), AI pattern summary, and Strategy Builder
 - **Patterns** -- a plain-language summary of what you win and lose, four habit checks sorted worst first (including the after-wins check and early-exit check), and the on-demand [Session Activity Timeline](#session-activity-timeline)
-- **Settings** -- [detection settings](#behavioral-settings) and a risk level legend
+- **Settings** -- [detection settings](#behavioral-settings)
 
 Use the filter panel at the top to limit the analysis to a date range (including **This Month** and **Last Month** presets), symbols, and other trade filters. When you scroll down, a thin **sticky filter bar** keeps active filter chips and the **Filters** button accessible. The global account filter in the navigation bar also applies.
 
@@ -48,12 +48,13 @@ Below the summary, four habit checks are listed **worst first**, each tagged wit
 
 ## Overview Tab & Active Alerts
 
-The **Overview** tab shows:
+The **Overview** tab calculates measured facts live from the closed trades matching your current filters:
 
 - **Active Alerts** -- behavioral alerts categorized as **Warning**, **Recommendation**, or **Blocking**. Click **Acknowledge** to dismiss an alert from the list.
-- **Revenge trades** -- summary card with the count and active detection rule, plus a four-card breakdown (**Losses followed by revenge trades**, **Revenge Trading Loss Rate**, **Avg Duration**, and **Total Losses Increased** / **Total Losses Recovered**) when events are present.
-- **Behavioral Insights** -- an **Overall Risk Score** (0–100) with its component breakdown, individual insights, and **Recommended Actions**.
-- **Trading Personality Profiling** -- see [Trading Personality Profiling](#trading-personality-profiling).
+- **After a big loss** -- plain-language summary of how many big losses were followed by revenge trades (and when). When revenge trades occurred, it shows four facts: **Revenge trades** (out of your closed trades), **Lost money**, **Combined result** (after fees), and **Back in after** (typical wait before the first follow-up trade). Use **See each one** to jump to the **Patterns** tab, or expand **What counts as a revenge trade?** to see the active rule and jump to **Settings** via **Change how strict this is**.
+- **How you trade** -- plain-language summary of your most common hold-time band and typical (median) hold duration, paired with:
+    - A table of closed trades grouped by hold time (**Under 15 minutes**, **15 minutes to 4 hours**, **4 to 24 hours**, **1 to 7 days**, and **A week or more**) showing **Held for**, **Trades**, **Won**, and **Result**. Click any populated hold-time band to open the [Trades](trades.md) list filtered to those closed trades. Notes below the table explain when closed trades without a recorded P&L are excluded or when multi-leg trades count once in the table.
+    - Key trading stats alongside the table: **Trades per active day**, **Usual position size** (with the middle-50% range), **Average win** vs. average loss, and **Trades won** vs. the break-even win rate.
 
 | Alert Type | Description |
 |---|---|
@@ -132,31 +133,6 @@ Click any symbol to open that trade.
 !!! tip "Using the Timeline"
     Step back through the sessions marked with amber dots. If the busy blocks consistently follow a loss, consider a fixed pause after losing trades before taking the next entry.
 
-## Analyze Historical Trades
-
-Click **Analyze Historical Trades** on the **Overview** tab to re-scan your completed trade history for stored revenge trading patterns in the selected date range:
-
-1. Clears previously stored revenge trading events for the selected date range
-2. Scans completed trades ordered by entry time
-3. Identifies significant losses that meet your detection sensitivity threshold
-4. Detects qualifying follow-up trades within the configured same-symbol and same-industry windows
-
-The **Patterns** tab (including the after-wins check and hold-time comparison) always computes directly from your current closed trades without needing a manual re-scan.
-
-!!! tip "Re-run After Importing Trades"
-    After importing a new batch of historical trades, run **Analyze Historical Trades** again so Overview totals and alerts reflect the full dataset.
-
-## Trading Personality Profiling
-
-The personality profiling section classifies your trading style based on actual behavior. A minimum of **20 completed trades** is required before a profile can be generated. The system scores your trading across four personality archetypes:
-
-- **Scalper** -- short hold times, high frequency, small per-trade gains
-- **Momentum** -- trades aligned with trend direction, moderate hold times
-- **Mean Reversion** -- entries against prevailing moves, targeting reversals
-- **Swing** -- longer hold times, larger per-trade targets
-
-Each archetype receives a percentage score, and you can click any archetype to view the trades that matched that strategy pattern. A confidence rating and overall performance score are displayed alongside the primary personality classification.
-
 ## Health Analytics (Pro)
 
 Navigate to **Reports** > **Health** to open the Health Analytics dashboard. It correlates health metrics with trading performance across four indicators:
@@ -209,8 +185,6 @@ The **Settings** tab holds the detection settings. Changes save as you make them
 | **Revenge Trading Detection** | Turn revenge trading detection on or off |
 | **Detection Sensitivity** | How large a loss must be, relative to your account, to count as a trigger: **Low** (5% or more), **Medium** (3% or more, the default), or **High** (1% or more). Changing it reloads the analysis. |
 | **Cooling Period** | The recommended break after a loss, in minutes (0 to 1440, default 30) |
-
-The tab also shows the **Risk Level Legend** (high, medium, low) used in behavioral alerts and insights.
 
 ## Next Steps
 

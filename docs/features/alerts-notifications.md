@@ -128,7 +128,8 @@ Push notifications are sent for price alerts and for new inbox notifications: ac
 | **Earnings Announcements** | Upcoming earnings for watchlist symbols and open positions | Earnings Announcements |
 | **News on Open Positions** | Breaking news for stocks you currently hold | News on Open Positions |
 | **Trade Reminders** | Behavioral analytics alerts such as revenge trading | Trade Reminders |
-| **Trades to Check** | Stored trades that need manual review (such as options that expired in the money at $0, unclear splits, or misread imports); clicking opens the filtered list (`needs_review=true`), the trade, or the Import page | Always on |
+| **Trades to Check** | Stored trades that need manual review (such as options that expired in the money at $0, unclear splits, unclear profits or missing entry prices, or misread imports); clicking opens the filtered list (`needs_review=true`), the trade, or the Import page | Always on |
+| **Trades Updated** | Summary of automatic profit or position repairs applied to older stored trades; clicking opens the updated trade or the Trades page | Always on |
 | **Portfolio Alerts** | Investment holdings crossing the thresholds you set | Set on the Holdings tab |
 | **Trade Comments** | Comments on your public trades from other users | Always on |
 | **Achievement Earned** | Gamification achievements unlocked | Always on |

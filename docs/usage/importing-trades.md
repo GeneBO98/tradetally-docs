@@ -1211,7 +1211,7 @@ The import page accepts one file at a time, and imports run one at a time per us
 
 To re-import corrected data:
 
-1. Delete existing trades (if needed). You can delete an entire import, or several at once, from **Import History** on the Import page.
+1. Delete existing trades (if needed). You can delete an entire import, or several at once, from **Import History** on the Import page. Click a completed import's filename in **Import History** to reopen its results summary, or click **Load More** to page through older imports (expanded rows stay open while history refreshes).
 2. Import corrected CSV file
 3. Duplicate detection prevents re-importing unchanged trades
 
